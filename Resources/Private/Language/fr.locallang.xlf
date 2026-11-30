@@ -753,10 +753,6 @@
         <source>Topic List</source>
         <target state="final">Liste de sujets</target>
       </trans-unit>
-      <trans-unit id="seminars.pi_flexform.my_events" approved="yes">
-        <source>My Events</source>
-        <target state="final">Mes événements</target>
-      </trans-unit>
       <trans-unit id="seminars.pi_flexform.category_list" approved="yes">
         <source>Category List</source>
         <target state="final">Liste des catégories</target>
@@ -1172,10 +1168,6 @@
       <trans-unit id="label_eventsnextday" approved="yes">
         <source>Subsequent events</source>
         <target state="final">Evénements subséquents</target>
-      </trans-unit>
-      <trans-unit id="label_edit" approved="yes">
-        <source>Edit</source>
-        <target state="final">Modifier</target>
       </trans-unit>
       <trans-unit id="label_back" approved="yes">
         <source>Back to listing</source>
