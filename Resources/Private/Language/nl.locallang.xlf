@@ -1149,10 +1149,6 @@
         <source>Dates for this topic</source>
         <target state="final">Datums voor dit onderwerp</target>
       </trans-unit>
-      <trans-unit id="label_eventsnextday" approved="yes">
-        <source>Subsequent events</source>
-        <target state="final">Opvolgende seminars</target>
-      </trans-unit>
       <trans-unit id="label_back" approved="yes">
         <source>Back to listing</source>
         <target state="final">Terug naar overzicht</target>
