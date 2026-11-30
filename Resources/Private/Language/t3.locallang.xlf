@@ -299,14 +299,6 @@
         <source>Selected options</source>
         <target>crwdns301874:0crwdne301874:0</target>
       </trans-unit>
-      <trans-unit id="message_notLoggedIn">
-        <source>Please log in first.</source>
-        <target>crwdns301876:0crwdne301876:0</target>
-      </trans-unit>
-      <trans-unit id="message_notLoggedIn_informal">
-        <source>Please log in first.</source>
-        <target>crwdns301878:0crwdne301878:0</target>
-      </trans-unit>
       <trans-unit id="message_alreadyRegistered">
         <source>You already have registered for this event.</source>
         <target>crwdns301880:0crwdne301880:0</target>
@@ -962,14 +954,6 @@
         <source>Search</source>
         <target>crwdns302212:0crwdne302212:0</target>
       </trans-unit>
-      <trans-unit id="label_myevents">
-        <source>You are registered for the following events:</source>
-        <target>crwdns302214:0crwdne302214:0</target>
-      </trans-unit>
-      <trans-unit id="label_myevents_informal">
-        <source>You are registered for the following events:</source>
-        <target>crwdns302216:0crwdne302216:0</target>
-      </trans-unit>
       <trans-unit id="label_category">
         <source>Category</source>
         <target>crwdns302222:0crwdne302222:0</target>
@@ -1261,14 +1245,6 @@
       <trans-unit id="message_noResults">
         <source>Sorry, currently no events could be found.</source>
         <target>crwdns302462:0crwdne302462:0</target>
-      </trans-unit>
-      <trans-unit id="message_pleaseLogIn">
-        <source>Please log in to view this page.</source>
-        <target>crwdns302468:0crwdne302468:0</target>
-      </trans-unit>
-      <trans-unit id="message_pleaseLogIn_informal">
-        <source>Please log in to view this page.</source>
-        <target>crwdns302470:0crwdne302470:0</target>
       </trans-unit>
       <trans-unit id="message_noRegistrations">
         <source>For this event, there are no registrations yet.</source>
