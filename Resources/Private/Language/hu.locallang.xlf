@@ -1149,10 +1149,6 @@
         <source>Dates for this topic</source>
         <target state="translated">A téma időpontjai</target>
       </trans-unit>
-      <trans-unit id="label_eventsnextday">
-        <source>Subsequent events</source>
-        <target state="translated">Követő események</target>
-      </trans-unit>
       <trans-unit id="label_back">
         <source>Back to listing</source>
         <target state="translated">Vissza a listához</target>
