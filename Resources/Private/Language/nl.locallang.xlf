@@ -299,14 +299,6 @@
         <source>Selected options</source>
         <target state="final">Extra informatie</target>
       </trans-unit>
-      <trans-unit id="message_notLoggedIn" approved="yes">
-        <source>Please log in first.</source>
-        <target state="final">Sorry, U bent niet ingelogd.</target>
-      </trans-unit>
-      <trans-unit id="message_notLoggedIn_informal" approved="yes">
-        <source>Please log in first.</source>
-        <target state="final">Sorry, je bent niet ingelogd.</target>
-      </trans-unit>
       <trans-unit id="message_alreadyRegistered" approved="yes">
         <source>You already have registered for this event.</source>
         <target state="final">U heeft zich al geregistreerd voor dit evenement.</target>
@@ -1029,14 +1021,6 @@
         <source>Search</source>
         <target state="final">Zoek</target>
       </trans-unit>
-      <trans-unit id="label_myevents" approved="yes">
-        <source>You are registered for the following events:</source>
-        <target state="final">U bent voor de volgende evenementen geregistreerd:</target>
-      </trans-unit>
-      <trans-unit id="label_myevents_informal" approved="yes">
-        <source>You are registered for the following events:</source>
-        <target state="final">Jij bent voor de volgende evenementen geregistreerd:</target>
-      </trans-unit>
       <trans-unit id="label_category" approved="yes">
         <source>Category</source>
         <target state="final">Categorie</target>
@@ -1336,14 +1320,6 @@
       <trans-unit id="message_noResults" approved="yes">
         <source>Sorry, currently no events could be found.</source>
         <target state="final">Sorry, op dit moment zijn er geen evenementen gevonden.</target>
-      </trans-unit>
-      <trans-unit id="message_pleaseLogIn" approved="yes">
-        <source>Please log in to view this page.</source>
-        <target state="final">Log in om deze pagina te kunnen zien.</target>
-      </trans-unit>
-      <trans-unit id="message_pleaseLogIn_informal" approved="yes">
-        <source>Please log in to view this page.</source>
-        <target state="final">Log in om deze pagina te kunnen zien.</target>
       </trans-unit>
       <trans-unit id="message_noRegistrations" approved="yes">
         <source>For this event, there are no registrations yet.</source>
