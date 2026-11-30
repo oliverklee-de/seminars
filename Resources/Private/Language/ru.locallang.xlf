@@ -299,14 +299,6 @@
         <source>Selected options</source>
         <target state="final">Следующая информация:</target>
       </trans-unit>
-      <trans-unit id="message_notLoggedIn" approved="yes">
-        <source>Please log in first.</source>
-        <target state="final">Извините, вы не вошли в систему.</target>
-      </trans-unit>
-      <trans-unit id="message_notLoggedIn_informal" approved="yes">
-        <source>Please log in first.</source>
-        <target state="final">Извините, вы не вошли в систему.</target>
-      </trans-unit>
       <trans-unit id="message_alreadyRegistered" approved="yes">
         <source>You already have registered for this event.</source>
         <target state="final">Вы уже зарегистрированы на это мероприятие</target>
@@ -1029,14 +1021,6 @@
         <source>Search</source>
         <target state="final">Поиск</target>
       </trans-unit>
-      <trans-unit id="label_myevents" approved="yes">
-        <source>You are registered for the following events:</source>
-        <target state="final">Вы зарегистрированы на следующие мероприятия:</target>
-      </trans-unit>
-      <trans-unit id="label_myevents_informal" approved="yes">
-        <source>You are registered for the following events:</source>
-        <target state="final">Вы зарегистрированы на следующие мероприятия:</target>
-      </trans-unit>
       <trans-unit id="label_category" approved="yes">
         <source>Category</source>
         <target state="final">Категория</target>
@@ -1336,14 +1320,6 @@
       <trans-unit id="message_noResults" approved="yes">
         <source>Sorry, currently no events could be found.</source>
         <target state="final">Не найдено ни одного мероприятия.</target>
-      </trans-unit>
-      <trans-unit id="message_pleaseLogIn" approved="yes">
-        <source>Please log in to view this page.</source>
-        <target state="final">Пожалуйста, войдите в систему чтобы просмотреть эту страницу.</target>
-      </trans-unit>
-      <trans-unit id="message_pleaseLogIn_informal" approved="yes">
-        <source>Please log in to view this page.</source>
-        <target state="final">Пожалуйста, войдите в систему чтобы просмотреть эту страницу.</target>
       </trans-unit>
       <trans-unit id="message_noRegistrations" approved="yes">
         <source>For this event, there are no registrations yet.</source>
