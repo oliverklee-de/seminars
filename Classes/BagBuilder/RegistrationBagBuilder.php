@@ -81,19 +81,6 @@ class RegistrationBagBuilder extends AbstractBagBuilder
     }
 
     /**
-     * Sets the `ORDER BY` by statement for the bag to build and joins the
-     * registration results with the corresponding events.
-     *
-     * @param string $orderBy the ORDER BY statement to set, may be empty
-     */
-    public function setOrderByEventColumn(string $orderBy): void
-    {
-        $this->addAdditionalTableName('tx_seminars_seminars');
-        $this->whereClauseParts['orderByEvent'] = 'tx_seminars_attendances.seminar = tx_seminars_seminars.uid';
-        $this->setOrderBy($orderBy);
-    }
-
-    /**
      * Limits the bag to registrations to which a non-deleted FE user record
      * exists.
      */
