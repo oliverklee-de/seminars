@@ -692,10 +692,6 @@
         <source>Topic List</source>
         <target>crwdns302044:0crwdne302044:0</target>
       </trans-unit>
-      <trans-unit id="seminars.pi_flexform.my_events">
-        <source>My Events</source>
-        <target>crwdns302046:0crwdne302046:0</target>
-      </trans-unit>
       <trans-unit id="seminars.pi_flexform.category_list">
         <source>Category List</source>
         <target>crwdns302054:0crwdne302054:0</target>
@@ -1105,10 +1101,6 @@
       <trans-unit id="label_eventsnextday">
         <source>Subsequent events</source>
         <target>crwdns302330:0crwdne302330:0</target>
-      </trans-unit>
-      <trans-unit id="label_edit">
-        <source>Edit</source>
-        <target>crwdns302332:0crwdne302332:0</target>
       </trans-unit>
       <trans-unit id="label_back">
         <source>Back to listing</source>
