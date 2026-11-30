@@ -299,14 +299,6 @@
         <source>Selected options</source>
         <target state="final">Weitere Informationen:</target>
       </trans-unit>
-      <trans-unit id="message_notLoggedIn" approved="yes">
-        <source>Please log in first.</source>
-        <target state="final">Sie sind nicht eingeloggt.</target>
-      </trans-unit>
-      <trans-unit id="message_notLoggedIn_informal" approved="yes">
-        <source>Please log in first.</source>
-        <target state="final">Du bist nicht eingeloggt.</target>
-      </trans-unit>
       <trans-unit id="message_alreadyRegistered" approved="yes">
         <source>You already have registered for this event.</source>
         <target state="final">Sie sind für diese Veranstaltung bereits angemeldet.</target>
@@ -999,14 +991,6 @@ Zeige Ergebnisse ###SPAN_BEGIN###%s bis %s&lt;/span&gt; von ###SPAN_BEGIN###%s&l
         <source>Search</source>
         <target state="final">Suchen</target>
       </trans-unit>
-      <trans-unit id="label_myevents" approved="yes">
-        <source>You are registered for the following events:</source>
-        <target state="final">Sie sind für die folgenden Veranstaltungen angemeldet:</target>
-      </trans-unit>
-      <trans-unit id="label_myevents_informal" approved="yes">
-        <source>You are registered for the following events:</source>
-        <target state="final">Du bist für die folgenden Veranstaltungen angemeldet:</target>
-      </trans-unit>
       <trans-unit id="label_category" approved="yes">
         <source>Category</source>
         <target state="final">Kategorie</target>
@@ -1301,14 +1285,6 @@ Du kannst die Liste der angezeigten Veranstaltungen filtern. Um wieder alle Vera
       <trans-unit id="message_noResults" approved="yes">
         <source>Sorry, currently no events could be found.</source>
         <target state="final">Momentan konnten leider keine Veranstaltungen gefunden werden.</target>
-      </trans-unit>
-      <trans-unit id="message_pleaseLogIn" approved="yes">
-        <source>Please log in to view this page.</source>
-        <target state="final">Bitte loggen Sie sich ein, um diese Seite zu sehen.</target>
-      </trans-unit>
-      <trans-unit id="message_pleaseLogIn_informal" approved="yes">
-        <source>Please log in to view this page.</source>
-        <target state="final">Bitte logge dich ein, um diese Seite zu sehen.</target>
       </trans-unit>
       <trans-unit id="message_noRegistrations" approved="yes">
         <source>For this event, there are no registrations yet.</source>
