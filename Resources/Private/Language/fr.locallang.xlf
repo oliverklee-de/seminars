@@ -299,14 +299,6 @@
         <source>Selected options</source>
         <target state="final">Informations supplémentaires :</target>
       </trans-unit>
-      <trans-unit id="message_notLoggedIn" approved="yes">
-        <source>Please log in first.</source>
-        <target state="final">Désolé, vous n'êtes pas identifié.</target>
-      </trans-unit>
-      <trans-unit id="message_notLoggedIn_informal" approved="yes">
-        <source>Please log in first.</source>
-        <target state="final">Désolé, tu n'es pas identifié.</target>
-      </trans-unit>
       <trans-unit id="message_alreadyRegistered" approved="yes">
         <source>You already have registered for this event.</source>
         <target state="final">Vous êtes déjà enregistré à cet événement.</target>
@@ -1029,14 +1021,6 @@
         <source>Search</source>
         <target state="final">Recherche</target>
       </trans-unit>
-      <trans-unit id="label_myevents" approved="yes">
-        <source>You are registered for the following events:</source>
-        <target state="final">Vous êtes inscrit aux événements suivants :</target>
-      </trans-unit>
-      <trans-unit id="label_myevents_informal" approved="yes">
-        <source>You are registered for the following events:</source>
-        <target state="final">Tu es inscrit aux événements suivants :</target>
-      </trans-unit>
       <trans-unit id="label_category" approved="yes">
         <source>Category</source>
         <target state="final">Catégorie</target>
@@ -1336,14 +1320,6 @@
       <trans-unit id="message_noResults" approved="yes">
         <source>Sorry, currently no events could be found.</source>
         <target state="final">Désolé, aucun événement n'a pu être trouvé.</target>
-      </trans-unit>
-      <trans-unit id="message_pleaseLogIn" approved="yes">
-        <source>Please log in to view this page.</source>
-        <target state="final">Veuillez vous identifier pour accéder à cette page.</target>
-      </trans-unit>
-      <trans-unit id="message_pleaseLogIn_informal" approved="yes">
-        <source>Please log in to view this page.</source>
-        <target state="final">Merci de t'identifier pour accéder à cette page.</target>
       </trans-unit>
       <trans-unit id="message_noRegistrations" approved="yes">
         <source>For this event, there are no registrations yet.</source>
