@@ -829,9 +829,6 @@
       <trans-unit id="label_list_dates">
         <source>Dates for this topic</source>
       </trans-unit>
-      <trans-unit id="label_eventsnextday">
-        <source>Subsequent events</source>
-      </trans-unit>
       <trans-unit id="label_back">
         <source>Back to listing</source>
       </trans-unit>

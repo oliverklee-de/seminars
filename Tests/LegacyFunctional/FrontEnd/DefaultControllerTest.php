@@ -4746,10 +4746,10 @@ final class DefaultControllerTest extends FunctionalTestCase
         $this->subject->piVars['showUid'] = (string)$dateUid;
 
         $hook = $this->createMock(SeminarListView::class);
-        $hook->expects(self::exactly(2))->method('modifyListHeader')->with($this->subject);
-        $hook->expects(self::exactly(2))->method('modifyListRow')->with($this->subject);
-        $hook->expects(self::exactly(2))->method('modifyListFooter')->with($this->subject);
-        $hook->expects(self::exactly(2))->method('modifyEventBagBuilder');
+        $hook->expects(self::once())->method('modifyListHeader')->with($this->subject);
+        $hook->expects(self::once())->method('modifyListRow')->with($this->subject);
+        $hook->expects(self::once())->method('modifyListFooter')->with($this->subject);
+        $hook->expects(self::once())->method('modifyEventBagBuilder');
 
         $hookClass = \get_class($hook);
         $GLOBALS['TYPO3_CONF_VARS']['EXTCONF']['seminars'][SeminarListView::class][] = $hookClass;
