@@ -1082,10 +1082,6 @@
         <source>Dates for this topic</source>
         <target>crwdns302328:0crwdne302328:0</target>
       </trans-unit>
-      <trans-unit id="label_eventsnextday">
-        <source>Subsequent events</source>
-        <target>crwdns302330:0crwdne302330:0</target>
-      </trans-unit>
       <trans-unit id="label_back">
         <source>Back to listing</source>
         <target>crwdns302334:0crwdne302334:0</target>
