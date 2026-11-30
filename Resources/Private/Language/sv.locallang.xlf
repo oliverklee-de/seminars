@@ -1149,10 +1149,6 @@
         <source>Dates for this topic</source>
         <target state="needs-translation">Dates for this topic</target>
       </trans-unit>
-      <trans-unit id="label_eventsnextday">
-        <source>Subsequent events</source>
-        <target state="needs-translation">Subsequent events</target>
-      </trans-unit>
       <trans-unit id="label_back">
         <source>Back to listing</source>
         <target state="needs-translation">Back to listing</target>
