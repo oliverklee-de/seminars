@@ -1119,10 +1119,6 @@ Zeige Ergebnisse ###SPAN_BEGIN###%s bis %s&lt;/span&gt; von ###SPAN_BEGIN###%s&l
         <source>Dates for this topic</source>
         <target state="final">Termine für diese Veranstaltung</target>
       </trans-unit>
-      <trans-unit id="label_eventsnextday" approved="yes">
-        <source>Subsequent events</source>
-        <target state="final">Veranstaltungen im Anschluss</target>
-      </trans-unit>
       <trans-unit id="label_back" approved="yes">
         <source>Back to listing</source>
         <target state="final">Zur Übersicht</target>
