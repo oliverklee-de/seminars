@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace OliverKlee\Seminars\BagBuilder;
 
 use OliverKlee\Seminars\Bag\RegistrationBag;
-use OliverKlee\Seminars\Model\FrontEndUser;
 
 /**
  * This builder class creates customized registration bag objects.
@@ -79,32 +78,6 @@ class RegistrationBagBuilder extends AbstractBagBuilder
         }
 
         $this->whereClauseParts['seats'] = 'tx_seminars_attendances.seats<=' . $seats;
-    }
-
-    /**
-     * Limits the bag to registrations to the front-end user $user.
-     *
-     * These registration will either be those for which $user has signed up
-     * himself, or for which they have been entered as "additional registered
-     * persons".
-     *
-     * @param FrontEndUser|null $user the front-end user to limit the bag for,
-     *        set to null to remove the limitation
-     */
-    public function limitToAttendee(?FrontEndUser $user = null): void
-    {
-        if ($user === null) {
-            unset($this->whereClauseParts['attendee']);
-            return;
-        }
-
-        $whereClause = 'tx_seminars_attendances.user = ' . $user->getUid();
-        if ($user->getRegistration() !== null) {
-            $whereClause .= ' OR tx_seminars_attendances.uid = '
-                . $user->getRegistration()->getUid();
-        }
-
-        $this->whereClauseParts['attendee'] = $whereClause;
     }
 
     /**
