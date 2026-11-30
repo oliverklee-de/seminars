@@ -753,10 +753,6 @@
         <source>Topic List</source>
         <target state="final">Список тем</target>
       </trans-unit>
-      <trans-unit id="seminars.pi_flexform.my_events" approved="yes">
-        <source>My Events</source>
-        <target state="final">Мои мероприятия</target>
-      </trans-unit>
       <trans-unit id="seminars.pi_flexform.category_list" approved="yes">
         <source>Category List</source>
         <target state="final">Список категорий</target>
@@ -1172,10 +1168,6 @@
       <trans-unit id="label_eventsnextday" approved="yes">
         <source>Subsequent events</source>
         <target state="final">Следующие мероприятия</target>
-      </trans-unit>
-      <trans-unit id="label_edit" approved="yes">
-        <source>Edit</source>
-        <target state="final">Редактировать</target>
       </trans-unit>
       <trans-unit id="label_back" approved="yes">
         <source>Back to listing</source>
