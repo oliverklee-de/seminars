@@ -299,14 +299,6 @@
         <source>Selected options</source>
         <target state="translated">Kiválasztott opciók</target>
       </trans-unit>
-      <trans-unit id="message_notLoggedIn">
-        <source>Please log in first.</source>
-        <target state="translated">Kérjük, előbb jelentkezzen be.</target>
-      </trans-unit>
-      <trans-unit id="message_notLoggedIn_informal">
-        <source>Please log in first.</source>
-        <target state="translated">Kérjük, előbb jelentkezzen be.</target>
-      </trans-unit>
       <trans-unit id="message_alreadyRegistered">
         <source>You already have registered for this event.</source>
         <target state="translated">Ön már regisztrált erre az eseményre.</target>
@@ -1029,14 +1021,6 @@
         <source>Search</source>
         <target state="translated">Keresés</target>
       </trans-unit>
-      <trans-unit id="label_myevents">
-        <source>You are registered for the following events:</source>
-        <target state="translated">Ön a következő eseményekre regisztrált:</target>
-      </trans-unit>
-      <trans-unit id="label_myevents_informal">
-        <source>You are registered for the following events:</source>
-        <target state="translated">Ön a következő eseményekre regisztrált:</target>
-      </trans-unit>
       <trans-unit id="label_category">
         <source>Category</source>
         <target state="translated">Kategória</target>
@@ -1336,14 +1320,6 @@
       <trans-unit id="message_noResults">
         <source>Sorry, currently no events could be found.</source>
         <target state="translated">Sajnáljuk, jelenleg nem találhatóak események.</target>
-      </trans-unit>
-      <trans-unit id="message_pleaseLogIn">
-        <source>Please log in to view this page.</source>
-        <target state="translated">Az oldal megtekintéséhez kérjük, jelentkezzen be.</target>
-      </trans-unit>
-      <trans-unit id="message_pleaseLogIn_informal">
-        <source>Please log in to view this page.</source>
-        <target state="translated">Az oldal megtekintéséhez kérjük, jelentkezzen be.</target>
       </trans-unit>
       <trans-unit id="message_noRegistrations">
         <source>For this event, there are no registrations yet.</source>
