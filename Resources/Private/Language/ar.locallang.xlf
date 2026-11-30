@@ -753,10 +753,6 @@
         <source>Topic List</source>
         <target state="needs-translation">Topic List</target>
       </trans-unit>
-      <trans-unit id="seminars.pi_flexform.my_events">
-        <source>My Events</source>
-        <target state="needs-translation">My Events</target>
-      </trans-unit>
       <trans-unit id="seminars.pi_flexform.category_list">
         <source>Category List</source>
         <target state="needs-translation">Category List</target>
@@ -1172,10 +1168,6 @@
       <trans-unit id="label_eventsnextday">
         <source>Subsequent events</source>
         <target state="needs-translation">Subsequent events</target>
-      </trans-unit>
-      <trans-unit id="label_edit">
-        <source>Edit</source>
-        <target state="needs-translation">Edit</target>
       </trans-unit>
       <trans-unit id="label_back">
         <source>Back to listing</source>
