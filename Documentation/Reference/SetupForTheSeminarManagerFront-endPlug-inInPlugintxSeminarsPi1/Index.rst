@@ -463,36 +463,6 @@ override the corresponding value from TS Setup.**
 .. container:: table-row
 
    Property
-         speakerImageWidth
-
-   Data type
-         integer
-
-   Description
-         width of the speaker image in the event single view
-
-   Default
-         150
-
-
-.. container:: table-row
-
-   Property
-         speakerImageHeight
-
-   Data type
-         integer
-
-   Description
-         height of the speaker image in the event single view
-
-   Default
-         150
-
-
-.. container:: table-row
-
-   Property
          pages
 
    Data type

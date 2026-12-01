@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace OliverKlee\Seminars\OldModel;
 
-use TYPO3\CMS\Core\Resource\FileReference;
 use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
 use TYPO3\CMS\Frontend\Controller\TypoScriptFrontendController;
 
@@ -231,21 +230,5 @@ class LegacySpeaker extends AbstractModel
     public function setCancelationPeriod(int $cancelationPeriod): void
     {
         $this->setRecordPropertyInteger('cancelation_period', $cancelationPeriod);
-    }
-
-    public function hasImage(): bool
-    {
-        return $this->getRecordPropertyInteger('image') > 0;
-    }
-
-    public function getImage(): ?FileReference
-    {
-        if (!$this->hasImage()) {
-            return null;
-        }
-
-        $images = $this->getFileRepository()->findByRelation('tx_seminars_speakers', 'image', $this->getUid());
-
-        return \array_shift($images);
     }
 }

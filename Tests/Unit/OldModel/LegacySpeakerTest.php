@@ -156,24 +156,4 @@ final class LegacySpeakerTest extends UnitTestCase
 
         self::assertTrue($subject->hasCancelationPeriod());
     }
-
-    /**
-     * @test
-     */
-    public function hasImageWithoutImageReturnsFalse(): void
-    {
-        $subject = new LegacySpeaker();
-
-        self::assertFalse($subject->hasImage());
-    }
-
-    /**
-     * @test
-     */
-    public function hasImageWithImageReturnsTrue(): void
-    {
-        $subject = LegacySpeaker::fromData(['image' => 1]);
-
-        self::assertTrue($subject->hasImage());
-    }
 }

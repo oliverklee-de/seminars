@@ -85,12 +85,6 @@ plugin.tx_seminars_pi1 {
   # when to link to the single view: always, never, onlyForNonEmptyDescription
   linkToSingleView = always
 
-  # the width of the speaker image in the single view
-  speakerImageWidth = 150
-
-  # the height of the speaker image in the single view
-  speakerImageHeight = 150
-
   # The following variables don't have any default values provided.
   # You need to set them yourself for this extension to work correctly.
 

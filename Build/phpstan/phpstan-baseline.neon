@@ -846,16 +846,6 @@ parameters:
 			path: ../../Classes/OldModel/AbstractModel.php
 
 		-
-			message: "#^Cannot call method cObjGetSingle\\(\\) on TYPO3\\\\CMS\\\\Frontend\\\\ContentObject\\\\ContentObjectRenderer\\|null\\.$#"
-			count: 1
-			path: ../../Classes/OldModel/LegacyEvent.php
-
-		-
-			message: "#^Cannot call method getPublicUrl\\(\\) on TYPO3\\\\CMS\\\\Core\\\\Resource\\\\FileReference\\|null\\.$#"
-			count: 1
-			path: ../../Classes/OldModel/LegacyEvent.php
-
-		-
 			message: "#^Cannot call method getTitle\\(\\) on OliverKlee\\\\Seminars\\\\OldModel\\\\LegacyCategory\\|null\\.$#"
 			count: 1
 			path: ../../Classes/OldModel/LegacyEvent.php
