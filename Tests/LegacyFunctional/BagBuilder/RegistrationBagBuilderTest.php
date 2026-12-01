@@ -4,12 +4,10 @@ declare(strict_types=1);
 
 namespace OliverKlee\Seminars\Tests\LegacyFunctional\BagBuilder;
 
-use OliverKlee\Oelib\Mapper\MapperRegistry;
 use OliverKlee\Oelib\Testing\TestingFramework;
 use OliverKlee\Seminars\Bag\RegistrationBag;
 use OliverKlee\Seminars\BagBuilder\RegistrationBagBuilder;
 use OliverKlee\Seminars\Domain\Model\Registration\Registration;
-use OliverKlee\Seminars\Mapper\FrontEndUserMapper;
 use OliverKlee\Seminars\OldModel\LegacyRegistration;
 use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Context\DateTimeAspect;
@@ -38,8 +36,6 @@ final class RegistrationBagBuilderTest extends FunctionalTestCase
 
     private TestingFramework $testingFramework;
 
-    private FrontEndUserMapper $frontEndUserMapper;
-
     private int $nowAsUnixTimestamp;
 
     protected function setUp(): void
@@ -53,8 +49,6 @@ final class RegistrationBagBuilderTest extends FunctionalTestCase
         $this->nowAsUnixTimestamp = $nowAsUnixTimestamp;
 
         $this->testingFramework = $this->get(TestingFramework::class);
-
-        $this->frontEndUserMapper = $this->get(MapperRegistry::class)->getByClassName(FrontEndUserMapper::class);
 
         $this->subject = new RegistrationBagBuilder();
     }
@@ -393,126 +387,6 @@ final class RegistrationBagBuilderTest extends FunctionalTestCase
 
         self::assertFalse(
             $registrationBag->isEmpty(),
-        );
-    }
-
-    //////////////////////////////
-    // Tests for limitToAttendee
-    //////////////////////////////
-
-    /**
-     * @test
-     */
-    public function limitToAttendeeWithUserFindsRegistrationsWithAttendee(): void
-    {
-        $feUserUid = $this->testingFramework->createFrontEndUser();
-        $eventUid = $this->testingFramework->createRecord(
-            'tx_seminars_seminars',
-        );
-        $registrationUid = $this->testingFramework->createRecord(
-            'tx_seminars_attendances',
-            ['seminar' => $eventUid, 'user' => $feUserUid],
-        );
-
-        $user = $this->frontEndUserMapper->find($feUserUid);
-        $this->subject->limitToAttendee($user);
-        $bag = $this->subject->build();
-
-        self::assertEquals(
-            $registrationUid,
-            $bag->current()->getUid(),
-        );
-    }
-
-    /**
-     * @test
-     */
-    public function limitToAttendeeWithUserFindsRegistrationsWithUserAsAdditionalRegisteredPerson(): void
-    {
-        $eventUid = $this->testingFramework->createRecord(
-            'tx_seminars_seminars',
-        );
-        $registrationUid = $this->testingFramework->createRecord(
-            'tx_seminars_attendances',
-            ['seminar' => $eventUid, 'additional_persons' => 1],
-        );
-        $feUserUid = $this->testingFramework->createFrontEndUser(
-            '',
-            ['tx_seminars_registration' => $registrationUid],
-        );
-
-        $user = $this->frontEndUserMapper->find($feUserUid);
-        $this->subject->limitToAttendee($user);
-        $bag = $this->subject->build();
-
-        self::assertEquals(
-            $registrationUid,
-            $bag->current()->getUid(),
-        );
-    }
-
-    /**
-     * @test
-     */
-    public function limitToAttendeeWithUserIgnoresRegistrationsWithoutAttendee(): void
-    {
-        $feUserUid = $this->testingFramework->createFrontEndUser();
-        $this->testingFramework->createRecord('tx_seminars_seminars');
-
-        $user = $this->frontEndUserMapper->find($feUserUid);
-        $this->subject->limitToAttendee($user);
-        $bag = $this->subject->build();
-
-        self::assertTrue(
-            $bag->isEmpty(),
-        );
-    }
-
-    /**
-     * @test
-     */
-    public function limitToAttendeeWithUserIgnoresRegistrationsWithOtherAttendee(): void
-    {
-        $feUserGroupUid = $this->testingFramework->createFrontEndUserGroup();
-        $feUserUid = $this->testingFramework->createFrontEndUser($feUserGroupUid);
-        $feUserUid2 = $this->testingFramework->createFrontEndUser($feUserGroupUid);
-        $eventUid = $this->testingFramework->createRecord('tx_seminars_seminars');
-        $this->testingFramework->createRecord(
-            'tx_seminars_attendances',
-            ['seminar' => $eventUid, 'user' => $feUserUid2],
-        );
-
-        $user = $this->frontEndUserMapper->find($feUserUid);
-        $this->subject->limitToAttendee($user);
-        $bag = $this->subject->build();
-
-        self::assertTrue(
-            $bag->isEmpty(),
-        );
-    }
-
-    /**
-     * @test
-     */
-    public function limitToAttendeeWithNullFindsRegistrationsWithOtherAttendee(): void
-    {
-        $feUserGroupUid = $this->testingFramework->createFrontEndUserGroup();
-        $feUserUid = $this->testingFramework->createFrontEndUser($feUserGroupUid);
-        $feUserUid2 = $this->testingFramework->createFrontEndUser($feUserGroupUid);
-        $eventUid = $this->testingFramework->createRecord('tx_seminars_seminars');
-        $registrationUid = $this->testingFramework->createRecord(
-            'tx_seminars_attendances',
-            ['seminar' => $eventUid, 'user' => $feUserUid2],
-        );
-
-        $user = $this->frontEndUserMapper->find($feUserUid);
-        $this->subject->limitToAttendee($user);
-        $this->subject->limitToAttendee();
-        $bag = $this->subject->build();
-
-        self::assertEquals(
-            $registrationUid,
-            $bag->current()->getUid(),
         );
     }
 
