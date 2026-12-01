@@ -8,6 +8,7 @@ use OliverKlee\Seminars\Domain\Model\AccommodationOption;
 use OliverKlee\Seminars\Domain\Model\Event\Event;
 use OliverKlee\Seminars\Domain\Model\Event\EventDateInterface;
 use OliverKlee\Seminars\Domain\Model\FoodOption;
+use OliverKlee\Seminars\Domain\Model\FrontendUser;
 use OliverKlee\Seminars\Domain\Model\RawDataInterface;
 use OliverKlee\Seminars\Domain\Model\RawDataTrait;
 use OliverKlee\Seminars\Domain\Model\RegistrationCheckbox;
@@ -24,7 +25,6 @@ use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
 class Registration extends AbstractEntity implements RawDataInterface
 {
     use RawDataTrait;
-    use AttendeesTrait;
     use BillingAddressTrait;
     use PaymentTrait;
 
@@ -136,6 +136,37 @@ class Registration extends AbstractEntity implements RawDataInterface
     protected bool $consentedToAdditionalTerms = false;
 
     protected ?\DateTime $registrationDate = null;
+
+    /**
+     * @var FrontendUser|null
+     * @phpstan-var FrontendUser|LazyLoadingProxy|null
+     * @Lazy
+     */
+    protected $user;
+
+    /**
+     * @Validate("NumberRange", options={"minimum": 1, "maximum": 999})
+     */
+    protected int $seats = 1;
+
+    protected bool $registeredThemselves = false;
+
+    /**
+     * @Validate("StringLength", options={"maximum": 16383})
+     */
+    protected string $attendeesNames = '';
+
+    /**
+     * @Validate("StringLength", options={"maximum": 1024})
+     * @Transient
+     */
+    protected string $jsonEncodedAdditionAttendees = '{}';
+
+    /**
+     * @var ObjectStorage<FrontendUser>
+     * @Lazy
+     */
+    protected ObjectStorage $additionalPersons;
 
     public function __construct()
     {
@@ -439,5 +470,96 @@ class Registration extends AbstractEntity implements RawDataInterface
     public function setRegistrationDate(\DateTime $registrationDate): void
     {
         $this->registrationDate = $registrationDate;
+    }
+
+    public function getUser(): ?FrontendUser
+    {
+        $user = $this->user;
+        if ($user instanceof LazyLoadingProxy) {
+            $user = $user->_loadRealInstance();
+            $user = ($user instanceof FrontendUser) ? $user : null;
+            $this->user = $user;
+        }
+
+        return $user;
+    }
+
+    public function setUser(FrontendUser $user): void
+    {
+        $this->user = $user;
+    }
+
+    public function belongsToUser(int $userUid): bool
+    {
+        if ($userUid <= 0) {
+            return false;
+        }
+        $user = $this->getUser();
+        if (!($user instanceof FrontendUser)) {
+            return false;
+        }
+
+        return $user->getUid() === $userUid;
+    }
+
+    public function getSeats(): int
+    {
+        return $this->seats;
+    }
+
+    public function setSeats(int $seats): void
+    {
+        $this->seats = $seats;
+    }
+
+    public function hasRegisteredThemselves(): bool
+    {
+        return $this->registeredThemselves;
+    }
+
+    public function setRegisteredThemselves(bool $registeredThemselves): void
+    {
+        $this->registeredThemselves = $registeredThemselves;
+    }
+
+    public function getAttendeesNames(): string
+    {
+        return $this->attendeesNames;
+    }
+
+    public function setAttendeesNames(string $attendeesNames): void
+    {
+        $this->attendeesNames = $attendeesNames;
+    }
+
+    public function getJsonEncodedAdditionAttendees(): string
+    {
+        return $this->jsonEncodedAdditionAttendees;
+    }
+
+    public function setJsonEncodedAdditionAttendees(string $json): void
+    {
+        $this->jsonEncodedAdditionAttendees = $json;
+    }
+
+    /**
+     * @return ObjectStorage<FrontendUser>
+     */
+    public function getAdditionalPersons(): ObjectStorage
+    {
+        return $this->additionalPersons;
+    }
+
+    /**
+     * @param ObjectStorage<FrontendUser> $persons
+     */
+    public function setAdditionalPersons(ObjectStorage $persons): void
+    {
+        $this->additionalPersons = $persons;
+    }
+
+    public function addAdditionalPerson(FrontendUser $person): void
+    {
+        $this->additionalPersons->attach($person);
     }
 }
