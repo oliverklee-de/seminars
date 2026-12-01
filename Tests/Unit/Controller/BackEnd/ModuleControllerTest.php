@@ -24,7 +24,6 @@ use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 
 /**
  * @covers \OliverKlee\Seminars\Controller\BackEnd\ModuleController
- * @covers \OliverKlee\Seminars\Controller\BackEnd\PageUidTrait
  */
 final class ModuleControllerTest extends UnitTestCase
 {

@@ -19,8 +19,6 @@ use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
  */
 class ModuleController extends ActionController
 {
-    use PageUidTrait;
-
     private ModuleTemplateFactory $moduleTemplateFactory;
 
     private EventRepository $eventRepository;
@@ -84,5 +82,18 @@ class ModuleController extends ActionController
         }
 
         return $response;
+    }
+
+    /**
+     * This method is only public for unit testing.
+     *
+     * @return int<0, max>
+     */
+    public function getPageUid(): int
+    {
+        $rawUid = $_GET['id'] ?? '0';
+        $uid = \is_string($rawUid) ? (int)$rawUid : 0;
+
+        return max(0, $uid);
     }
 }
