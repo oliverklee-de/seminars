@@ -1070,10 +1070,6 @@
         <source>prebook</source>
         <target>crwdns367058:0crwdne367058:0</target>
       </trans-unit>
-      <trans-unit id="label_onlineUnregistration">
-        <source>unregister</source>
-        <target>crwdns367060:0crwdne367060:0</target>
-      </trans-unit>
       <trans-unit id="label_list_otherdates">
         <source>Other dates for this topic</source>
         <target>crwdns302326:0crwdne302326:0</target>
