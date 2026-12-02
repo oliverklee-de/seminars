@@ -7,8 +7,6 @@ namespace OliverKlee\Seminars\Domain\Model;
 /**
  * Adds raw data methods (particularly helpful for creating icons in the backend).
  *
- * The default implementation is the `RawDataTrait`.
- *
  * @internal
  */
 interface RawDataInterface
