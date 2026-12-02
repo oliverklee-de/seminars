@@ -24,7 +24,6 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 /**
  * @covers \OliverKlee\Seminars\Domain\Model\RawDataTrait
- * @covers \OliverKlee\Seminars\Domain\Model\Registration\AttendeesTrait
  * @covers \OliverKlee\Seminars\Domain\Model\Registration\BillingAddressTrait
  * @covers \OliverKlee\Seminars\Domain\Model\Registration\PaymentTrait
  * @covers \OliverKlee\Seminars\Domain\Model\Registration\Registration
@@ -112,7 +111,7 @@ final class RegistrationRepositoryTest extends FunctionalTestCase
     /**
      * @test
      */
-    public function mapsAllModelFieldsFromTheAttendeesTrait(): void
+    public function mapsAllAttendeeFields(): void
     {
         $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/RegistrationWithAllFields.csv');
 
