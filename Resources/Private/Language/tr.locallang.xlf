@@ -1131,10 +1131,6 @@
         <source>prebook</source>
         <target state="needs-translation">prebook</target>
       </trans-unit>
-      <trans-unit id="label_onlineUnregistration">
-        <source>unregister</source>
-        <target state="translated">kaydı sil</target>
-      </trans-unit>
       <trans-unit id="label_list_otherdates">
         <source>Other dates for this topic</source>
         <target state="needs-translation">Other dates for this topic</target>
