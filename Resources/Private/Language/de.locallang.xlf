@@ -1294,10 +1294,6 @@ Du kannst die Liste der angezeigten Veranstaltungen filtern. Um wieder alle Vera
         <source>Please enter a maximum age that is at equal to or greater than the minimum age.</source>
         <target state="final">Bitte geben Sie ein Höchstalter an, das mindestens so groß wie das Mindestalter ist.</target>
       </trans-unit>
-      <trans-unit id="speakerImage.alt" approved="yes">
-        <source>portrait image</source>
-        <target state="final">Porträt</target>
-      </trans-unit>
       <trans-unit id="label_date_of_birth" approved="yes">
         <source>Date of birth</source>
         <target state="final">Geburtsdatum</target>
