@@ -1107,10 +1107,6 @@ Zeige Ergebnisse ###SPAN_BEGIN###%s bis %s&lt;/span&gt; von ###SPAN_BEGIN###%s&l
         <source>prebook</source>
         <target state="final">voranmelden</target>
       </trans-unit>
-      <trans-unit id="label_onlineUnregistration" approved="yes">
-        <source>unregister</source>
-        <target state="final">abmelden</target>
-      </trans-unit>
       <trans-unit id="label_list_otherdates" approved="yes">
         <source>Other dates for this topic</source>
         <target state="final">Andere Termine für diese Veranstaltung</target>
