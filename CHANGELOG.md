@@ -193,6 +193,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Removed
 
+- Drop the speaker image from the legacy event single view (#5573)
 - Drop the list of next-day events from the legacy single view (#5563)
 - Drop the legacy "my events" view (#5555, #5556, #5558, #5559)
 - Drop the legacy `Category` model and mapper (#5486)

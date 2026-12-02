@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace OliverKlee\Seminars\Tests\Functional\OldModel;
 
 use OliverKlee\Seminars\OldModel\LegacySpeaker;
-use TYPO3\CMS\Core\Resource\FileReference;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 /**
@@ -83,41 +82,5 @@ final class LegacySpeakerTest extends FunctionalTestCase
         $subject = LegacySpeaker::fromUid(5);
 
         self::assertSame('Speaking, TYPO3 extension development', $subject->getSkillsShort());
-    }
-
-    /**
-     * @test
-     */
-    public function getImageWithoutImageReturnsNull(): void
-    {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Speakers.csv');
-
-        $subject = new LegacySpeaker(1);
-
-        self::assertNull($subject->getImage());
-    }
-
-    /**
-     * @test
-     */
-    public function getImageWithPositiveImageCountWithoutFileReferenceReturnsNull(): void
-    {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Speakers.csv');
-
-        $subject = new LegacySpeaker(2);
-
-        self::assertNull($subject->getImage());
-    }
-
-    /**
-     * @test
-     */
-    public function getImageWithFileReferenceReturnsFileReference(): void
-    {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Speakers.csv');
-
-        $subject = new LegacySpeaker(3);
-
-        self::assertInstanceOf(FileReference::class, $subject->getImage());
     }
 }

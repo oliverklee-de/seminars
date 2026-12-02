@@ -23,6 +23,7 @@ use OliverKlee\Seminars\Service\RegistrationManager;
 use OliverKlee\Seminars\Templating\TemplateHelper;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Resource\FileReference;
+use TYPO3\CMS\Core\Resource\FileRepository;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
 use TYPO3\CMS\Frontend\Controller\TypoScriptFrontendController;
@@ -464,30 +465,11 @@ class LegacyEvent extends AbstractTimeSpan
                 'speaker_item_description',
                 $speaker->hasDescription() ? $speaker->getDescription() : '',
             );
-            $plugin->setMarker(
-                'speaker_image',
-                $speaker->hasImage() ? $this->renderSpeakerImage($speaker, $plugin) : '',
-            );
+            $plugin->setMarker('speaker_image', '');
             $result[] = $plugin->getSubpart('SPEAKER_LIST_ITEM');
         }
 
         return \implode("\n", $result);
-    }
-
-    private function renderSpeakerImage(LegacySpeaker $speaker, TemplateHelper $plugin): string
-    {
-        $imageConfiguration = [
-            'altText' => $plugin->translate('speakerImage.alt'),
-            'titleText' => $plugin->translate('speakerImage.alt'),
-            'params' => 'class="speaker-image"',
-            'file' => $speaker->getImage()->getPublicUrl(),
-            'file.' => [
-                'width' => $plugin->getConfValueInteger('speakerImageWidth') . 'c',
-                'height' => $plugin->getConfValueInteger('speakerImageHeight') . 'c',
-            ],
-        ];
-
-        return $plugin->getContentObjectRenderer()->cObjGetSingle('IMAGE', $imageConfiguration);
     }
 
     /**
@@ -2381,6 +2363,11 @@ class LegacyEvent extends AbstractTimeSpan
         }
 
         return $attachments;
+    }
+
+    private function getFileRepository(): FileRepository
+    {
+        return GeneralUtility::makeInstance(FileRepository::class);
     }
 
     public function hasImage(): bool
