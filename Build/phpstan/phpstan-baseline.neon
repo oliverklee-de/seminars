@@ -1301,11 +1301,6 @@ parameters:
 			path: ../../Tests/Functional/OldModel/AbstractModelTest.php
 
 		-
-			message: "#^Cannot call method createMmRecords\\(\\) on OliverKlee\\\\Seminars\\\\Tests\\\\Unit\\\\OldModel\\\\Fixtures\\\\TestingModel\\|null\\.$#"
-			count: 7
-			path: ../../Tests/Functional/OldModel/AbstractModelTest.php
-
-		-
 			message: "#^Cannot call method setTitle\\(\\) on OliverKlee\\\\Seminars\\\\Tests\\\\Unit\\\\OldModel\\\\Fixtures\\\\TestingModel\\|null\\.$#"
 			count: 2
 			path: ../../Tests/Functional/OldModel/AbstractModelTest.php

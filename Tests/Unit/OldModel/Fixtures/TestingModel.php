@@ -38,20 +38,12 @@ final class TestingModel extends AbstractModel
     }
 
     /**
-     * Adds m:n records that are referenced by this record.
+     * Sets the title element of the record data array.
      *
-     * Before this function may be called, $this->recordData['uid'] must be set correctly.
-     *
-     * @param non-empty-string $mmTable the name of the m:n table, having the fields uid_local, uid_foreign and sorting
-     * @param array<int> $references UIDs of records from the foreign table to which we should create references
-     *
-     * @return int<0, max> the number of created m:n records
-     *
-     * @throws \InvalidArgumentException
-     * @throws \BadMethodCallException
+     * @param string $title the value that will be written into the title element
      */
-    public function createMmRecords(string $mmTable, array $references): int
+    public function setTitle(string $title): void
     {
-        return parent::createMmRecords($mmTable, $references);
+        $this->setRecordPropertyString('title', $title);
     }
 }
