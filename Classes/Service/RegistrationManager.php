@@ -248,33 +248,6 @@ class RegistrationManager implements SingletonInterface
     }
 
     /**
-     * Creates an HTML link to the unregistration page (if a user is logged in).
-     *
-     * @param LegacyRegistration $registration a registration from which we'll get the UID
-     *        for our GET parameters
-     *
-     * @return string HTML code with the link
-     */
-    public function getLinkToUnregistrationPage(TemplateHelper $plugin, LegacyRegistration $registration): string
-    {
-        return $this->getContentObjectRendererFromPlugin($plugin)->typoLink(
-            $this->translate('label_onlineUnregistration'),
-            [
-                'parameter' => (string)$plugin->getConfValueInteger('registerPID'),
-                'additionalParams' => HttpUtility::buildQueryString(
-                    [
-                        'tx_seminars_eventregistration' => [
-                            'controller' => 'EventUnregistration',
-                            'registration' => $registration->getUid(),
-                        ],
-                    ],
-                    '&',
-                ),
-            ],
-        );
-    }
-
-    /**
      * Checks whether a front-end user is already registered for this seminar.
      *
      * This method must not be called when no front-end user is logged in!
