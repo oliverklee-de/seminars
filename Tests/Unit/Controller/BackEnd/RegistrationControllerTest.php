@@ -28,7 +28,6 @@ use TYPO3\TestingFramework\Core\AccessibleObjectInterface;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 
 /**
- * @covers \OliverKlee\Seminars\Controller\BackEnd\PageUidTrait
  * @covers \OliverKlee\Seminars\Controller\BackEnd\RegistrationController
  */
 final class RegistrationControllerTest extends UnitTestCase
