@@ -1137,10 +1137,6 @@
         <source>prebook</source>
         <target state="needs-translation">prebook</target>
       </trans-unit>
-      <trans-unit id="label_onlineUnregistration">
-        <source>unregister</source>
-        <target state="needs-translation">unregister</target>
-      </trans-unit>
       <trans-unit id="label_list_otherdates" approved="yes">
         <source>Other dates for this topic</source>
         <target state="final">Autres dates pour ce sujet</target>
