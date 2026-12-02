@@ -4237,33 +4237,6 @@ final class DefaultControllerTest extends FunctionalTestCase
     /**
      * @test
      */
-    public function singleViewForEventWithRegistrationBeginInFutureShowsRegistrationOpensOnMessage(): void
-    {
-        $registrationBegin = $this->nowAsUnixTimestamp + 40;
-        $this->subject->setConfigurationValue('enableRegistration', true);
-        $this->testingFramework->changeRecord(
-            'tx_seminars_seminars',
-            $this->seminarUid,
-            [
-                'needs_registration' => 1,
-                'attendees_max' => 0,
-                'begin_date' => $this->nowAsUnixTimestamp + 42,
-                'begin_date_registration' => $registrationBegin,
-            ],
-        );
-
-        $this->subject->setConfigurationValue('what_to_display', 'single_view');
-        $this->subject->piVars['showUid'] = $this->seminarUid;
-
-        self::assertStringContainsString(
-            \sprintf($this->translate('message_registrationOpensOn'), \date('Y-m-d H:i', $registrationBegin)),
-            $this->subject->main('', []),
-        );
-    }
-
-    /**
-     * @test
-     */
     public function singleViewForEventWithRegistrationBeginInPastShowsRegistrationLink(): void
     {
         $this->subject->setConfigurationValue('enableRegistration', true);
