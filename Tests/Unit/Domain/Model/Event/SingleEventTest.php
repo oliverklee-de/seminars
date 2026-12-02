@@ -38,7 +38,6 @@ use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
  * @covers \OliverKlee\Seminars\Domain\Model\Event\EventTopicTrait
  * @covers \OliverKlee\Seminars\Domain\Model\Event\EventTrait
  * @covers \OliverKlee\Seminars\Domain\Model\Event\SingleEvent
- * @covers \OliverKlee\Seminars\Domain\Model\RawDataTrait
  */
 final class SingleEventTest extends UnitTestCase
 {

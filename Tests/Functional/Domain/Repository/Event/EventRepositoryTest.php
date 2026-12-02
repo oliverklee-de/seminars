@@ -38,7 +38,6 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  * @covers \OliverKlee\Seminars\Domain\Model\Event\EventTopicTrait
  * @covers \OliverKlee\Seminars\Domain\Model\Event\EventTrait
  * @covers \OliverKlee\Seminars\Domain\Model\Event\SingleEvent
- * @covers \OliverKlee\Seminars\Domain\Model\RawDataTrait
  * @covers \OliverKlee\Seminars\Domain\Repository\AbstractRawDataCapableRepository
  * @covers \OliverKlee\Seminars\Domain\Repository\Event\EventRepository
  */

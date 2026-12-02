@@ -37,7 +37,6 @@ use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
  * @covers \OliverKlee\Seminars\Domain\Model\Event\EventDateTrait
  * @covers \OliverKlee\Seminars\Domain\Model\Event\EventTopicTrait
  * @covers \OliverKlee\Seminars\Domain\Model\Event\EventTrait
- * @covers \OliverKlee\Seminars\Domain\Model\RawDataTrait
  */
 final class EventDateTest extends UnitTestCase
 {
