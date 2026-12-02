@@ -1329,10 +1329,6 @@
         <source>Please enter a maximum age that is at equal to or greater than the minimum age.</source>
         <target state="translated">A maximális életkor legyen egyenlő a minimális életkorral vagy nagyobb annál.</target>
       </trans-unit>
-      <trans-unit id="speakerImage.alt">
-        <source>portrait image</source>
-        <target state="translated">álló formátumú kép</target>
-      </trans-unit>
       <trans-unit id="label_date_of_birth">
         <source>Date of birth</source>
         <target state="translated">Születési dátum</target>
