@@ -1137,10 +1137,6 @@
         <source>prebook</source>
         <target state="translated">előfoglalás</target>
       </trans-unit>
-      <trans-unit id="label_onlineUnregistration">
-        <source>unregister</source>
-        <target state="translated">regisztráció törlése</target>
-      </trans-unit>
       <trans-unit id="label_list_otherdates">
         <source>Other dates for this topic</source>
         <target state="translated">A téma további időpontjai</target>
