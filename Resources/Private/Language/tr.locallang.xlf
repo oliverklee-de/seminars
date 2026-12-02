@@ -1323,10 +1323,6 @@
         <source>Please enter a maximum age that is at equal to or greater than the minimum age.</source>
         <target state="needs-translation">Please enter a maximum age that is at equal to or greater than the minimum age.</target>
       </trans-unit>
-      <trans-unit id="speakerImage.alt">
-        <source>portrait image</source>
-        <target state="needs-translation">portrait image</target>
-      </trans-unit>
       <trans-unit id="label_date_of_birth">
         <source>Date of birth</source>
         <target state="needs-translation">Date of birth</target>
