@@ -327,45 +327,6 @@ abstract class AbstractModel
     }
 
     /**
-     * Adds m:n records that are referenced by this record.
-     *
-     * Before this function may be called, $this->recordData['uid'] must be set correctly.
-     *
-     * @param non-empty-string $mmTable the name of the m:n table, having the fields uid_local, uid_foreign and sorting
-     * @param array<int> $references UIDs of records from the foreign table to which we should create references
-     *
-     * @return int<0, max> the number of created m:n records
-     *
-     * @throws \InvalidArgumentException
-     * @throws \BadMethodCallException
-     */
-    protected function createMmRecords(string $mmTable, array $references): int
-    {
-        if (!$this->hasUid()) {
-            throw new \BadMethodCallException('createMmRecords may only be called on objects with a UID.', 1333292371);
-        }
-
-        $dataTemplate = ['uid_local' => $this->getUid()];
-
-        $connection = self::getConnectionForTable($mmTable);
-        $recordCount = 0;
-        foreach ($references as $foreignUid) {
-            if ($foreignUid <= 0) {
-                continue;
-            }
-
-            $data = \array_merge(
-                $dataTemplate,
-                ['uid_foreign' => $foreignUid, 'sorting' => $recordCount + 1],
-            );
-            $connection->insert($mmTable, $data);
-            $recordCount++;
-        }
-
-        return $recordCount;
-    }
-
-    /**
      * @return int<0, max> our UID (or 0 if there is an error)
      */
     public function getUid(): int
@@ -395,29 +356,6 @@ abstract class AbstractModel
     public function getTitle(): string
     {
         return $this->getRecordPropertyString('title');
-    }
-
-    /**
-     * Sets the title element of the record data array.
-     *
-     * @param string $title the value that will be written into the title element
-     */
-    public function setTitle(string $title): void
-    {
-        $this->setRecordPropertyString('title', $title);
-    }
-
-    /**
-     * Returns this record's page UID.
-     *
-     * @return int<0, max> the page UID for this record
-     */
-    public function getPageUid(): int
-    {
-        $pid = $this->getRecordPropertyInteger('pid');
-        \assert($pid >= 0);
-
-        return $pid;
     }
 
     /**
@@ -569,24 +507,5 @@ abstract class AbstractModel
         \assert($now > 0);
 
         return $now;
-    }
-
-    /**
-     * Returns the UID of the logged-in front-end user (or 0 if no user is logged in).
-     *
-     * @return int<0, max>
-     */
-    protected function getLoggedInFrontEndUserUid(): int
-    {
-        $userUid = $this->context->getPropertyFromAspect('frontend.user', 'id');
-        \assert(\is_int($userUid));
-        \assert($userUid >= 0);
-
-        return $userUid;
-    }
-
-    protected function isLoggedIn(): bool
-    {
-        return $this->context->getAspect('frontend.user')->isLoggedIn();
     }
 }

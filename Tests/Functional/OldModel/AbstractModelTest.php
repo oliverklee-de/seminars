@@ -35,15 +35,12 @@ final class AbstractModelTest extends FunctionalTestCase
 
     private Connection $testTableConnection;
 
-    private Connection $mmTableConnection;
-
     protected function setUp(): void
     {
         parent::setUp();
 
         $connectionPool = $this->get(ConnectionPool::class);
         $this->testTableConnection = $connectionPool->getConnectionForTable('tx_seminars_test');
-        $this->mmTableConnection = $connectionPool->getConnectionForTable('tx_seminars_test_test_mm');
 
         $context = $this->get(Context::class);
         $context->setAspect('date', new DateTimeAspect(new \DateTimeImmutable('2018-04-26 12:42:23')));
@@ -459,102 +456,5 @@ final class AbstractModelTest extends FunctionalTestCase
         $result = $this->testTableConnection->select(['*'], 'tx_seminars_test', ['uid' => $model->getUid()]);
         $recordInDatabase = $result->fetchAssociative();
         self::assertSame($this->now, (int)$recordInDatabase['tstamp']);
-    }
-
-    /**
-     * @test
-     */
-    public function createMmRecordsWithEmptyReferencesReturnsZero(): void
-    {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
-        $subject = TestingModel::fromUid(1);
-
-        $result = $subject->createMmRecords('tx_seminars_test_test_mm', []);
-
-        self::assertSame(0, $result);
-    }
-
-    /**
-     * @test
-     */
-    public function createMmRecordsWithOneReferenceReturnsOne(): void
-    {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
-        $subject = TestingModel::fromUid(1);
-
-        $result = $subject->createMmRecords('tx_seminars_test_test_mm', [42]);
-
-        self::assertSame(1, $result);
-    }
-
-    /**
-     * @test
-     */
-    public function createMmRecordsWithTwoReferencesReturnsTwo(): void
-    {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
-        $subject = TestingModel::fromUid(1);
-
-        $result = $subject->createMmRecords('tx_seminars_test_test_mm', [42, 31]);
-
-        self::assertSame(2, $result);
-    }
-
-    /**
-     * @test
-     */
-    public function createMmRecordsNotCountsZeroReferences(): void
-    {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
-        $subject = TestingModel::fromUid(1);
-
-        $result = $subject->createMmRecords('tx_seminars_test_test_mm', [0]);
-
-        self::assertSame(0, $result);
-    }
-
-    /**
-     * @test
-     */
-    public function createMmRecordsCreatesRecordWithLocalAndForeignUid(): void
-    {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
-        $subject = TestingModel::fromUid(1);
-
-        $subject->createMmRecords('tx_seminars_test_test_mm', [42]);
-
-        $recordCount =
-            $this->mmTableConnection->count('*', 'tx_seminars_test_test_mm', ['uid_local' => 1, 'uid_foreign' => 42]);
-        self::assertSame(1, $recordCount);
-    }
-
-    /**
-     * @test
-     */
-    public function createMmRecordsNotCreatesRecordForZeroReference(): void
-    {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
-        $subject = TestingModel::fromUid(1);
-
-        $subject->createMmRecords('tx_seminars_test_test_mm', [0]);
-
-        $recordCount = $this->mmTableConnection->count('*', 'tx_seminars_test_test_mm', ['uid_local' => 1]);
-        self::assertSame(0, $recordCount);
-    }
-
-    /**
-     * @test
-     */
-    public function createMmRecordsCreatesIncreasingSortingInReferenceOrder(): void
-    {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
-        $subject = TestingModel::fromUid(1);
-
-        $subject->createMmRecords('tx_seminars_test_test_mm', [42, 31]);
-
-        $statement = $this->mmTableConnection->select(['sorting'], 'tx_seminars_test_test_mm', ['uid_local' => 1]);
-        $recordInDatabase = $statement->fetchAllAssociative();
-
-        self::assertSame([['sorting' => 1], ['sorting' => 2]], $recordInDatabase);
     }
 }
