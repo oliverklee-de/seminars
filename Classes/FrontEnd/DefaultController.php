@@ -1004,7 +1004,7 @@ class DefaultController extends TemplateHelper
             'registration',
             $this->registrationManager->canRegisterIfLoggedIn($this->seminar)
                 ? $this->registrationManager->getLinkToRegistrationPage($this, $this->seminar)
-                : $this->registrationManager->canRegisterIfLoggedInMessage($this->seminar),
+                : '',
         );
     }
 
