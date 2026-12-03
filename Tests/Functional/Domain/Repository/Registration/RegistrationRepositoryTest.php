@@ -23,7 +23,6 @@ use TYPO3\CMS\Extbase\Persistence\Repository;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 /**
- * @covers \OliverKlee\Seminars\Domain\Model\Registration\PaymentTrait
  * @covers \OliverKlee\Seminars\Domain\Model\Registration\Registration
  * @covers \OliverKlee\Seminars\Domain\Repository\AbstractRawDataCapableRepository
  * @covers \OliverKlee\Seminars\Domain\Repository\Registration\RegistrationRepository
@@ -125,7 +124,7 @@ final class RegistrationRepositoryTest extends FunctionalTestCase
     /**
      * @test
      */
-    public function mapsAllModelBillingAddressFields(): void
+    public function mapsAllBillingAddressFields(): void
     {
         $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/RegistrationWithAllFields.csv');
 
@@ -145,7 +144,7 @@ final class RegistrationRepositoryTest extends FunctionalTestCase
     /**
      * @test
      */
-    public function mapsAllModelFieldsFromThePaymentTrait(): void
+    public function mapsAllPaymentFields(): void
     {
         $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/RegistrationWithAllFields.csv');
 
