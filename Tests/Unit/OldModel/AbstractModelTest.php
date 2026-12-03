@@ -95,74 +95,6 @@ final class AbstractModelTest extends UnitTestCase
     /**
      * @test
      */
-    public function hasRecordPropertyStringForInexistentKeyReturnsFalse(): void
-    {
-        self::assertFalse($this->subject->hasRecordPropertyString('something'));
-    }
-
-    /**
-     * @test
-     */
-    public function hasRecordPropertyStringForEmptyStringReturnsFalse(): void
-    {
-        $subject = TestingModel::fromData(['something' => '']);
-
-        self::assertFalse($subject->hasRecordPropertyString('something'));
-    }
-
-    /**
-     * @test
-     */
-    public function hasRecordPropertyStringForWhitespaceOnlyStringReturnsFalse(): void
-    {
-        $subject = TestingModel::fromData(['something' => ' ']);
-
-        self::assertFalse($subject->hasRecordPropertyString('something'));
-    }
-
-    /**
-     * @test
-     */
-    public function hasRecordPropertyStringForNonEmptyStringReturnsTrue(): void
-    {
-        $subject = TestingModel::fromData(['something' => 'The cake is a lie.']);
-
-        self::assertTrue($subject->hasRecordPropertyString('something'));
-    }
-
-    /**
-     * @test
-     */
-    public function getRecordPropertyDecimalByDefaultReturnsZeroWithDecimals(): void
-    {
-        self::assertSame('0.00', $this->subject->getRecordPropertyDecimal('something'));
-    }
-
-    /**
-     * @test
-     */
-    public function getRecordPropertyDecimalReturnsValue(): void
-    {
-        $value = '12.34';
-        $subject = TestingModel::fromData(['something' => $value]);
-
-        self::assertSame($value, $subject->getRecordPropertyDecimal('something'));
-    }
-
-    /**
-     * @test
-     */
-    public function getRecordPropertyDecimalReturnsTrimmedValue(): void
-    {
-        $value = '12.34';
-        $subject = TestingModel::fromData(['something' => ' ' . $value . ' ']);
-
-        self::assertSame($value, $subject->getRecordPropertyDecimal('something'));
-    }
-
-    /**
-     * @test
-     */
     public function hasRecordPropertyDecimalForInexistentKeyReturnsFalse(): void
     {
         self::assertFalse($this->subject->hasRecordPropertyDecimal('something'));
@@ -206,36 +138,6 @@ final class AbstractModelTest extends UnitTestCase
         $subject = TestingModel::fromData(['something' => '12.00']);
 
         self::assertTrue($subject->hasRecordPropertyDecimal('something'));
-    }
-
-    /**
-     * @test
-     */
-    public function getRecordPropertyIntegerByDefaultReturnsZero(): void
-    {
-        self::assertSame(0, $this->subject->getRecordPropertyInteger('something'));
-    }
-
-    /**
-     * @test
-     */
-    public function getRecordPropertyIntegerReturnsValueFromInteger(): void
-    {
-        $value = 42;
-        $subject = TestingModel::fromData(['something' => $value]);
-
-        self::assertSame($value, $subject->getRecordPropertyInteger('something'));
-    }
-
-    /**
-     * @test
-     */
-    public function getRecordPropertyIntegerReturnsValueFromString(): void
-    {
-        $value = 42;
-        $subject = TestingModel::fromData(['something' => (string)$value]);
-
-        self::assertSame($value, $subject->getRecordPropertyInteger('something'));
     }
 
     /**

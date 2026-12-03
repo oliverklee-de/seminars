@@ -31,9 +31,9 @@ abstract class AbstractModel
     /**
      * @var array<string, float|int|string|bool|null> the values from/for the DB
      */
-    protected array $recordData = [];
+    private array $recordData = [];
 
-    protected bool $isPersisted = false;
+    private bool $isPersisted = false;
 
     /**
      * @param int<0, max> $uid the UID of the record to retrieve from the DB
@@ -86,7 +86,7 @@ abstract class AbstractModel
     /**
      * @return array<string, string|int|bool|null>|false
      */
-    protected static function fetchDataByUid(int $uid, bool $allowHidden)
+    private static function fetchDataByUid(int $uid, bool $allowHidden)
     {
         $query = self::getQueryBuilderForOwnTable();
         if ($allowHidden) {
@@ -116,7 +116,7 @@ abstract class AbstractModel
      *
      * @param array<string, float|int|string|bool|null> $data associative array of a DB query result
      */
-    protected function setData(array $data): void
+    private function setData(array $data): void
     {
         $this->recordData = $data;
         if (!empty($data['uid'])) {
@@ -157,7 +157,7 @@ abstract class AbstractModel
      *
      * @return string the corresponding element from the record data array
      */
-    public function getRecordPropertyDecimal(string $key): string
+    protected function getRecordPropertyDecimal(string $key): string
     {
         return $this->hasKey($key) ? \trim((string)$this->recordData[$key]) : '0.00';
     }
@@ -170,7 +170,7 @@ abstract class AbstractModel
      *
      * @return bool true if the corresponding string exists and is non-empty
      */
-    public function hasRecordPropertyString(string $key): bool
+    protected function hasRecordPropertyString(string $key): bool
     {
         return $this->getRecordPropertyString($key) !== '';
     }
@@ -209,7 +209,7 @@ abstract class AbstractModel
      *
      * @return int the corresponding element from the record data array
      */
-    public function getRecordPropertyInteger(string $key): int
+    protected function getRecordPropertyInteger(string $key): int
     {
         return $this->hasKey($key) ? (int)$this->recordData[$key] : 0;
     }
@@ -379,7 +379,7 @@ abstract class AbstractModel
     /**
      * @param int<0, max> $uid
      */
-    protected function setUid(int $uid): void
+    private function setUid(int $uid): void
     {
         $this->setRecordPropertyInteger('uid', $uid);
     }
@@ -497,7 +497,7 @@ abstract class AbstractModel
         return $queryResult->fetchAllAssociative();
     }
 
-    protected static function getQueryBuilderForOwnTable(): QueryBuilder
+    private static function getQueryBuilderForOwnTable(): QueryBuilder
     {
         return self::getConnectionPool()->getQueryBuilderForTable(static::$tableName);
     }
@@ -507,7 +507,7 @@ abstract class AbstractModel
         return self::getConnectionPool()->getQueryBuilderForTable($table);
     }
 
-    protected static function getConnectionForOwnTable(): Connection
+    private static function getConnectionForOwnTable(): Connection
     {
         return self::getConnectionForTable(static::$tableName);
     }
