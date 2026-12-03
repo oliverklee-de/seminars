@@ -23,7 +23,6 @@ use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
  */
 class Registration extends AbstractEntity implements RawDataInterface
 {
-    use BillingAddressTrait;
     use PaymentTrait;
 
     public const STATUS_REGULAR = 0;
@@ -172,6 +171,46 @@ class Registration extends AbstractEntity implements RawDataInterface
      * @Lazy
      */
     protected ObjectStorage $additionalPersons;
+
+    /**
+     * @Validate("StringLength", options={"maximum": 80})
+     */
+    protected string $billingCompany = '';
+
+    /**
+     * @Validate("StringLength", options={"maximum": 80})
+     */
+    protected string $billingFullName = '';
+
+    /**
+     * @Validate("StringLength", options={"maximum": 40})
+     */
+    protected string $billingStreetAddress = '';
+
+    /**
+     * @Validate("StringLength", options={"maximum": 10})
+     */
+    protected string $billingZipCode = '';
+
+    /**
+     * @Validate("StringLength", options={"maximum": 40})
+     */
+    protected string $billingCity = '';
+
+    /**
+     * @Validate("StringLength", options={"maximum": 40})
+     */
+    protected string $billingCountry = '';
+
+    /**
+     * @Validate("StringLength", options={"maximum": 40})
+     */
+    protected string $billingPhoneNumber = '';
+
+    /**
+     * @Validate("StringLength", options={"maximum": 50})
+     */
+    protected string $billingEmailAddress = '';
 
     public function __construct()
     {
@@ -590,5 +629,85 @@ class Registration extends AbstractEntity implements RawDataInterface
     public function addAdditionalPerson(FrontendUser $person): void
     {
         $this->additionalPersons->attach($person);
+    }
+
+    public function getBillingCompany(): string
+    {
+        return $this->billingCompany;
+    }
+
+    public function setBillingCompany(string $billingCompany): void
+    {
+        $this->billingCompany = $billingCompany;
+    }
+
+    public function getBillingFullName(): string
+    {
+        return $this->billingFullName;
+    }
+
+    public function setBillingFullName(string $billingFullName): void
+    {
+        $this->billingFullName = $billingFullName;
+    }
+
+    public function getBillingStreetAddress(): string
+    {
+        return $this->billingStreetAddress;
+    }
+
+    public function setBillingStreetAddress(string $billingStreetAddress): void
+    {
+        $this->billingStreetAddress = $billingStreetAddress;
+    }
+
+    public function getBillingZipCode(): string
+    {
+        return $this->billingZipCode;
+    }
+
+    public function setBillingZipCode(string $billingZipCode): void
+    {
+        $this->billingZipCode = $billingZipCode;
+    }
+
+    public function getBillingCity(): string
+    {
+        return $this->billingCity;
+    }
+
+    public function setBillingCity(string $billingCity): void
+    {
+        $this->billingCity = $billingCity;
+    }
+
+    public function getBillingCountry(): string
+    {
+        return $this->billingCountry;
+    }
+
+    public function setBillingCountry(string $billingCountry): void
+    {
+        $this->billingCountry = $billingCountry;
+    }
+
+    public function getBillingPhoneNumber(): string
+    {
+        return $this->billingPhoneNumber;
+    }
+
+    public function setBillingPhoneNumber(string $billingPhoneNumber): void
+    {
+        $this->billingPhoneNumber = $billingPhoneNumber;
+    }
+
+    public function getBillingEmailAddress(): string
+    {
+        return $this->billingEmailAddress;
+    }
+
+    public function setBillingEmailAddress(string $billingEmailAddress): void
+    {
+        $this->billingEmailAddress = $billingEmailAddress;
     }
 }
