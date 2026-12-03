@@ -10,7 +10,6 @@ use OliverKlee\Seminars\Domain\Model\Event\EventDateInterface;
 use OliverKlee\Seminars\Domain\Model\FoodOption;
 use OliverKlee\Seminars\Domain\Model\FrontendUser;
 use OliverKlee\Seminars\Domain\Model\RawDataInterface;
-use OliverKlee\Seminars\Domain\Model\RawDataTrait;
 use OliverKlee\Seminars\Domain\Model\RegistrationCheckbox;
 use TYPO3\CMS\Extbase\Annotation\ORM\Lazy;
 use TYPO3\CMS\Extbase\Annotation\ORM\Transient;
@@ -24,7 +23,6 @@ use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
  */
 class Registration extends AbstractEntity implements RawDataInterface
 {
-    use RawDataTrait;
     use BillingAddressTrait;
     use PaymentTrait;
 
@@ -52,6 +50,13 @@ class Registration extends AbstractEntity implements RawDataInterface
         self::ATTENDANCE_MODE_ONLINE,
         self::ATTENDANCE_MODE_HYBRID,
     ];
+
+    /**
+     * @var array<string, string|int|float|null>|null
+     * @Transient
+     * @internal
+     */
+    protected ?array $rawData = null;
 
     /**
      * @Validate("StringLength", options={"maximum": 255})
@@ -179,6 +184,30 @@ class Registration extends AbstractEntity implements RawDataInterface
         $this->accommodationOptions = new ObjectStorage();
         $this->foodOptions = new ObjectStorage();
         $this->registrationCheckboxes = new ObjectStorage();
+    }
+
+    /**
+     * Returns the raw data as it is stored in the database.
+     *
+     * @return array<string, string|int|float|null>|null
+     *
+     * @internal
+     */
+    public function getRawData(): ?array
+    {
+        return $this->rawData;
+    }
+
+    /**
+     * Sets the raw data as it is stored in the database.
+     *
+     * @param array<string, string|int|float|null> $rawData
+     *
+     * @internal
+     */
+    public function setRawData(array $rawData): void
+    {
+        $this->rawData = $rawData;
     }
 
     public function getTitle(): string
