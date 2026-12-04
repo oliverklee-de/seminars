@@ -299,14 +299,6 @@
         <source>Selected options</source>
         <target state="final">Informazioni aggiuntive:</target>
       </trans-unit>
-      <trans-unit id="message_alreadyRegistered" approved="yes">
-        <source>You already have registered for this event.</source>
-        <target state="final">Lei è già registrato per questo evento.</target>
-      </trans-unit>
-      <trans-unit id="message_alreadyRegistered_informal" approved="yes">
-        <source>You already have registered for this event.</source>
-        <target state="final">Sei già registrato per questo evento.</target>
-      </trans-unit>
       <trans-unit id="message_missingSeminarNumber">
         <source>
           The even UID is missing from the URL. If you get this error message using a link on this page,
@@ -336,22 +328,6 @@
           There is no event with this number. If you get this error message using a link on this page,
           please notify the webmaster. Thank you!
         </target>
-      </trans-unit>
-      <trans-unit id="message_noRegistrationNecessary" approved="yes">
-        <source>For this event, no registration is necessary.</source>
-        <target state="final">Per questo evento non è necessario registrarsi.</target>
-      </trans-unit>
-      <trans-unit id="message_seminarCancelled" approved="yes">
-        <source>Alas, this event has been canceled.</source>
-        <target state="final">Questo evento è stato cancellato.</target>
-      </trans-unit>
-      <trans-unit id="message_seminarRegistrationIsClosed" approved="yes">
-        <source>Sorry, the registration period for this event is over.</source>
-        <target state="final">Spiacente, il periodo utile per registrarsi a questo evento è scaduto.</target>
-      </trans-unit>
-      <trans-unit id="message_noVacancies" approved="yes">
-        <source>Sorry, there are no more vacancies.</source>
-        <target state="final">Spiacente, non ci sono posti liberi.</target>
       </trans-unit>
       <trans-unit id="message_forFree" approved="yes">
         <source>free</source>
