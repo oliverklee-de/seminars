@@ -1620,39 +1620,6 @@ class LegacyEvent extends AbstractTimeSpan
             && $allowsRegistrationBySeats;
     }
 
-    /**
-     * Checks whether it is possible at all to register for this seminar,
-     * i.e., it needs registration at all,
-     *     has not been canceled,
-     *     has not begun yet,
-     *     the registration deadline is not over yet
-     *     and there are still vacancies,
-     * and returns a localized error message if registration is not possible.
-     *
-     * @return string empty string if everything is OK, else a localized error message
-     *
-     * @deprecated will be removed in version 6.0.0 in #3397
-     */
-    public function canSomebodyRegisterMessage(): string
-    {
-        $message = '';
-        $registrationManager = GeneralUtility::makeInstance(RegistrationManager::class);
-
-        if (!$this->needsRegistration()) {
-            $message = $this->translate('message_noRegistrationNecessary');
-        } elseif ($this->isCanceled()) {
-            $message = $this->translate('message_seminarCancelled');
-        } elseif ($this->hasDate() && $this->isRegistrationDeadlineOver()) {
-            $message = $this->translate('message_seminarRegistrationIsClosed');
-        } elseif (!$registrationManager->allowsRegistrationBySeats($this)) {
-            $message = $this->translate('message_noVacancies');
-        } elseif (!$registrationManager->registrationHasStarted($this)) {
-            $message = \sprintf($this->translate('message_registrationOpensOn'), $this->getRegistrationBegin());
-        }
-
-        return $message;
-    }
-
     public function isCanceled(): bool
     {
         return $this->getStatus() === EventInterface::STATUS_CANCELED;
