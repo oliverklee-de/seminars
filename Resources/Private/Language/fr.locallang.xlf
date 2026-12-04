@@ -299,14 +299,6 @@
         <source>Selected options</source>
         <target state="final">Informations supplémentaires :</target>
       </trans-unit>
-      <trans-unit id="message_alreadyRegistered" approved="yes">
-        <source>You already have registered for this event.</source>
-        <target state="final">Vous êtes déjà enregistré à cet événement.</target>
-      </trans-unit>
-      <trans-unit id="message_alreadyRegistered_informal" approved="yes">
-        <source>You already have registered for this event.</source>
-        <target state="final">Tu es déjà enregistré à cet événement.</target>
-      </trans-unit>
       <trans-unit id="message_missingSeminarNumber">
         <source>
           The even UID is missing from the URL. If you get this error message using a link on this page,
@@ -336,22 +328,6 @@
           There is no event with this number. If you get this error message using a link on this page,
           please notify the webmaster. Thank you!
         </target>
-      </trans-unit>
-      <trans-unit id="message_noRegistrationNecessary" approved="yes">
-        <source>For this event, no registration is necessary.</source>
-        <target state="final">Il n'est nécessaire de s'inscire pour cet événement.</target>
-      </trans-unit>
-      <trans-unit id="message_seminarCancelled" approved="yes">
-        <source>Alas, this event has been canceled.</source>
-        <target state="final">Malheureusement, cet événement a été annulé.</target>
-      </trans-unit>
-      <trans-unit id="message_seminarRegistrationIsClosed" approved="yes">
-        <source>Sorry, the registration period for this event is over.</source>
-        <target state="final">Désolé, la période d'inscription pour cet événement est dépassée.</target>
-      </trans-unit>
-      <trans-unit id="message_noVacancies" approved="yes">
-        <source>Sorry, there are no more vacancies.</source>
-        <target state="final">Désolé, il n'y a plus de place.</target>
       </trans-unit>
       <trans-unit id="message_forFree" approved="yes">
         <source>free</source>
