@@ -536,8 +536,7 @@ final class DataHandlerHookTest extends FunctionalTestCase
         $dataHandler->process_cmdmap();
 
         $this->assertCSVDataSet(
-            __DIR__
-            . '/Assertions/DataHandlerHook/copy/SingleEventWithOneRegistrationAndDuplicateWithRegistrations.csv',
+            self::ASSERTIONS_PATH . '/copy/SingleEventWithOneRegistrationAndDuplicateWithRegistrations.csv',
         );
     }
 

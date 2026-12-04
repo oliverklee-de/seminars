@@ -1905,8 +1905,8 @@ final class EventRepositoryTest extends FunctionalTestCase
         $this->subject->duplicateViaDataHandler(1);
 
         $this->assertCSVDataSet(
-            __DIR__
-            . '/Assertions/duplicateViaDataHandler/SingleEventWithOneRegistrationAndDuplicateWithoutRegistrations.csv',
+            self::ASSERTIONS_PATH
+            . '/duplicateViaDataHandler/SingleEventWithOneRegistrationAndDuplicateWithoutRegistrations.csv',
         );
     }
 
@@ -1923,8 +1923,8 @@ final class EventRepositoryTest extends FunctionalTestCase
         $this->subject->duplicateViaDataHandler(1);
 
         $this->assertCSVDataSet(
-            __DIR__
-            . '/Assertions/duplicateViaDataHandler/SingleEventWithOneRegistrationAndDuplicateWithRegistrations.csv',
+            self::ASSERTIONS_PATH
+            . '/duplicateViaDataHandler/SingleEventWithOneRegistrationAndDuplicateWithRegistrations.csv',
         );
     }
 
