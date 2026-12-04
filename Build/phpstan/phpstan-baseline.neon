@@ -337,7 +337,7 @@ parameters:
 
 		-
 			message: "#^Cannot call method getPriceOnRequest\\(\\) on OliverKlee\\\\Seminars\\\\OldModel\\\\LegacyEvent\\|null\\.$#"
-			count: 3
+			count: 2
 			path: ../../Classes/FrontEnd/DefaultController.php
 
 		-
@@ -631,16 +631,6 @@ parameters:
 			path: ../../Classes/FrontEnd/DefaultController.php
 
 		-
-			message: "#^Parameter \\#1 \\$event of method OliverKlee\\\\Seminars\\\\Service\\\\RegistrationManager\\:\\:canRegisterIfLoggedIn\\(\\) expects OliverKlee\\\\Seminars\\\\OldModel\\\\LegacyEvent, OliverKlee\\\\Seminars\\\\OldModel\\\\LegacyEvent\\|null given\\.$#"
-			count: 1
-			path: ../../Classes/FrontEnd/DefaultController.php
-
-		-
-			message: "#^Parameter \\#1 \\$event of method OliverKlee\\\\Seminars\\\\Service\\\\RegistrationManager\\:\\:registrationHasStarted\\(\\) expects OliverKlee\\\\Seminars\\\\OldModel\\\\LegacyEvent, OliverKlee\\\\Seminars\\\\OldModel\\\\LegacyEvent\\|null given\\.$#"
-			count: 1
-			path: ../../Classes/FrontEnd/DefaultController.php
-
-		-
 			message: "#^Parameter \\#1 \\$maximumPrice of method OliverKlee\\\\Seminars\\\\BagBuilder\\\\EventBagBuilder\\:\\:limitToMaximumPrice\\(\\) expects int\\<0, max\\>, int given\\.$#"
 			count: 1
 			path: ../../Classes/FrontEnd/DefaultController.php
@@ -652,16 +642,6 @@ parameters:
 
 		-
 			message: "#^Parameter \\#1 \\$searchWords of method OliverKlee\\\\Seminars\\\\BagBuilder\\\\EventBagBuilder\\:\\:limitToFullTextSearch\\(\\) expects string, array\\|float\\|int\\<min, \\-1\\>\\|int\\<1, max\\>\\|string given\\.$#"
-			count: 1
-			path: ../../Classes/FrontEnd/DefaultController.php
-
-		-
-			message: "#^Parameter \\#2 \\$event of method OliverKlee\\\\Seminars\\\\Service\\\\RegistrationManager\\:\\:getLinkToRegistrationPage\\(\\) expects OliverKlee\\\\Seminars\\\\OldModel\\\\LegacyEvent, OliverKlee\\\\Seminars\\\\OldModel\\\\LegacyEvent\\|null given\\.$#"
-			count: 1
-			path: ../../Classes/FrontEnd/DefaultController.php
-
-		-
-			message: "#^Parameter \\#2 \\$event of method OliverKlee\\\\Seminars\\\\Service\\\\RegistrationManager\\:\\:getRegistrationLink\\(\\) expects OliverKlee\\\\Seminars\\\\OldModel\\\\LegacyEvent, OliverKlee\\\\Seminars\\\\OldModel\\\\LegacyEvent\\|null given\\.$#"
 			count: 1
 			path: ../../Classes/FrontEnd/DefaultController.php
 
@@ -994,11 +974,6 @@ parameters:
 			message: "#^Property OliverKlee\\\\Seminars\\\\Service\\\\RegistrationGuard\\:\\:\\$vacanciesCache \\(array\\<int\\<1, max\\>, int\\<0, max\\>\\|null\\>\\) does not accept non\\-empty\\-array\\<''\\|int\\<1, max\\>, int\\<0, max\\>\\|null\\>\\.$#"
 			count: 2
 			path: ../../Classes/Service/RegistrationGuard.php
-
-		-
-			message: "#^Method OliverKlee\\\\Seminars\\\\Service\\\\RegistrationManager\\:\\:getLinkToRegistrationPage\\(\\) should return string but returns string\\|TYPO3\\\\CMS\\\\Frontend\\\\Typolink\\\\LinkResult\\.$#"
-			count: 1
-			path: ../../Classes/Service/RegistrationManager.php
 
 		-
 			message: "#^Parameter \\#1 \\$css of method Pelago\\\\Emogrifier\\\\CssInliner\\:\\:inlineCss\\(\\) expects string, string\\|false given\\.$#"
