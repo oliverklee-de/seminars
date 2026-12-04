@@ -43,6 +43,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class EventRepositoryTest extends FunctionalTestCase
 {
+    private const ASSERTIONS_PATH = __DIR__ . '/Assertions';
+
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
         'typo3/cms-install',
@@ -226,7 +228,7 @@ final class EventRepositoryTest extends FunctionalTestCase
         $this->subject->add($event);
         $this->subject->persistAll();
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/persistence/SingleEvent.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/persistence/SingleEvent.csv');
     }
 
     /**
@@ -238,7 +240,7 @@ final class EventRepositoryTest extends FunctionalTestCase
         $this->subject->add($event);
         $this->subject->persistAll();
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/persistence/EventTopic.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/persistence/EventTopic.csv');
     }
 
     /**
@@ -250,7 +252,7 @@ final class EventRepositoryTest extends FunctionalTestCase
         $this->subject->add($event);
         $this->subject->persistAll();
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/persistence/EventDate.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/persistence/EventDate.csv');
     }
 
     /**
@@ -263,7 +265,7 @@ final class EventRepositoryTest extends FunctionalTestCase
         $this->subject->add($event);
         $this->subject->persistAll();
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/persistence/SingleEvent.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/persistence/SingleEvent.csv');
     }
 
     /**
@@ -857,7 +859,7 @@ final class EventRepositoryTest extends FunctionalTestCase
 
         $this->subject->updateRegistrationCounterCache($event);
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/persistence/SingleEventWithZeroRegistrations.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/persistence/SingleEventWithZeroRegistrations.csv');
     }
 
     /**
@@ -873,7 +875,7 @@ final class EventRepositoryTest extends FunctionalTestCase
         $this->subject->updateRegistrationCounterCache($event);
 
         $this->assertCSVDataSet(
-            __DIR__ . '/Assertions/persistence/SingleEventWithTwoRegistrationsWithTwoCounterCache.csv',
+            self::ASSERTIONS_PATH . '/persistence/SingleEventWithTwoRegistrationsWithTwoCounterCache.csv',
         );
     }
 
@@ -890,7 +892,7 @@ final class EventRepositoryTest extends FunctionalTestCase
         $this->subject->updateRegistrationCounterCache($event);
 
         $this->assertCSVDataSet(
-            __DIR__ . '/Assertions/persistence/SingleEventWithHiddenRegistrationWithZeroCounterCache.csv',
+            self::ASSERTIONS_PATH . '/persistence/SingleEventWithHiddenRegistrationWithZeroCounterCache.csv',
         );
     }
 
@@ -907,7 +909,7 @@ final class EventRepositoryTest extends FunctionalTestCase
         $this->subject->updateRegistrationCounterCache($event);
 
         $this->assertCSVDataSet(
-            __DIR__ . '/Assertions/persistence/SingleEventWithDeletedRegistrationWithZeroCounterCache.csv',
+            self::ASSERTIONS_PATH . '/persistence/SingleEventWithDeletedRegistrationWithZeroCounterCache.csv',
         );
     }
 
@@ -1658,7 +1660,7 @@ final class EventRepositoryTest extends FunctionalTestCase
 
         $this->subject->hideViaDataHandler(1);
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/HiddenSingleEventOnPage.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/HiddenSingleEventOnPage.csv');
     }
 
     /**
@@ -1671,7 +1673,7 @@ final class EventRepositoryTest extends FunctionalTestCase
 
         $this->subject->hideViaDataHandler(2);
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/SingleEventOnPage.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/SingleEventOnPage.csv');
     }
 
     /**
@@ -1684,7 +1686,7 @@ final class EventRepositoryTest extends FunctionalTestCase
 
         $this->subject->hideViaDataHandler(1);
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/HiddenSingleEventOnPage.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/HiddenSingleEventOnPage.csv');
     }
 
     /**
@@ -1697,7 +1699,7 @@ final class EventRepositoryTest extends FunctionalTestCase
 
         $this->subject->unhideViaDataHandler(1);
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/SingleEventOnPage.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/SingleEventOnPage.csv');
     }
 
     /**
@@ -1710,7 +1712,7 @@ final class EventRepositoryTest extends FunctionalTestCase
 
         $this->subject->unhideViaDataHandler(2);
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/HiddenSingleEventOnPage.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/HiddenSingleEventOnPage.csv');
     }
 
     /**
@@ -1723,7 +1725,7 @@ final class EventRepositoryTest extends FunctionalTestCase
 
         $this->subject->unhideViaDataHandler(1);
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/SingleEventOnPage.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/SingleEventOnPage.csv');
     }
 
     /**
@@ -1736,7 +1738,7 @@ final class EventRepositoryTest extends FunctionalTestCase
 
         $this->subject->deleteViaDataHandler(1);
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/DeletedSingleEventOnPage.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/DeletedSingleEventOnPage.csv');
     }
 
     /**
@@ -1749,7 +1751,7 @@ final class EventRepositoryTest extends FunctionalTestCase
 
         $this->subject->deleteViaDataHandler(1);
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/DeletedHiddenSingleEventOnPage.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/DeletedHiddenSingleEventOnPage.csv');
     }
 
     /**
@@ -1762,7 +1764,7 @@ final class EventRepositoryTest extends FunctionalTestCase
 
         $this->subject->deleteViaDataHandler(2);
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/SingleEventOnPage.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/SingleEventOnPage.csv');
     }
 
     /**
@@ -1775,7 +1777,7 @@ final class EventRepositoryTest extends FunctionalTestCase
 
         $this->subject->deleteViaDataHandler(1);
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/DeletedSingleEventOnPage.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/DeletedSingleEventOnPage.csv');
     }
 
     /**
@@ -1788,7 +1790,7 @@ final class EventRepositoryTest extends FunctionalTestCase
 
         $this->subject->duplicateViaDataHandler(1);
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/duplicateViaDataHandler/SingleEventAndDuplicateOnPage.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/duplicateViaDataHandler/SingleEventAndDuplicateOnPage.csv');
     }
 
     /**
@@ -1801,7 +1803,7 @@ final class EventRepositoryTest extends FunctionalTestCase
 
         $this->subject->duplicateViaDataHandler(1);
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/duplicateViaDataHandler/VisibleSingleEventAndDuplicate.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/duplicateViaDataHandler/VisibleSingleEventAndDuplicate.csv');
     }
 
     /**
@@ -1814,7 +1816,7 @@ final class EventRepositoryTest extends FunctionalTestCase
 
         $this->subject->duplicateViaDataHandler(1);
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/duplicateViaDataHandler/HiddenSingleEventAndDuplicate.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/duplicateViaDataHandler/HiddenSingleEventAndDuplicate.csv');
     }
 
     /**
@@ -1828,7 +1830,7 @@ final class EventRepositoryTest extends FunctionalTestCase
         $this->subject->duplicateViaDataHandler(1);
 
         $this->assertCSVDataSet(
-            __DIR__ . '/Assertions/duplicateViaDataHandler/SingleEventWithScalarDataAndDuplicate.csv',
+            self::ASSERTIONS_PATH . '/duplicateViaDataHandler/SingleEventWithScalarDataAndDuplicate.csv',
         );
     }
 
@@ -1843,7 +1845,7 @@ final class EventRepositoryTest extends FunctionalTestCase
         $this->subject->duplicateViaDataHandler(1);
 
         $this->assertCSVDataSet(
-            __DIR__ . '/Assertions/duplicateViaDataHandler/SingleEventWithToOneRelationsAndDuplicate.csv',
+            self::ASSERTIONS_PATH . '/duplicateViaDataHandler/SingleEventWithToOneRelationsAndDuplicate.csv',
         );
     }
 
@@ -1857,7 +1859,7 @@ final class EventRepositoryTest extends FunctionalTestCase
 
         $this->subject->duplicateViaDataHandler(2);
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/duplicateViaDataHandler/EventDateAndDuplicate.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/duplicateViaDataHandler/EventDateAndDuplicate.csv');
     }
 
     /**
@@ -1871,7 +1873,7 @@ final class EventRepositoryTest extends FunctionalTestCase
         $this->subject->duplicateViaDataHandler(1);
 
         $this->assertCSVDataSet(
-            __DIR__ . '/Assertions/duplicateViaDataHandler/SingleEventWithOrganizerAndDuplicate.csv',
+            self::ASSERTIONS_PATH . '/duplicateViaDataHandler/SingleEventWithOrganizerAndDuplicate.csv',
         );
     }
 
@@ -1886,7 +1888,7 @@ final class EventRepositoryTest extends FunctionalTestCase
         $this->subject->duplicateViaDataHandler(1);
 
         $this->assertCSVDataSet(
-            __DIR__ . '/Assertions/duplicateViaDataHandler/SingleEventAndDuplicateWithResetData.csv',
+            self::ASSERTIONS_PATH . '/duplicateViaDataHandler/SingleEventAndDuplicateWithResetData.csv',
         );
     }
 

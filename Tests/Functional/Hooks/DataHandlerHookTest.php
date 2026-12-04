@@ -19,6 +19,7 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 final class DataHandlerHookTest extends FunctionalTestCase
 {
     private const EVENTS_TABLE = 'tx_seminars_seminars';
+    private const ASSERTIONS_PATH = __DIR__ . '/Assertions/DataHandlerHook';
 
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
@@ -512,7 +513,7 @@ final class DataHandlerHookTest extends FunctionalTestCase
         $dataHandler->start([], [self::EVENTS_TABLE => [1 => ['copy' => -1]]]);
         $dataHandler->process_cmdmap();
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/DataHandlerHook/copy/SingleEventOnPageAndDuplicate.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/copy/SingleEventOnPageAndDuplicate.csv');
     }
 
     /**
@@ -553,7 +554,7 @@ final class DataHandlerHookTest extends FunctionalTestCase
         $dataHandler->process_cmdmap();
 
         $this->assertCSVDataSet(
-            __DIR__ . '/Assertions/DataHandlerHook/move/SingleEventOnPageAfterMoving.csv',
+            self::ASSERTIONS_PATH . '/move/SingleEventOnPageAfterMoving.csv',
         );
     }
 
@@ -577,7 +578,7 @@ final class DataHandlerHookTest extends FunctionalTestCase
         $dataHandler->process_cmdmap();
 
         $this->assertCSVDataSet(
-            __DIR__ . '/Assertions/DataHandlerHook/move/SingleEventWithOneRegistrationOnPageAfterMoving.csv',
+            self::ASSERTIONS_PATH . '/move/SingleEventWithOneRegistrationOnPageAfterMoving.csv',
         );
     }
 }
