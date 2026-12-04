@@ -299,14 +299,6 @@
         <source>Selected options</source>
         <target state="needs-translation">Selected options</target>
       </trans-unit>
-      <trans-unit id="message_alreadyRegistered">
-        <source>You already have registered for this event.</source>
-        <target state="needs-translation">You already have registered for this event.</target>
-      </trans-unit>
-      <trans-unit id="message_alreadyRegistered_informal">
-        <source>You already have registered for this event.</source>
-        <target state="needs-translation">You already have registered for this event.</target>
-      </trans-unit>
       <trans-unit id="message_missingSeminarNumber">
         <source>
           The even UID is missing from the URL. If you get this error message using a link on this page,
@@ -336,22 +328,6 @@
           There is no event with this number. If you get this error message using a link on this page,
           please notify the webmaster. Thank you!
         </target>
-      </trans-unit>
-      <trans-unit id="message_noRegistrationNecessary">
-        <source>For this event, no registration is necessary.</source>
-        <target state="needs-translation">For this event, no registration is necessary.</target>
-      </trans-unit>
-      <trans-unit id="message_seminarCancelled">
-        <source>Alas, this event has been canceled.</source>
-        <target state="needs-translation">Alas, this event has been canceled.</target>
-      </trans-unit>
-      <trans-unit id="message_seminarRegistrationIsClosed">
-        <source>Sorry, the registration period for this event is over.</source>
-        <target state="needs-translation">Sorry, the registration period for this event is over.</target>
-      </trans-unit>
-      <trans-unit id="message_noVacancies">
-        <source>Sorry, there are no more vacancies.</source>
-        <target state="needs-translation">Sorry, there are no more vacancies.</target>
       </trans-unit>
       <trans-unit id="message_forFree">
         <source>free</source>
