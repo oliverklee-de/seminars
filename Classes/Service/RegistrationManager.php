@@ -121,37 +121,6 @@ class RegistrationManager implements SingletonInterface
     }
 
     /**
-     * Checks whether is possible to register for a given seminar at all:
-     * if a possibly logged-in user has not registered yet for this seminar, if the seminar isn't canceled, full etc.
-     *
-     * If no user is logged in, it is just checked whether somebody could register for this seminar.
-     *
-     * Returns a message if there is anything to complain about and an empty string otherwise.
-     *
-     * This function even works if no user is logged in.
-     *
-     * Note: This function does not check whether a logged-in front-end user fulfills all requirements for an event.
-     *
-     * @param LegacyEvent $event a seminar for which we'll check if it is possible to register
-     *
-     * @return string error message or empty string
-     *
-     * @deprecated will be removed in version 6.0.0 in #3424
-     */
-    public function canRegisterIfLoggedInMessage(LegacyEvent $event): string
-    {
-        $message = '';
-
-        if ($this->isLoggedIn() && !$this->couldThisUserRegister($event)) {
-            $message = $this->translate('message_alreadyRegistered');
-        } elseif (!$event->canSomebodyRegister()) {
-            $message = $event->canSomebodyRegisterMessage();
-        }
-
-        return $message;
-    }
-
-    /**
      * Checks whether the current FE user (if any is logged in) could register
      * for the current event, not checking the event's vacancies yet.
      * So this function only checks whether the user is logged in and isn't blocked for the event's duration yet.

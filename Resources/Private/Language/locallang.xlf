@@ -225,12 +225,6 @@
       <trans-unit id="label_checkboxes">
         <source>Selected options</source>
       </trans-unit>
-      <trans-unit id="message_alreadyRegistered">
-        <source>You already have registered for this event.</source>
-      </trans-unit>
-      <trans-unit id="message_alreadyRegistered_informal">
-        <source>You already have registered for this event.</source>
-      </trans-unit>
       <trans-unit id="message_missingSeminarNumber">
         <source>
           The even UID is missing from the URL. If you get this error message using a link on this page,
