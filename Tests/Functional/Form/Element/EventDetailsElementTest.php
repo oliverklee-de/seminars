@@ -19,6 +19,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class EventDetailsElementTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures';
+
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
         'typo3/cms-install',
@@ -35,7 +37,7 @@ final class EventDetailsElementTest extends FunctionalTestCase
     {
         parent::setUp();
 
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/AdminBackEndUser.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/AdminBackEndUser.csv');
         $GLOBALS['LANG'] = $this
             ->get(LanguageServiceFactory::class)
             ->createFromUserPreferences($this->setUpBackendUser(1));

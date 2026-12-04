@@ -12,6 +12,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class PageRepositoryTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/PageRepository';
+
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
         'typo3/cms-install',
@@ -32,7 +34,7 @@ final class PageRepositoryTest extends FunctionalTestCase
 
         $this->subject = $this->get(PageRepository::class);
 
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/PageRepository/NestedPages.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/NestedPages.csv');
     }
 
     /**

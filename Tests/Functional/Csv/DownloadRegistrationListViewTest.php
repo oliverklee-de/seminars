@@ -15,6 +15,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class DownloadRegistrationListViewTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/DownloadRegistrationListView';
+
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
         'typo3/cms-install',
@@ -48,7 +50,7 @@ final class DownloadRegistrationListViewTest extends FunctionalTestCase
      */
     public function renderForEventWithoutRegistrationsHasHeadersOnly(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DownloadRegistrationListView/EventWithoutRegistrations.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithoutRegistrations.csv');
         $this->subject->setPageUid(1);
 
         $this->configuration->setAsString('fieldsFromFeUserForCsv', '');
@@ -62,7 +64,7 @@ final class DownloadRegistrationListViewTest extends FunctionalTestCase
      */
     public function renderCanContainOneRegistrationUid(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DownloadRegistrationListView/EventWithRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithRegistration.csv');
         $this->subject->setPageUid(1);
 
         $this->configuration->setAsString('fieldsFromFeUserForCsv', '');
@@ -76,7 +78,7 @@ final class DownloadRegistrationListViewTest extends FunctionalTestCase
      */
     public function renderContainsFrontEndUserFieldsForDownload(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DownloadRegistrationListView/EventWithRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithRegistration.csv');
         $this->subject->setPageUid(1);
 
         $this->configuration->setAsString('fieldsFromFeUserForCsv', 'first_name');
@@ -89,7 +91,7 @@ final class DownloadRegistrationListViewTest extends FunctionalTestCase
      */
     public function renderDoesNotContainFrontEndUserFieldsForEmail(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DownloadRegistrationListView/EventWithRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithRegistration.csv');
         $this->subject->setPageUid(1);
 
         $this->configuration->setAsString('fieldsFromFeUserForCsv', 'first_name');
@@ -102,7 +104,7 @@ final class DownloadRegistrationListViewTest extends FunctionalTestCase
      */
     public function renderContainsRegistrationFieldsForDownload(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DownloadRegistrationListView/EventWithRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithRegistration.csv');
         $this->subject->setPageUid(1);
 
         $this->configuration->setAsString('fieldsFromAttendanceForCsv', 'known_from');
@@ -115,7 +117,7 @@ final class DownloadRegistrationListViewTest extends FunctionalTestCase
      */
     public function renderDoesNotContainRegistrationFieldsForEmail(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DownloadRegistrationListView/EventWithRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithRegistration.csv');
         $this->subject->setPageUid(1);
 
         $this->configuration->setAsString('fieldsFromAttendanceForCsv', 'known_from');
@@ -128,7 +130,7 @@ final class DownloadRegistrationListViewTest extends FunctionalTestCase
      */
     public function renderDoesNotContainRegistrationOnQueue(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DownloadRegistrationListView/EventWithQueueRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithQueueRegistration.csv');
         $this->subject->setPageUid(1);
 
         $this->configuration->setAsString('fieldsFromAttendanceForCsv', 'uid');
@@ -157,7 +159,7 @@ final class DownloadRegistrationListViewTest extends FunctionalTestCase
      */
     public function renderForUnavailableUserRecordsSkipsUnavailableUsers(string $fixtureName): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DownloadRegistrationListView/' . $fixtureName);
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/' . $fixtureName);
         $this->subject->setPageUid(1);
 
         $this->configuration->setAsString('fieldsFromFeUserForCsv', 'uid');

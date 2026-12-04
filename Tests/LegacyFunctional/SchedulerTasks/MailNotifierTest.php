@@ -27,6 +27,8 @@ final class MailNotifierTest extends FunctionalTestCase
     use EmailTrait;
     use MakeInstanceTrait;
 
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures';
+
     private const SECONDS_PER_DAY = 86400;
 
     protected array $coreExtensionsToLoad = [
@@ -50,7 +52,7 @@ final class MailNotifierTest extends FunctionalTestCase
     {
         parent::setUp();
 
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/BackEndUser.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/BackEndUser.csv');
 
         $this->unifyTestingEnvironment();
 

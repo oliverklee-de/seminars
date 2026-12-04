@@ -13,6 +13,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class LegacySpeakerTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures';
+
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
         'typo3/cms-install',
@@ -30,7 +32,7 @@ final class LegacySpeakerTest extends FunctionalTestCase
      */
     public function fromUidMapsDataFromDatabase(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Speakers.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Speakers.csv');
 
         $subject = LegacySpeaker::fromUid(1);
 
@@ -52,7 +54,7 @@ final class LegacySpeakerTest extends FunctionalTestCase
      */
     public function canHaveOneSkill(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Speakers.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Speakers.csv');
 
         $subject = LegacySpeaker::fromUid(4);
 
@@ -64,7 +66,7 @@ final class LegacySpeakerTest extends FunctionalTestCase
      */
     public function getSkillsShortWithSingleSkillReturnsSingleSkill(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Speakers.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Speakers.csv');
 
         $subject = LegacySpeaker::fromUid(4);
 
@@ -77,7 +79,7 @@ final class LegacySpeakerTest extends FunctionalTestCase
      */
     public function getSkillsShortWithMultipleSkillsReturnsMultipleSkills(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Speakers.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Speakers.csv');
 
         $subject = LegacySpeaker::fromUid(5);
 

@@ -44,6 +44,7 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 final class EventRepositoryTest extends FunctionalTestCase
 {
     private const ASSERTIONS_PATH = __DIR__ . '/Assertions';
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures';
 
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
@@ -68,7 +69,7 @@ final class EventRepositoryTest extends FunctionalTestCase
 
     private function initializeBackEndUser(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/BackEndUser.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/BackEndUser.csv');
         $GLOBALS['LANG'] = $this
             ->get(LanguageServiceFactory::class)
             ->createFromUserPreferences($this->setUpBackendUser(1));
@@ -95,7 +96,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsSingleEventWithAllFields(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/propertyMapping/SingleEventWithAllFields.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/SingleEventWithAllFields.csv');
 
         $result = $this->subject->findByUid(1);
 
@@ -138,7 +139,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsNotSetDateTimesForSingleEventAsNull(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventWithoutData.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithoutData.csv');
 
         $result = $this->subject->findByUid(1);
 
@@ -154,7 +155,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsEventTopicWithAllFields(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/propertyMapping/EventTopicWithAllFields.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/EventTopicWithAllFields.csv');
 
         $result = $this->subject->findByUid(1);
 
@@ -178,7 +179,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsEventDateWithAllFields(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/propertyMapping/EventDateAndTopicWithAllFields.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/EventDateAndTopicWithAllFields.csv');
 
         $result = $this->subject->findByUid(1);
 
@@ -208,7 +209,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsNotSetDateTimesForEventDateAsNull(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventWithoutData.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithoutData.csv');
 
         $result = $this->subject->findByUid(1);
 
@@ -273,7 +274,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsEventTopicAssociationForEventDate(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/propertyMapping/EventDateAndTopicWithAllFields.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/EventDateAndTopicWithAllFields.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(EventDate::class, $result);
@@ -289,7 +290,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsEmptyEventTypeAssociationForSingleEventAsNull(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/propertyMapping/SingleEventWithAllFields.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/SingleEventWithAllFields.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(SingleEvent::class, $result);
@@ -302,7 +303,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsDeletedEventTypeAssociationForSingleEventAsNull(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/propertyMapping/SingleEventWithDeletedEventType.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/SingleEventWithDeletedEventType.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(SingleEvent::class, $result);
@@ -315,7 +316,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsEmptyEventTypeAssociationForEventTopicAsNull(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/propertyMapping/EventTopicWithAllFields.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/EventTopicWithAllFields.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(EventTopic::class, $result);
@@ -328,7 +329,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsEmptyEventTypeAssociationForEventDateAsNull(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/propertyMapping/EventDateAndTopicWithAllFields.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/EventDateAndTopicWithAllFields.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(EventDate::class, $result);
@@ -341,7 +342,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsEventTypeAssociationForSingleEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventWithEventType.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithEventType.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(SingleEvent::class, $result);
@@ -356,7 +357,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsEventTypeAssociationForEventTopic(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventTopicWithEventType.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventTopicWithEventType.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(EventTopic::class, $result);
@@ -371,7 +372,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsEventTypeAssociationForEventDate(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventDateAndTopicWithEventType.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventDateAndTopicWithEventType.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(EventDate::class, $result);
@@ -386,7 +387,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsVenuesAssociationForSingleEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventWithVenue.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithVenue.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(SingleEvent::class, $result);
@@ -401,7 +402,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsVenuesAssociationForEventDate(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventDateWithVenue.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventDateWithVenue.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(EventDate::class, $result);
@@ -416,7 +417,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsSpeakersAssociationForSingleEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventWithSpeaker.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithSpeaker.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(SingleEvent::class, $result);
@@ -431,7 +432,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsSpeakersAssociationForEventDate(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventDateWithSpeaker.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventDateWithSpeaker.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(EventDate::class, $result);
@@ -446,7 +447,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsOrganizersAssociationForSingleEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventWithOrganizer.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithOrganizer.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(SingleEvent::class, $result);
@@ -461,7 +462,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsOrganizersAssociationForEventDate(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventDateWithOrganizer.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventDateWithOrganizer.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(EventDate::class, $result);
@@ -476,7 +477,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsAccommodationOptionsAssociationForSingleEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventWithAccommodationOption.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithAccommodationOption.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(SingleEvent::class, $result);
@@ -491,7 +492,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsAccommodationOptionsAssociationForEventDate(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventDateWithAccommodationOption.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventDateWithAccommodationOption.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(EventDate::class, $result);
@@ -506,7 +507,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsFoodOptionsAssociationForSingleEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventWithFoodOption.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithFoodOption.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(SingleEvent::class, $result);
@@ -521,7 +522,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsFoodOptionsAssociationForEventDate(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventDateWithFoodOption.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventDateWithFoodOption.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(EventDate::class, $result);
@@ -536,7 +537,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsRegistrationCheckboxesAssociationForSingleEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventWithRegistrationCheckbox.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithRegistrationCheckbox.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(SingleEvent::class, $result);
@@ -551,7 +552,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsRegistrationCheckboxesAssociationForEventDate(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventDateWithRegistrationCheckbox.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventDateWithRegistrationCheckbox.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(EventDate::class, $result);
@@ -566,7 +567,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsPaymentMethodsAssociationForSingleEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventWithPaymentMethod.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithPaymentMethod.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(SingleEvent::class, $result);
@@ -581,7 +582,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsPaymentMethodsAssociationForEventTopic(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventTopicWithPaymentMethod.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventTopicWithPaymentMethod.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(EventTopic::class, $result);
@@ -596,7 +597,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsDownloadsForAttendeesAssociationForSingleEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/propertyMapping/SingleEventWithOneDownloadForAttendees.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/SingleEventWithOneDownloadForAttendees.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(SingleEvent::class, $result);
@@ -611,7 +612,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsDownloadsForAttendeesAssociationForEventDate(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/propertyMapping/EventDateWithOneDownloadForAttendees.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/EventDateWithOneDownloadForAttendees.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(EventDate::class, $result);
@@ -626,7 +627,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsCategoriesAssociationForSingleEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/propertyMapping/SingleEventWithCategory.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/SingleEventWithCategory.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(SingleEvent::class, $result);
@@ -641,7 +642,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsCategoriesAssociationForEventTopic(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/propertyMapping/EventTopicWithCategory.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/EventTopicWithCategory.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(EventTopic::class, $result);
@@ -656,7 +657,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsCategoriesAssociationForEventDate(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/propertyMapping/EventDateWithTopicWithCategory.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/EventDateWithTopicWithCategory.csv');
 
         $result = $this->subject->findByUid(2);
         self::assertInstanceOf(EventDate::class, $result);
@@ -671,7 +672,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsTargetGroupsAssociationForSingleEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/propertyMapping/SingleEventWithTargetGroup.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/SingleEventWithTargetGroup.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(SingleEvent::class, $result);
@@ -686,7 +687,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsTargetGroupsAssociationForEventTopic(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/propertyMapping/EventTopicWithTargetGroup.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/EventTopicWithTargetGroup.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(EventTopic::class, $result);
@@ -701,7 +702,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsTargetGroupsAssociationForEventDate(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/propertyMapping/EventDateWithTopicWithTargetGroup.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/EventDateWithTopicWithTargetGroup.csv');
 
         $result = $this->subject->findByUid(2);
         self::assertInstanceOf(EventDate::class, $result);
@@ -716,7 +717,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findOneByUidForBackendCanFindVisibleEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventOnPage.csv');
 
         $result = $this->subject->findOneByUidForBackend(1);
 
@@ -728,7 +729,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findOneByUidForBackendIgnoresDeletedEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DeletedSingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/DeletedSingleEventOnPage.csv');
 
         $result = $this->subject->findOneByUidForBackend(1);
 
@@ -740,7 +741,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findOneByUidForBackendCanFindHiddenEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/HiddenSingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/HiddenSingleEventOnPage.csv');
 
         $result = $this->subject->findOneByUidForBackend(1);
 
@@ -753,7 +754,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findSingleEventsAndEventDatesByOwnerUidFindsSingleEventWithTheProvidedOwnerUid(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findSingleEventsAndEventDatesByOwnerUid/SingleEventWithOwner.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findSingleEventsAndEventDatesByOwnerUid/SingleEventWithOwner.csv');
 
         $result = $this->subject->findSingleEventsAndEventDatesByOwnerUid(42);
 
@@ -769,7 +770,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function findSingleEventsAndEventDatesByOwnerUidForUidZeroIgnoresEventWithoutOwner(): void
     {
         $this->importCSVDataSet(
-            __DIR__ . '/Fixtures/findSingleEventsAndEventDatesByOwnerUid/SingleEventWithoutOwner.csv',
+            self::FIXTURES_PATH . '/findSingleEventsAndEventDatesByOwnerUid/SingleEventWithoutOwner.csv',
         );
 
         $result = $this->subject->findSingleEventsAndEventDatesByOwnerUid(0);
@@ -783,7 +784,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function findSingleEventsAndEventDatesByOwnerUidFindsSingleEventWithTheProvidedOwnerUidOnAnyPage(): void
     {
         $this->importCSVDataSet(
-            __DIR__ . '/Fixtures/findSingleEventsAndEventDatesByOwnerUid/SingleEventWithOwnerOnPage.csv',
+            self::FIXTURES_PATH . '/findSingleEventsAndEventDatesByOwnerUid/SingleEventWithOwnerOnPage.csv',
         );
 
         $result = $this->subject->findSingleEventsAndEventDatesByOwnerUid(42);
@@ -799,7 +800,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findSingleEventsAndEventDatesByOwnerUidIgnoresSingleEventWithOtherOwnerUid(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findSingleEventsAndEventDatesByOwnerUid/SingleEventWithOwner.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findSingleEventsAndEventDatesByOwnerUid/SingleEventWithOwner.csv');
 
         $result = $this->subject->findSingleEventsAndEventDatesByOwnerUid(5);
 
@@ -811,7 +812,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findSingleEventsAndEventDatesByOwnerUidFindsEventDatesWithTheProvidedOwnerUid(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findSingleEventsAndEventDatesByOwnerUid/EventDateWithOwner.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findSingleEventsAndEventDatesByOwnerUid/EventDateWithOwner.csv');
 
         $result = $this->subject->findSingleEventsAndEventDatesByOwnerUid(42);
 
@@ -826,7 +827,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findSingleEventsAndEventDatesByOwnerUidIgnoresEventTopicsWithTheProvidedOwnerUid(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findSingleEventsAndEventDatesByOwnerUid/EventTopicWithOwner.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findSingleEventsAndEventDatesByOwnerUid/EventTopicWithOwner.csv');
 
         $result = $this->subject->findSingleEventsAndEventDatesByOwnerUid(42);
 
@@ -839,7 +840,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function findSingleEventsAndEventDatesByOwnerUidSortsEventByInternalTitleInAscendingOrder(): void
     {
         $this->importCSVDataSet(
-            __DIR__ . '/Fixtures/findSingleEventsAndEventDatesByOwnerUid/TwoSingleEventsWithOwner.csv',
+            self::FIXTURES_PATH . '/findSingleEventsAndEventDatesByOwnerUid/TwoSingleEventsWithOwner.csv',
         );
 
         $result = $this->subject->findSingleEventsAndEventDatesByOwnerUid(42);
@@ -854,7 +855,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function updateRegistrationCounterCacheForNoRegistrationsSetsCounterCacheToZero(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/propertyMapping/SingleEventWithAllFields.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/SingleEventWithAllFields.csv');
         $event = $this->subject->findByUid(1);
 
         $this->subject->updateRegistrationCounterCache($event);
@@ -868,7 +869,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function updateRegistrationCounterCacheForRegistrationsSetsCounterCacheToRegistrationsCount(): void
     {
         $this->importCSVDataSet(
-            __DIR__ . '/Fixtures/persistence/SingleEventWithTwoRegistrationsWithZeroCounterCache.csv',
+            self::FIXTURES_PATH . '/persistence/SingleEventWithTwoRegistrationsWithZeroCounterCache.csv',
         );
         $event = $this->subject->findByUid(1);
 
@@ -885,7 +886,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function updateRegistrationCounterCacheIgnoresHiddenRegistrations(): void
     {
         $this->importCSVDataSet(
-            __DIR__ . '/Fixtures/persistence/SingleEventWithHiddenRegistrationWithZeroCounterCache.csv',
+            self::FIXTURES_PATH . '/persistence/SingleEventWithHiddenRegistrationWithZeroCounterCache.csv',
         );
         $event = $this->subject->findByUid(1);
 
@@ -902,7 +903,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function updateRegistrationCounterCacheIgnoresDeletedRegistrations(): void
     {
         $this->importCSVDataSet(
-            __DIR__ . '/Fixtures/persistence/SingleEventWithDeletedRegistrationWithZeroCounterCache.csv',
+            self::FIXTURES_PATH . '/persistence/SingleEventWithDeletedRegistrationWithZeroCounterCache.csv',
         );
         $event = $this->subject->findByUid(1);
 
@@ -928,7 +929,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findByPageUidInBackEndModeFindsSingleEventOnGivenPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventOnPage.csv');
 
         $result = $this->subject->findByPageUidInBackEndMode(1);
 
@@ -943,7 +944,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findByPageUidInBackEndModeFindsEventDateOnGivenPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventDateOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventDateOnPage.csv');
 
         $result = $this->subject->findByPageUidInBackEndMode(1);
 
@@ -958,7 +959,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findByPageUidInBackEndModeFindsEventTopicOnGivenPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventTopicOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventTopicOnPage.csv');
 
         $result = $this->subject->findByPageUidInBackEndMode(1);
 
@@ -973,7 +974,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findByPageUidInBackEndModeIgnoresSingleEventOnOtherPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventOnPage.csv');
 
         $result = $this->subject->findByPageUidInBackEndMode(2);
 
@@ -985,7 +986,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findByPageUidInBackEndModeIgnoresDeletedEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DeletedSingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/DeletedSingleEventOnPage.csv');
 
         $result = $this->subject->findByPageUidInBackEndMode(1);
 
@@ -997,7 +998,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findByPageUidInBackEndModeCanFindHiddenEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/HiddenSingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/HiddenSingleEventOnPage.csv');
 
         $result = $this->subject->findByPageUidInBackEndMode(1);
 
@@ -1012,7 +1013,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findByPageUidInBackEndModeCanFindTimedEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/TimedSingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TimedSingleEventOnPage.csv');
 
         $result = $this->subject->findByPageUidInBackEndMode(1);
 
@@ -1027,7 +1028,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findByPageUidInBackEndModeSortsEventByBeginDateInDescendingOrder(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/TwoSingleEventsOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TwoSingleEventsOnPage.csv');
 
         $result = $this->subject->findByPageUidInBackEndMode(1);
 
@@ -1069,7 +1070,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function findBySearchTermInBackEndModeWithEmptySearchTermFindsSingleEventOnGivenPage(
         string $searchTerm
     ): void {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, $searchTerm);
 
@@ -1086,7 +1087,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeWithEmptySearchTermFindsEventDateOnGivenPage(string $searchTerm): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventDateOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventDateOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, $searchTerm);
 
@@ -1103,7 +1104,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeWithEmptySearchTermFindsEventTopicOnGivenPage(string $searchTerm): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventTopicOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventTopicOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, $searchTerm);
 
@@ -1121,7 +1122,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function findBySearchTermInBackEndModeWithEmptySearchTermIgnoresSingleEventOnOtherPage(
         string $searchTerm
     ): void {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(2, $searchTerm);
 
@@ -1135,7 +1136,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeWithEmptySearchTermIgnoresDeletedEvent(string $searchTerm): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DeletedSingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/DeletedSingleEventOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, $searchTerm);
 
@@ -1149,7 +1150,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeWithEmptySearchTermCanFindHiddenEvent(string $searchTerm): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/HiddenSingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/HiddenSingleEventOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, $searchTerm);
 
@@ -1166,7 +1167,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeWithEmptySearchTermCanFindTimedEvent(string $searchTerm): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/TimedSingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TimedSingleEventOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, $searchTerm);
 
@@ -1184,7 +1185,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function findBySearchTermInBackEndModeWithEmptySearchTermSortsEventByBeginDateInDescendingOrder(
         string $searchTerm
     ): void {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/TwoSingleEventsOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TwoSingleEventsOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, $searchTerm);
 
@@ -1199,7 +1200,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeFindsVisibleSingleEventWithMatchingUidOnPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, '1');
 
@@ -1214,7 +1215,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeFindsVisibleEventDateWithMatchingUidOnPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventDateOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventDateOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, '1');
 
@@ -1229,7 +1230,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeFindsVisibleEventTopicWithMatchingUidOnPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventTopicOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventTopicOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, '1');
 
@@ -1244,7 +1245,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeFindsVisibleEventWithMatchingUidMinusWhitespaceOnPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, ' 1 ');
 
@@ -1259,7 +1260,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeFindsHiddenEventWithMatchingUidOnPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/HiddenSingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/HiddenSingleEventOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, '1');
 
@@ -1274,7 +1275,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeFindsTimedEventWithMatchingUidOnPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/TimedSingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TimedSingleEventOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, '1');
 
@@ -1289,7 +1290,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeIgnoresDeletedEventWithMatchingUidOnPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DeletedSingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/DeletedSingleEventOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, '1');
 
@@ -1301,7 +1302,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeIgnoresVisibleEventWithMatchingUidOnOtherPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(2, '1');
 
@@ -1313,7 +1314,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeIgnoresVisibleEventWithNonMatchingUidOnPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, '15');
 
@@ -1325,7 +1326,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeIgnoresVisibleEventWithUidOnlyInTitleOnPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventWithIntegerTitleOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithIntegerTitleOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, '9');
 
@@ -1337,7 +1338,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeIgnoresVisibleEventWithSubstringUidOnlyInTitleOnPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventWithWhitespaceIntegerTitleOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithWhitespaceIntegerTitleOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, '9');
 
@@ -1349,7 +1350,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeFindsVisibleSingleEventWithExactlyMatchingTitleOnPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventWithTitleOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithTitleOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, 'single event');
 
@@ -1364,7 +1365,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeFindsVisibleSingleEventWithLeftSubstringMatch(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventWithTitleOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithTitleOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, 'sing');
 
@@ -1379,7 +1380,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeFindsVisibleSingleEventWithRightSubstringMatch(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventWithTitleOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithTitleOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, 'vent');
 
@@ -1394,7 +1395,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeFindsVisibleSingleEventWithMiddleStringMatch(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventWithTitleOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithTitleOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, 'gle ev');
 
@@ -1409,7 +1410,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeFindsVisibleSingleEventWithSingleCharacterSubstringMatch(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventWithTitleOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithTitleOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, 'e');
 
@@ -1446,7 +1447,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeFindsVisibleSingleEventWithSqlCharacterMatch(string $searchTerm): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventWithSqlCharactersTitleOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithSqlCharactersTitleOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, $searchTerm);
 
@@ -1461,7 +1462,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeSortsEventByBeginDateInDescendingOrder(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/TwoSingleEventsOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TwoSingleEventsOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, 'single event');
 
@@ -1476,7 +1477,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeFindsVisibleEventDateWithMatchingTitleOnPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventDateWithTitleOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventDateWithTitleOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, 'event date');
 
@@ -1491,7 +1492,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeFindsVisibleEventTopicWithMatchingTitleOnPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventTopicWithTitleOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventTopicWithTitleOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, 'event topic');
 
@@ -1506,7 +1507,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeFindsVisibleEventWithTitleMatchMinusWhitespaceOnPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventWithTitleOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithTitleOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, ' single event ');
 
@@ -1521,7 +1522,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeFindsHiddenEventWithMatchingTitleOnPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/HiddenSingleEventWithTitleOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/HiddenSingleEventWithTitleOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, 'Hidden single event on page');
 
@@ -1536,7 +1537,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeFindsTimedEventWithMatchingTitleOnPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/TimedSingleEventWithTitleOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TimedSingleEventWithTitleOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(
             1,
@@ -1554,7 +1555,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeIgnoresDeletedEventWithMatchingTitleOnPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DeletedSingleEventWithTitleOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/DeletedSingleEventWithTitleOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(
             1,
@@ -1569,7 +1570,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeIgnoresVisibleEventWithMatchingTitleOnOtherPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventWithTitleOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithTitleOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(2, 'single event');
 
@@ -1581,7 +1582,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeIgnoresVisibleEventWithCompletelyDifferentTitleOnPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventWithTitleOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithTitleOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, 'no dice');
 
@@ -1593,7 +1594,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findBySearchTermInBackEndModeIgnoresVisibleEventWithTwoSearchWordsInReverseOrder(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventWithTitleOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithTitleOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackEndMode(1, 'event single');
 
@@ -1617,7 +1618,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function enrichWithRawDataAddsRawDataToEvents(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/propertyMapping/SingleEventWithAllFields.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/SingleEventWithAllFields.csv');
         $event = $this->subject->findByUid(1);
         self::assertInstanceOf(SingleEvent::class, $event);
         $events = [$event];
@@ -1635,7 +1636,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function enrichWithRawDataCanEnrichHiddenEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/HiddenSingleEventWithTitleOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/HiddenSingleEventWithTitleOnPage.csv');
         $events = $this->subject->findByPageUidInBackEndMode(1);
         $this->subject->findByUid(1);
         self::assertCount(1, $events);
@@ -1656,7 +1657,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function hideViaDataHandlerWithUidOfExistingVisibleEventMarksEventAsHidden(): void
     {
         $this->initializeBackEndUser();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventOnPage.csv');
 
         $this->subject->hideViaDataHandler(1);
 
@@ -1669,7 +1670,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function hideViaDataHandlerWithUidOfInexistentEventKeepsOtherVisibleEventsUnchanged(): void
     {
         $this->initializeBackEndUser();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventOnPage.csv');
 
         $this->subject->hideViaDataHandler(2);
 
@@ -1682,7 +1683,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function hideViaDataHandlerWithUidOfExistingHiddenEventKeepsEventHidden(): void
     {
         $this->initializeBackEndUser();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/HiddenSingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/HiddenSingleEventOnPage.csv');
 
         $this->subject->hideViaDataHandler(1);
 
@@ -1695,7 +1696,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function unhideViaDataHandlerWithUidOfExistingHiddenEventMarksEventAsVisible(): void
     {
         $this->initializeBackEndUser();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/HiddenSingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/HiddenSingleEventOnPage.csv');
 
         $this->subject->unhideViaDataHandler(1);
 
@@ -1708,7 +1709,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function unhideViaDataHandlerWithUidOfInexistentEventKeepsOtherHiddenEventsUnchanged(): void
     {
         $this->initializeBackEndUser();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/HiddenSingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/HiddenSingleEventOnPage.csv');
 
         $this->subject->unhideViaDataHandler(2);
 
@@ -1721,7 +1722,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function unhideViaDataHandlerWithUidOfExistingVisibleEventKeepsEventVisible(): void
     {
         $this->initializeBackEndUser();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventOnPage.csv');
 
         $this->subject->unhideViaDataHandler(1);
 
@@ -1734,7 +1735,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function deleteViaDataHandlerWithUidOfExistingVisibleEventMarksEventAsDeleted(): void
     {
         $this->initializeBackEndUser();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventOnPage.csv');
 
         $this->subject->deleteViaDataHandler(1);
 
@@ -1747,7 +1748,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function deleteViaDataHandlerWithUidOfExistingHiddenEventMarksEventAsDeleted(): void
     {
         $this->initializeBackEndUser();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/HiddenSingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/HiddenSingleEventOnPage.csv');
 
         $this->subject->deleteViaDataHandler(1);
 
@@ -1760,7 +1761,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function deleteViaDataHandlerWithUidOfInexistentEventKeepsOtherVisibleEventsUnchanged(): void
     {
         $this->initializeBackEndUser();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventOnPage.csv');
 
         $this->subject->deleteViaDataHandler(2);
 
@@ -1773,7 +1774,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function deleteViaDataHandlerWithUidOfExistingDeletedEventKeepsEventDeleted(): void
     {
         $this->initializeBackEndUser();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DeletedSingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/DeletedSingleEventOnPage.csv');
 
         $this->subject->deleteViaDataHandler(1);
 
@@ -1786,7 +1787,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function duplicateViaDataHandlerCreatesCopyOnSamePage(): void
     {
         $this->initializeBackEndUser();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/duplicateViaDataHandler/SingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/duplicateViaDataHandler/SingleEventOnPage.csv');
 
         $this->subject->duplicateViaDataHandler(1);
 
@@ -1799,7 +1800,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function duplicateViaDataHandlerMakesCopyHidden(): void
     {
         $this->initializeBackEndUser();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/duplicateViaDataHandler/VisibleSingleEvent.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/duplicateViaDataHandler/VisibleSingleEvent.csv');
 
         $this->subject->duplicateViaDataHandler(1);
 
@@ -1812,7 +1813,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function duplicateViaDataHandlerCanCreateCopyOfHiddenEvent(): void
     {
         $this->initializeBackEndUser();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/duplicateViaDataHandler/HiddenSingleEvent.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/duplicateViaDataHandler/HiddenSingleEvent.csv');
 
         $this->subject->duplicateViaDataHandler(1);
 
@@ -1825,7 +1826,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function duplicateViaDataHandlerCopiesScalarData(): void
     {
         $this->initializeBackEndUser();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/duplicateViaDataHandler/SingleEventWithScalarData.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/duplicateViaDataHandler/SingleEventWithScalarData.csv');
 
         $this->subject->duplicateViaDataHandler(1);
 
@@ -1840,7 +1841,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function duplicateViaDataHandlerCopiesToOneRelations(): void
     {
         $this->initializeBackEndUser();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/duplicateViaDataHandler/SingleEventWithToOneRelations.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/duplicateViaDataHandler/SingleEventWithToOneRelations.csv');
 
         $this->subject->duplicateViaDataHandler(1);
 
@@ -1855,7 +1856,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function duplicateViaDataHandlerKeepsTopicForDate(): void
     {
         $this->initializeBackEndUser();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/duplicateViaDataHandler/EventDate.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/duplicateViaDataHandler/EventDate.csv');
 
         $this->subject->duplicateViaDataHandler(2);
 
@@ -1868,7 +1869,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function duplicateViaDataHandlerCopiesToManyRelations(): void
     {
         $this->initializeBackEndUser();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/duplicateViaDataHandler/SingleEventWithOrganizer.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/duplicateViaDataHandler/SingleEventWithOrganizer.csv');
 
         $this->subject->duplicateViaDataHandler(1);
 
@@ -1883,7 +1884,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function duplicateViaDataHandlerSetsSomeFieldsToDefaultValues(): void
     {
         $this->initializeBackEndUser();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/duplicateViaDataHandler/SingleEventWithDataToReset.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/duplicateViaDataHandler/SingleEventWithDataToReset.csv');
 
         $this->subject->duplicateViaDataHandler(1);
 
@@ -1900,7 +1901,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function duplicateViaDataHandlerForEventWithRegistrationsResetsRegistrationsCounterToZero(): void
     {
         $this->initializeBackEndUser();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/duplicateViaDataHandler/SingleEventWithOneRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/duplicateViaDataHandler/SingleEventWithOneRegistration.csv');
 
         $this->subject->duplicateViaDataHandler(1);
 
@@ -1918,7 +1919,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function duplicateViaDataHandlerForEventWithRegistrationsDoesNotDuplicateRegistrations(): void
     {
         $this->initializeBackEndUser();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/duplicateViaDataHandler/SingleEventWithOneRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/duplicateViaDataHandler/SingleEventWithOneRegistration.csv');
 
         $this->subject->duplicateViaDataHandler(1);
 
@@ -1943,7 +1944,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findInPastFindsPlannedSingleEventWithStartAndEndInPast(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findInPast/PlannedSingleEventInPast.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findInPast/PlannedSingleEventInPast.csv');
 
         $result = $this->subject->findInPast();
 
@@ -1958,7 +1959,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findInPastIgnoresHiddenPlannedSingleEventWithStartAndEndInPast(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findInPast/HiddenPlannedSingleEventInPast.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findInPast/HiddenPlannedSingleEventInPast.csv');
 
         $result = $this->subject->findInPast();
 
@@ -1970,7 +1971,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findInPastIgnoresDeletedPlannedSingleEventWithStartAndEndInPast(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findInPast/DeletedPlannedSingleEventInPast.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findInPast/DeletedPlannedSingleEventInPast.csv');
 
         $result = $this->subject->findInPast();
 
@@ -1982,7 +1983,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findInPastFindsConfirmedSingleEventWithStartAndEndInPast(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findInPast/ConfirmedSingleEventInPast.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findInPast/ConfirmedSingleEventInPast.csv');
 
         $result = $this->subject->findInPast();
 
@@ -1997,7 +1998,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findInPastIgnoresCanceledSingleEventWithStartAndEndInPast(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findInPast/CanceledSingleEventInPast.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findInPast/CanceledSingleEventInPast.csv');
 
         $result = $this->subject->findInPast();
 
@@ -2009,7 +2010,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findInPastIgnoresPlannedSingleEventWithStartAndEndInFuture(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findInPast/PlannedSingleEventInFuture.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findInPast/PlannedSingleEventInFuture.csv');
 
         $result = $this->subject->findInPast();
 
@@ -2021,7 +2022,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findInPastIgnoresConfirmedSingleEventWithStartAndEndInFuture(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findInPast/ConfirmedSingleEventInFuture.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findInPast/ConfirmedSingleEventInFuture.csv');
 
         $result = $this->subject->findInPast();
 
@@ -2033,7 +2034,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findInPastIgnoresCanceledSingleEventWithStartAndEndInFuture(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findInPast/CanceledSingleEventInFuture.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findInPast/CanceledSingleEventInFuture.csv');
 
         $result = $this->subject->findInPast();
 
@@ -2045,7 +2046,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findInPastIgnoresCurrentlyRunningSingleEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findInPast/PlannedRunningSingleEvent.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findInPast/PlannedRunningSingleEvent.csv');
 
         $result = $this->subject->findInPast();
 
@@ -2057,7 +2058,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findInPastIgnoresPlannedSingleEventWithoutStartAndWithoutEnd(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findInPast/PlannedSingleEventWithoutStartAndWithoutEnd.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findInPast/PlannedSingleEventWithoutStartAndWithoutEnd.csv');
 
         $result = $this->subject->findInPast();
 
@@ -2069,7 +2070,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findInPastIgnoresSingleEventWithPastStartAndWithoutEnd(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findInPast/PlannedSingleEventWithPastStartAndWithoutEnd.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findInPast/PlannedSingleEventWithPastStartAndWithoutEnd.csv');
 
         $result = $this->subject->findInPast();
 
@@ -2081,7 +2082,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findInPastIgnoresSingleEventWithoutStartAndWithPastEnd(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findInPast/PlannedSingleEventWithoutStartAndWithPastEnd.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findInPast/PlannedSingleEventWithoutStartAndWithPastEnd.csv');
 
         $result = $this->subject->findInPast();
 
@@ -2093,7 +2094,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findInPastFindsPlannedEventDateWithStartAndEndInPast(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findInPast/PlannedEventDateInPast.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findInPast/PlannedEventDateInPast.csv');
 
         $result = $this->subject->findInPast();
 
@@ -2108,7 +2109,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findInPastIgnoresEventTopicWithStartAndEndInPast(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findInPast/EventTopicInPast.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findInPast/EventTopicInPast.csv');
 
         $result = $this->subject->findInPast();
 
@@ -2120,7 +2121,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findInPastOrdersSubsequentEventsFromLatestToOldest(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findInPast/TwoSubsequentPlannedSingleEventsInPast.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findInPast/TwoSubsequentPlannedSingleEventsInPast.csv');
 
         $result = $this->subject->findInPast();
 
@@ -2135,7 +2136,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findInPastOrdersOverlappingEventsFromLatestToOldestStartDate(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findInPast/TwoOverlappingPlannedSingleEventsInPast.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findInPast/TwoOverlappingPlannedSingleEventsInPast.csv');
 
         $result = $this->subject->findInPast();
 
@@ -2160,7 +2161,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findUpcomingIgnoresPlannedSingleEventWithStartAndEndInPast(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findUpcoming/PlannedSingleEventInPast.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findUpcoming/PlannedSingleEventInPast.csv');
 
         $result = $this->subject->findUpcoming();
 
@@ -2172,7 +2173,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findUpcomingIgnoresHiddenPlannedSingleEventWithStartAndEndInPast(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findUpcoming/HiddenPlannedSingleEventInPast.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findUpcoming/HiddenPlannedSingleEventInPast.csv');
 
         $result = $this->subject->findUpcoming();
 
@@ -2184,7 +2185,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findUpcomingIgnoresDeletedPlannedSingleEventWithStartAndEndInPast(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findUpcoming/DeletedPlannedSingleEventInPast.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findUpcoming/DeletedPlannedSingleEventInPast.csv');
 
         $result = $this->subject->findUpcoming();
 
@@ -2196,7 +2197,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findUpcomingIgnoresConfirmedSingleEventWithStartAndEndInPast(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findUpcoming/ConfirmedSingleEventInPast.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findUpcoming/ConfirmedSingleEventInPast.csv');
 
         $result = $this->subject->findUpcoming();
 
@@ -2208,7 +2209,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findUpcomingIgnoresCanceledSingleEventWithStartAndEndInPast(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findUpcoming/CanceledSingleEventInPast.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findUpcoming/CanceledSingleEventInPast.csv');
 
         $result = $this->subject->findUpcoming();
 
@@ -2220,7 +2221,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findUpcomingFindsPlannedSingleEventWithStartAndEndInFuture(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findUpcoming/PlannedSingleEventInFuture.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findUpcoming/PlannedSingleEventInFuture.csv');
 
         $result = $this->subject->findUpcoming();
 
@@ -2235,7 +2236,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findUpcomingFindsConfirmedSingleEventWithStartAndEndInFuture(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findUpcoming/ConfirmedSingleEventInFuture.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findUpcoming/ConfirmedSingleEventInFuture.csv');
 
         $result = $this->subject->findUpcoming();
 
@@ -2250,7 +2251,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findUpcomingIgnoresCanceledSingleEventWithStartAndEndInFuture(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findUpcoming/CanceledSingleEventInFuture.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findUpcoming/CanceledSingleEventInFuture.csv');
 
         $result = $this->subject->findUpcoming();
 
@@ -2262,7 +2263,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findUpcomingFindsCurrentlyRunningSingleEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findUpcoming/PlannedRunningSingleEvent.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findUpcoming/PlannedRunningSingleEvent.csv');
 
         $result = $this->subject->findUpcoming();
 
@@ -2277,7 +2278,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findUpcomingFindsPlannedSingleEventWithoutStartAndWithoutEnd(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findUpcoming/PlannedSingleEventWithoutStartAndWithoutEnd.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findUpcoming/PlannedSingleEventWithoutStartAndWithoutEnd.csv');
 
         $result = $this->subject->findUpcoming();
 
@@ -2292,7 +2293,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findUpcomingIgnoresSingleEventWithPastStartAndWithoutEnd(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findUpcoming/PlannedSingleEventWithPastStartAndWithoutEnd.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findUpcoming/PlannedSingleEventWithPastStartAndWithoutEnd.csv');
 
         $result = $this->subject->findUpcoming();
 
@@ -2305,7 +2306,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function findUpcomingIgnoresSingleEventWithOutStartAndWithEndInFuture(): void
     {
         $this->importCSVDataSet(
-            __DIR__ . '/Fixtures/findUpcoming/PlannedSingleEventWithoutStartAndWithEndInFuture.csv',
+            self::FIXTURES_PATH . '/findUpcoming/PlannedSingleEventWithoutStartAndWithEndInFuture.csv',
         );
 
         $result = $this->subject->findUpcoming();
@@ -2318,7 +2319,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findUpcomingIgnoresSingleEventWithoutStartAndWithPastEnd(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findUpcoming/PlannedSingleEventWithoutStartAndWithPastEnd.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findUpcoming/PlannedSingleEventWithoutStartAndWithPastEnd.csv');
 
         $result = $this->subject->findUpcoming();
 
@@ -2330,7 +2331,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findUpcomingFindsPlannedEventDateWithStartAndEndInFuture(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findUpcoming/PlannedEventDateInFuture.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findUpcoming/PlannedEventDateInFuture.csv');
 
         $result = $this->subject->findUpcoming();
 
@@ -2345,7 +2346,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findUpcomingIgnoresEventTopicWithStartAndEndInFuture(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findUpcoming/EventTopicInFuture.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findUpcoming/EventTopicInFuture.csv');
 
         $result = $this->subject->findUpcoming();
 
@@ -2357,7 +2358,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findUpcomingOrdersSubsequentEventsFromOldestLatest(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findUpcoming/TwoSubsequentPlannedSingleEventsInFuture.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findUpcoming/TwoSubsequentPlannedSingleEventsInFuture.csv');
 
         $result = $this->subject->findUpcoming();
 
@@ -2372,7 +2373,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findUpcomingOrdersOverlappingEventsFromLatestToOldestStartDate(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findUpcoming/TwoOverlappingPlannedSingleEventsInFuture.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findUpcoming/TwoOverlappingPlannedSingleEventsInFuture.csv');
 
         $result = $this->subject->findUpcoming();
 
@@ -2399,7 +2400,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findAllTopicsPlusNullTopicFindsEventTopic(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findAllTopicsPlusNullTopic/EventTopic.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findAllTopicsPlusNullTopic/EventTopic.csv');
 
         $result = $this->subject->findAllTopicsPlusNullTopic();
 
@@ -2413,7 +2414,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findAllTopicsPlusNullTopicIgnoresEventDate(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findAllTopicsPlusNullTopic/EventDate.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findAllTopicsPlusNullTopic/EventDate.csv');
 
         $result = $this->subject->findAllTopicsPlusNullTopic();
 
@@ -2425,7 +2426,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findAllTopicsPlusNullTopicIgnoresSingleEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findAllTopicsPlusNullTopic/SingleEvent.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findAllTopicsPlusNullTopic/SingleEvent.csv');
 
         $result = $this->subject->findAllTopicsPlusNullTopic();
 
@@ -2437,7 +2438,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findAllTopicsPlusNullTopicFindsTopicOnPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findAllTopicsPlusNullTopic/EventTopicOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findAllTopicsPlusNullTopic/EventTopicOnPage.csv');
 
         $result = $this->subject->findAllTopicsPlusNullTopic();
 
@@ -2451,7 +2452,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findAllTopicsPlusNullTopicIgnoresHiddenTopic(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findAllTopicsPlusNullTopic/HiddenEventTopic.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findAllTopicsPlusNullTopic/HiddenEventTopic.csv');
 
         $result = $this->subject->findAllTopicsPlusNullTopic();
 
@@ -2463,7 +2464,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findAllTopicsPlusNullTopicIgnoresDeletedTopic(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findAllTopicsPlusNullTopic/DeletedEventTopic.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findAllTopicsPlusNullTopic/DeletedEventTopic.csv');
 
         $result = $this->subject->findAllTopicsPlusNullTopic();
 
@@ -2475,7 +2476,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findAllTopicsPlusNullTopicOrdersInAscendingOrderByInternalTitle(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findAllTopicsPlusNullTopic/TwoEventTopicsInReverseOrder.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findAllTopicsPlusNullTopic/TwoEventTopicsInReverseOrder.csv');
 
         $result = $this->subject->findAllTopicsPlusNullTopic();
 
@@ -2505,7 +2506,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findTopicsPlusNullTopicByUidsFindsEventTopicWithMatchingOnlyUid(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findTopicsPlusNullTopicByUids/EventTopic.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findTopicsPlusNullTopicByUids/EventTopic.csv');
 
         $result = $this->subject->findTopicsPlusNullTopicByUids([1]);
 
@@ -2519,7 +2520,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findTopicsPlusNullTopicByUidsFindsEventTopicWithMatchingFirstUidOfTwo(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findTopicsPlusNullTopicByUids/EventTopic.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findTopicsPlusNullTopicByUids/EventTopic.csv');
 
         $result = $this->subject->findTopicsPlusNullTopicByUids([1, 2]);
 
@@ -2533,7 +2534,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findTopicsPlusNullTopicByUidsFindsEventTopicWithMatchingLastUidOfTwo(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findTopicsPlusNullTopicByUids/EventTopic.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findTopicsPlusNullTopicByUids/EventTopic.csv');
 
         $result = $this->subject->findTopicsPlusNullTopicByUids([2, 1]);
 
@@ -2547,7 +2548,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findTopicsPlusNullTopicByUidsIgnoresEventTopicWithNonMatchingUid(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findTopicsPlusNullTopicByUids/EventTopic.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findTopicsPlusNullTopicByUids/EventTopic.csv');
 
         $result = $this->subject->findTopicsPlusNullTopicByUids([2]);
 
@@ -2559,7 +2560,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findTopicsPlusNullTopicByUidsIgnoresEventDateWithMatchingUid(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findTopicsPlusNullTopicByUids/EventDate.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findTopicsPlusNullTopicByUids/EventDate.csv');
 
         $result = $this->subject->findTopicsPlusNullTopicByUids([1]);
 
@@ -2571,7 +2572,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findTopicsPlusNullTopicByUidsIgnoresSingleEventWithMatchingUid(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findTopicsPlusNullTopicByUids/SingleEvent.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findTopicsPlusNullTopicByUids/SingleEvent.csv');
 
         $result = $this->subject->findTopicsPlusNullTopicByUids([1]);
 
@@ -2583,7 +2584,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findTopicsPlusNullTopicByUidsFindsTopicOnPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findTopicsPlusNullTopicByUids/EventTopicOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findTopicsPlusNullTopicByUids/EventTopicOnPage.csv');
 
         $result = $this->subject->findTopicsPlusNullTopicByUids([1]);
 
@@ -2597,7 +2598,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findTopicsPlusNullTopicByUidsIgnoresHiddenTopic(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findTopicsPlusNullTopicByUids/HiddenEventTopic.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findTopicsPlusNullTopicByUids/HiddenEventTopic.csv');
 
         $result = $this->subject->findTopicsPlusNullTopicByUids([1]);
 
@@ -2609,7 +2610,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findTopicsPlusNullTopicByUidsIgnoresDeletedTopic(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findTopicsPlusNullTopicByUids/DeletedEventTopic.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findTopicsPlusNullTopicByUids/DeletedEventTopic.csv');
 
         $result = $this->subject->findTopicsPlusNullTopicByUids([1]);
 
@@ -2621,7 +2622,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findTopicsPlusNullTopicByUidsOrdersInAscendingOrderByInternalTitle(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findTopicsPlusNullTopicByUids/TwoEventTopicsInReverseOrder.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findTopicsPlusNullTopicByUids/TwoEventTopicsInReverseOrder.csv');
 
         $result = $this->subject->findTopicsPlusNullTopicByUids([1, 2]);
 
@@ -2653,7 +2654,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findTopicsAccessibleToFrontendUserForUserWithoutLimitFindsEventTopic(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findTopicsAccessibleToFrontendUser/EventTopic.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findTopicsAccessibleToFrontendUser/EventTopic.csv');
         $user = new FrontendUser();
 
         $result = $this->subject->findTopicsAccessibleToFrontendUser($user);
@@ -2668,7 +2669,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findTopicsAccessibleToFrontendUserForUserWithoutLimitIgnoresEventDate(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findTopicsAccessibleToFrontendUser/EventDate.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findTopicsAccessibleToFrontendUser/EventDate.csv');
         $user = new FrontendUser();
 
         $result = $this->subject->findTopicsAccessibleToFrontendUser($user);
@@ -2681,7 +2682,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findTopicsAccessibleToFrontendUserForUserWithoutLimitIgnoresSingleEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findTopicsAccessibleToFrontendUser/SingleEvent.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findTopicsAccessibleToFrontendUser/SingleEvent.csv');
         $user = new FrontendUser();
 
         $result = $this->subject->findTopicsAccessibleToFrontendUser($user);
@@ -2694,7 +2695,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findTopicsAccessibleToFrontendUserForUserWithoutLimitFindsTopicOnPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findTopicsAccessibleToFrontendUser/EventTopicOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findTopicsAccessibleToFrontendUser/EventTopicOnPage.csv');
         $user = new FrontendUser();
 
         $result = $this->subject->findTopicsAccessibleToFrontendUser($user);
@@ -2709,7 +2710,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findTopicsAccessibleToFrontendUserForUserWithoutLimitIgnoresHiddenTopic(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findTopicsAccessibleToFrontendUser/HiddenEventTopic.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findTopicsAccessibleToFrontendUser/HiddenEventTopic.csv');
         $user = new FrontendUser();
 
         $result = $this->subject->findTopicsAccessibleToFrontendUser($user);
@@ -2722,7 +2723,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findTopicsAccessibleToFrontendUserForUserWithoutLimitIgnoresDeletedTopic(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findTopicsAccessibleToFrontendUser/DeletedEventTopic.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findTopicsAccessibleToFrontendUser/DeletedEventTopic.csv');
         $user = new FrontendUser();
 
         $result = $this->subject->findTopicsAccessibleToFrontendUser($user);
@@ -2736,7 +2737,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function findTopicsAccessibleToFrontendUserForUserWithoutLimitOrdersInAscendingOrderByInternalTitle(): void
     {
         $this->importCSVDataSet(
-            __DIR__ . '/Fixtures/findTopicsAccessibleToFrontendUser/TwoEventTopicsInReverseOrder.csv',
+            self::FIXTURES_PATH . '/findTopicsAccessibleToFrontendUser/TwoEventTopicsInReverseOrder.csv',
         );
         $user = new FrontendUser();
 
@@ -2771,7 +2772,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findTopicsAccessibleToFrontendUserForUserWithLimitFindsEventTopicWithMatchingUid(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findTopicsAccessibleToFrontendUser/EventTopic.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findTopicsAccessibleToFrontendUser/EventTopic.csv');
         $user = new FrontendUser();
         $user->setConcatenatedUidsOfAvailableTopicsForFrontEndEditor('1');
 
@@ -2787,7 +2788,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findTopicsAccessibleToFrontendUserForUserWithLimitIgnoresEventTopicWithNonMatchingUid(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findTopicsAccessibleToFrontendUser/EventTopic.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findTopicsAccessibleToFrontendUser/EventTopic.csv');
         $user = new FrontendUser();
         $user->setConcatenatedUidsOfAvailableTopicsForFrontEndEditor('2');
 
@@ -2802,7 +2803,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findTopicsAccessibleToFrontendUserForUserWithLimitIgnoresEventDate(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findTopicsAccessibleToFrontendUser/EventDate.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findTopicsAccessibleToFrontendUser/EventDate.csv');
         $user = new FrontendUser();
         $user->setConcatenatedUidsOfAvailableTopicsForFrontEndEditor('1');
 
@@ -2816,7 +2817,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findTopicsAccessibleToFrontendUserForUserWithLimitIgnoresSingleEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findTopicsAccessibleToFrontendUser/SingleEvent.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findTopicsAccessibleToFrontendUser/SingleEvent.csv');
         $user = new FrontendUser();
         $user->setConcatenatedUidsOfAvailableTopicsForFrontEndEditor('1');
 
@@ -2830,7 +2831,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findTopicsAccessibleToFrontendUserForUserWithLimitFindsTopicOnPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findTopicsAccessibleToFrontendUser/EventTopicOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findTopicsAccessibleToFrontendUser/EventTopicOnPage.csv');
         $user = new FrontendUser();
         $user->setConcatenatedUidsOfAvailableTopicsForFrontEndEditor('1');
 
@@ -2846,7 +2847,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findTopicsAccessibleToFrontendUserForUserWithLimitIgnoresHiddenTopic(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findTopicsAccessibleToFrontendUser/HiddenEventTopic.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findTopicsAccessibleToFrontendUser/HiddenEventTopic.csv');
         $user = new FrontendUser();
         $user->setConcatenatedUidsOfAvailableTopicsForFrontEndEditor('1');
 
@@ -2860,7 +2861,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function findTopicsAccessibleToFrontendUserForUserWithLimitIgnoresDeletedTopic(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/findTopicsAccessibleToFrontendUser/DeletedEventTopic.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findTopicsAccessibleToFrontendUser/DeletedEventTopic.csv');
         $user = new FrontendUser();
         $user->setConcatenatedUidsOfAvailableTopicsForFrontEndEditor('1');
 
@@ -2875,7 +2876,7 @@ final class EventRepositoryTest extends FunctionalTestCase
     public function findTopicsAccessibleToFrontendUserForUserWithLimitOrdersInAscendingOrderByInternalTitle(): void
     {
         $this->importCSVDataSet(
-            __DIR__ . '/Fixtures/findTopicsAccessibleToFrontendUser/TwoEventTopicsInReverseOrder.csv',
+            self::FIXTURES_PATH . '/findTopicsAccessibleToFrontendUser/TwoEventTopicsInReverseOrder.csv',
         );
         $user = new FrontendUser();
         $user->setConcatenatedUidsOfAvailableTopicsForFrontEndEditor('1,2');
@@ -2896,7 +2897,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsTimeSlotAssociationForSingleEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/propertyMapping/SingleEventWithTimeSlot.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/SingleEventWithTimeSlot.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(SingleEvent::class, $result);
@@ -2911,7 +2912,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsTimeSlotAssociationForEventDate(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/propertyMapping/EventDateWithTimeSlot.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/EventDateWithTimeSlot.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(EventDate::class, $result);
@@ -2926,7 +2927,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function fillsImageRelationForSingleEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/propertyMapping/SingleEventWithImage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/SingleEventWithImage.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(SingleEvent::class, $result);
@@ -2941,7 +2942,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function fillsImageRelationForEventTopic(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/propertyMapping/EventTopicWithImage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/EventTopicWithImage.csv');
 
         $model = $this->subject->findByUid(1);
         self::assertInstanceOf(EventTopic::class, $model);
@@ -2956,7 +2957,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsMissingImageRelationToNullForSingleEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/propertyMapping/SingleEventWithMissingImage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/SingleEventWithMissingImage.csv');
 
         $model = $this->subject->findByUid(1);
         self::assertInstanceOf(SingleEvent::class, $model);
@@ -2969,7 +2970,7 @@ final class EventRepositoryTest extends FunctionalTestCase
      */
     public function mapsMissingImageRelationToNullForEventTopic(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/propertyMapping/EventTopicWithMissingImage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/EventTopicWithMissingImage.csv');
 
         $model = $this->subject->findByUid(1);
         self::assertInstanceOf(EventTopic::class, $model);

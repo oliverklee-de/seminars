@@ -15,7 +15,7 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class TimeSlotRepositoryTest extends FunctionalTestCase
 {
-    private const FIXTURES_PATH = __DIR__ . '/Fixtures';
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/propertyMapping';
 
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
@@ -51,7 +51,7 @@ final class TimeSlotRepositoryTest extends FunctionalTestCase
      */
     public function mapsAllScalarModelFields(): void
     {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/TimeSlotWithAllScalarFields.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TimeSlotWithAllScalarFields.csv');
 
         $result = $this->subject->findByUid(1);
 
@@ -66,7 +66,7 @@ final class TimeSlotRepositoryTest extends FunctionalTestCase
      */
     public function mapsVenueRelation(): void
     {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/TimeSlotWithVenue.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TimeSlotWithVenue.csv');
 
         $result = $this->subject->findByUid(1);
         self::assertInstanceOf(TimeSlot::class, $result);

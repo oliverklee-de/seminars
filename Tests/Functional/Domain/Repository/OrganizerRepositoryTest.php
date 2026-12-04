@@ -15,6 +15,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class OrganizerRepositoryTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/OrganizerRepository';
+
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
         'typo3/cms-install',
@@ -49,7 +51,7 @@ final class OrganizerRepositoryTest extends FunctionalTestCase
      */
     public function mapsAllModelFields(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/OrganizerRepository/OrganizerWithAllFields.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/OrganizerWithAllFields.csv');
 
         $result = $this->subject->findByUid(1);
 
@@ -64,7 +66,7 @@ final class OrganizerRepositoryTest extends FunctionalTestCase
      */
     public function findsRecordOnPages(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/OrganizerRepository/OrganizerOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/OrganizerOnPage.csv');
 
         $result = $this->subject->findAll();
 
@@ -76,7 +78,7 @@ final class OrganizerRepositoryTest extends FunctionalTestCase
      */
     public function sortsRecordsByNameInAscendingOrder(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/OrganizerRepository/TwoOrganizersInReverseOrder.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TwoOrganizersInReverseOrder.csv');
 
         $result = $this->subject->findAll();
 

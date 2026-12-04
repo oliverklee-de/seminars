@@ -14,6 +14,9 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class EventBagBuilderTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/EventBagBuilder';
+    private const SHARED_FIXTURES_PATH = __DIR__ . '/Fixtures';
+
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
         'typo3/cms-install',
@@ -46,7 +49,7 @@ final class EventBagBuilderTest extends FunctionalTestCase
      */
     public function limitToEventsWithVacanciesForEventWithVacanciesAndOnlyOfflineAttendeesFindsThisEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/Events.csv');
 
         $this->subject->limitToEventsWithVacancies();
         $bag = $this->subject->build();
@@ -59,7 +62,7 @@ final class EventBagBuilderTest extends FunctionalTestCase
      */
     public function limitToEventsWithVacanciesForEventWithOneVacancyFindsThisEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/Events.csv');
 
         $this->subject->limitToEventsWithVacancies();
         $bag = $this->subject->build();
@@ -74,7 +77,7 @@ final class EventBagBuilderTest extends FunctionalTestCase
      */
     public function limitToCategoriesWithEmptyStringsFindsEventWithoutCategories(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventBagBuilder/EventWithoutCategories.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithoutCategories.csv');
 
         $this->subject->limitToCategories('');
 
@@ -88,7 +91,7 @@ final class EventBagBuilderTest extends FunctionalTestCase
      */
     public function limitToCategoriesWithEmptyStringsFindsEventWithCategory(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventBagBuilder/EventWithOneCategory.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithOneCategory.csv');
 
         $this->subject->limitToCategories('');
 
@@ -102,7 +105,7 @@ final class EventBagBuilderTest extends FunctionalTestCase
      */
     public function limitToCategoriesWithEmptyStringResetsPreviousCategoryFilter(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventBagBuilder/EventWithoutCategories.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithoutCategories.csv');
 
         $this->subject->limitToCategories('2');
         $this->subject->limitToCategories('');
@@ -117,7 +120,7 @@ final class EventBagBuilderTest extends FunctionalTestCase
      */
     public function limitToCategoriesWithUidOfExistingCategoryFindsEventWithTheGivenCategory(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventBagBuilder/EventWithOneCategory.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithOneCategory.csv');
 
         $this->subject->limitToCategories('1');
 
@@ -131,7 +134,7 @@ final class EventBagBuilderTest extends FunctionalTestCase
      */
     public function limitToCategoriesWithUidOfExistingAndInexistentCategoryFindsEventWithExistingCategory(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventBagBuilder/EventWithOneCategory.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithOneCategory.csv');
 
         $this->subject->limitToCategories('1,999');
 
@@ -177,7 +180,7 @@ final class EventBagBuilderTest extends FunctionalTestCase
      */
     public function limitToCategoriesSilentlyIgnoresInvalidUids($invalidUid): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventBagBuilder/EventWithOneCategory.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithOneCategory.csv');
 
         $this->subject->limitToCategories('1,' . $invalidUid);
 
@@ -191,7 +194,7 @@ final class EventBagBuilderTest extends FunctionalTestCase
      */
     public function limitToCategoriesWithUidOfExistingCategoryIgnoresEventOnlyWithOtherCategory(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventBagBuilder/EventWithOneCategory.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithOneCategory.csv');
 
         $this->subject->limitToCategories('2');
 
@@ -205,7 +208,7 @@ final class EventBagBuilderTest extends FunctionalTestCase
      */
     public function limitToCategoriesWithInexistentCategoryUidIgnoresWithCategory(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventBagBuilder/EventWithOneCategory.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithOneCategory.csv');
 
         $this->subject->limitToCategories('15');
 
@@ -219,7 +222,7 @@ final class EventBagBuilderTest extends FunctionalTestCase
      */
     public function limitToCategoriesWithUidOfExistingCategoryIgnoresEventWithoutCategories(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventBagBuilder/EventWithoutCategories.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithoutCategories.csv');
 
         $this->subject->limitToCategories('2');
 
@@ -233,7 +236,7 @@ final class EventBagBuilderTest extends FunctionalTestCase
      */
     public function limitToCategoriesWithUidOfTwoExistingCategoriesFindsEventWithOneGivenCategory(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventBagBuilder/EventWithOneCategory.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithOneCategory.csv');
 
         $this->subject->limitToCategories('1,2');
 
@@ -247,7 +250,7 @@ final class EventBagBuilderTest extends FunctionalTestCase
      */
     public function limitToCategoriesWithUidOfTwoExistingCategoriesFindsEventWithBothCategories(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventBagBuilder/EventWithTwoCategories.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithTwoCategories.csv');
 
         $this->subject->limitToCategories('1,2');
 
@@ -261,7 +264,7 @@ final class EventBagBuilderTest extends FunctionalTestCase
      */
     public function limitToCategoriesFindsMatchingTopic(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventBagBuilder/TopicWithOneCategory.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TopicWithOneCategory.csv');
 
         $this->subject->limitToCategories('1');
 
@@ -275,7 +278,7 @@ final class EventBagBuilderTest extends FunctionalTestCase
      */
     public function limitToCategoriesFindsDateOfMatchingTopic(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventBagBuilder/TopicWithOneCategory.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TopicWithOneCategory.csv');
 
         $this->subject->limitToCategories('1');
 

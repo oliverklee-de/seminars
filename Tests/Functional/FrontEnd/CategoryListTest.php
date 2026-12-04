@@ -17,6 +17,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class CategoryListTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/CategoryList';
+
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
         'typo3/cms-install',
@@ -91,7 +93,7 @@ final class CategoryListTest extends FunctionalTestCase
      */
     public function renderIncludesTitleOfCategoryWithEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/CategoryList/OneCategoryWithAsciiTitle.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/OneCategoryWithAsciiTitle.csv');
 
         $result = $this->subject->render();
 
@@ -103,7 +105,7 @@ final class CategoryListTest extends FunctionalTestCase
      */
     public function renderEncodesCategoryTitles(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/CategoryList/OneCategoryWithSpecialCharactersInTitle.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/OneCategoryWithSpecialCharactersInTitle.csv');
 
         $result = $this->subject->render();
 

@@ -16,6 +16,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class FrontendUserRepositoryTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/FrontendUserRepository';
+
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
         'typo3/cms-install',
@@ -51,7 +53,7 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
     public function mapsAllModelFields(): void
     {
         $this->importCSVDataSet(
-            __DIR__ . '/Fixtures/FrontendUserRepository/propertyMapping/FrontendUserWithAllScalarData.csv',
+            self::FIXTURES_PATH . '/propertyMapping/FrontendUserWithAllScalarData.csv',
         );
 
         $model = $this->subject->findByUid(1);

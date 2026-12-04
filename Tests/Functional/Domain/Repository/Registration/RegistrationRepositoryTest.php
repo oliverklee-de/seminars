@@ -29,8 +29,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class RegistrationRepositoryTest extends FunctionalTestCase
 {
-    private const FIXTURES_PATH = __DIR__ . '/Fixtures';
     private const ASSERTIONS_PATH = __DIR__ . '/Assertions';
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures';
 
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
@@ -814,8 +814,8 @@ final class RegistrationRepositoryTest extends FunctionalTestCase
     public function countNonbindingReservationSeatsByEventSumsUpSingleSeatRegistrations(): void
     {
         $this->importCSVDataSet(
-            __DIR__
-            . '/Fixtures/countNonbindingReservationSeatsByEvent/TwoNonbindingReservationsWithSameEventAndUser.csv',
+            self::FIXTURES_PATH
+            . '/countNonbindingReservationSeatsByEvent/TwoNonbindingReservationsWithSameEventAndUser.csv',
         );
 
         self::assertSame(2, $this->subject->countNonbindingReservationSeatsByEvent(1));
@@ -827,8 +827,8 @@ final class RegistrationRepositoryTest extends FunctionalTestCase
     public function countNonbindingReservationSeatsByEventIgnoresSeatFromOtherEvents(): void
     {
         $this->importCSVDataSet(
-            __DIR__
-            . '/Fixtures/countNonbindingReservationSeatsByEvent/TwoNonbindingReservationsWithSameEventAndUser.csv',
+            self::FIXTURES_PATH
+            . '/countNonbindingReservationSeatsByEvent/TwoNonbindingReservationsWithSameEventAndUser.csv',
         );
 
         self::assertSame(0, $this->subject->countNonbindingReservationSeatsByEvent(2));
@@ -840,8 +840,8 @@ final class RegistrationRepositoryTest extends FunctionalTestCase
     public function countNonbindingReservationSeatsByEventSumsUpMultiSeatReservations(): void
     {
         $this->importCSVDataSet(
-            __DIR__
-            . '/Fixtures/countNonbindingReservationSeatsByEvent/TwoMultiSeatNonbindingReservationsWithSameEvent.csv',
+            self::FIXTURES_PATH
+            . '/countNonbindingReservationSeatsByEvent/TwoMultiSeatNonbindingReservationsWithSameEvent.csv',
         );
 
         self::assertSame(5, $this->subject->countNonbindingReservationSeatsByEvent(1));
@@ -853,8 +853,7 @@ final class RegistrationRepositoryTest extends FunctionalTestCase
     public function countNonbindingReservationSeatsByEventIgnoresHiddenReservation(): void
     {
         $this->importCSVDataSet(
-            __DIR__
-            . '/Fixtures/countNonbindingReservationSeatsByEvent/HiddenNonbindingReservationWithEvent.csv',
+            self::FIXTURES_PATH . '/countNonbindingReservationSeatsByEvent/HiddenNonbindingReservationWithEvent.csv',
         );
 
         self::assertSame(0, $this->subject->countNonbindingReservationSeatsByEvent(1));
@@ -866,8 +865,7 @@ final class RegistrationRepositoryTest extends FunctionalTestCase
     public function countNonbindingReservationSeatsByEventIgnoresDeletedReservation(): void
     {
         $this->importCSVDataSet(
-            __DIR__
-            . '/Fixtures/countNonbindingReservationSeatsByEvent/DeletedNonbindingReservationWithEvent.csv',
+            self::FIXTURES_PATH . '/countNonbindingReservationSeatsByEvent/DeletedNonbindingReservationWithEvent.csv',
         );
 
         self::assertSame(0, $this->subject->countNonbindingReservationSeatsByEvent(1));
@@ -1145,8 +1143,8 @@ final class RegistrationRepositoryTest extends FunctionalTestCase
     public function findWaitingListRegistrationsByEventOrdersByCreationDateNewestFirst(): void
     {
         $this->importCSVDataSet(
-            __DIR__
-            . '/Fixtures/findWaitingListRegistrationsByEvent/TwoWaitingListRegistrationsWithSameEventAndUser.csv',
+            self::FIXTURES_PATH
+            . '/findWaitingListRegistrationsByEvent/TwoWaitingListRegistrationsWithSameEventAndUser.csv',
         );
 
         $result = $this->subject->findWaitingListRegistrationsByEvent(1);
@@ -1274,8 +1272,8 @@ final class RegistrationRepositoryTest extends FunctionalTestCase
     public function findNonbindingReservationsByEventOrdersByCreationDateNewestFirst(): void
     {
         $this->importCSVDataSet(
-            __DIR__
-            . '/Fixtures/findNonbindingReservationsByEvent/TwoNonbindingReservationsWithSameEventAndUser.csv',
+            self::FIXTURES_PATH
+            . '/findNonbindingReservationsByEvent/TwoNonbindingReservationsWithSameEventAndUser.csv',
         );
 
         $result = $this->subject->findNonbindingReservationsByEvent(1);

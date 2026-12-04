@@ -15,6 +15,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class RegistrationCheckboxRepositoryTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/RegistrationCheckboxRepository';
+
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
         'typo3/cms-install',
@@ -50,7 +52,7 @@ final class RegistrationCheckboxRepositoryTest extends FunctionalTestCase
     public function mapsAllModelFields(): void
     {
         $this->importCSVDataSet(
-            __DIR__ . '/Fixtures/RegistrationCheckboxRepository/RegistrationCheckboxWithAllFields.csv',
+            self::FIXTURES_PATH . '/RegistrationCheckboxWithAllFields.csv',
         );
 
         $result = $this->subject->findByUid(1);

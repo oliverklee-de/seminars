@@ -16,6 +16,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class SlugGeneratorTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures';
+
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
         'typo3/cms-install',
@@ -157,7 +159,7 @@ final class SlugGeneratorTest extends FunctionalTestCase
      */
     public function generateSlugForEventDateWithTopicReturnsSlugFromTopicTitleAndEventDateUid(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventDateWithTopic.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventDateWithTopic.csv');
 
         $eventDateUid = 1234;
         $record = [
@@ -178,7 +180,7 @@ final class SlugGeneratorTest extends FunctionalTestCase
      */
     public function generateSlugForEventDateWithTopicWithValuesAsStringReturnsSlugFromTopicTitleAndEventDateUid(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventDateWithTopic.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventDateWithTopic.csv');
 
         $eventDateUid = 1234;
         $record = [
@@ -199,7 +201,7 @@ final class SlugGeneratorTest extends FunctionalTestCase
      */
     public function generateSlugForEventDateWithTopicWithEmptyTitleReturnsEventDateUidWithoutTrailingSlash(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventDateWithTopicWithoutTitle.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventDateWithTopicWithoutTitle.csv');
 
         $eventDateUid = 1234;
         $record = [
@@ -220,7 +222,7 @@ final class SlugGeneratorTest extends FunctionalTestCase
      */
     public function generateSlugForEventDateWithoutTopicReturnsEventDateUidWithoutTrailingSlash(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventDateWithoutTopic.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventDateWithoutTopic.csv');
 
         $eventDateUid = 1234;
         $record = [
@@ -241,7 +243,7 @@ final class SlugGeneratorTest extends FunctionalTestCase
      */
     public function generateSlugForEventDateWithDeletedTopicReturnsSlugFromTopicTitleAndEventDateUid(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventDateWithDeletedTopic.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventDateWithDeletedTopic.csv');
 
         $eventDateUid = 1234;
         $record = [
@@ -262,7 +264,7 @@ final class SlugGeneratorTest extends FunctionalTestCase
      */
     public function generateSlugForEventDateWithHiddenTopicReturnsSlugFromTopicTitleAndEventDateUid(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventDateWithHiddenTopic.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventDateWithHiddenTopic.csv');
 
         $eventDateUid = 1234;
         $record = [
@@ -283,7 +285,7 @@ final class SlugGeneratorTest extends FunctionalTestCase
      */
     public function generateSlugForEventDateWithTimedTopicReturnsSlugFromTopicTitleAndEventDateUid(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventDateWithTimedTopic.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventDateWithTimedTopic.csv');
 
         $eventDateUid = 1234;
         $record = [
@@ -304,7 +306,7 @@ final class SlugGeneratorTest extends FunctionalTestCase
      */
     public function generateSlugKeepsCurrentSlugIfTheGeneratedSlugIsTheSame(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventWithSlug.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithSlug.csv');
 
         $record = ['uid' => 1, 'object_type' => EventInterface::TYPE_SINGLE_EVENT, 'title' => 'some-event'];
 
@@ -359,7 +361,7 @@ final class SlugGeneratorTest extends FunctionalTestCase
     public function generateSlugForNonDateEventDispatchesAfterSlugGeneratedEventWithGeneratedSlugWithUid(
         int $type
     ): void {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventWithSlug.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithSlug.csv');
 
         $uid = 1234;
         $record = ['uid' => $uid, 'object_type' => $type, 'title' => 'some-event'];
@@ -375,7 +377,7 @@ final class SlugGeneratorTest extends FunctionalTestCase
      */
     public function generateSlugForEventDateWithTopicDispatchesAfterSlugGeneratedEventGeneratedSlugFromTopic(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventDateWithTopic.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventDateWithTopic.csv');
 
         $eventDateUid = 1234;
         $record = [
@@ -397,7 +399,7 @@ final class SlugGeneratorTest extends FunctionalTestCase
      */
     public function generateSlugForEventDateWithTopicDispatchesAfterSlugGeneratedEventWithTitleFromTopic(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventDateWithTopic.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventDateWithTopic.csv');
 
         $record = [
             'uid' => 1234,
@@ -418,7 +420,7 @@ final class SlugGeneratorTest extends FunctionalTestCase
      */
     public function generateSlugForEventDateWithTopicDispatchesAfterSlugGeneratedEventWithEventUidFromDate(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventDateWithTopic.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventDateWithTopic.csv');
 
         $eventDateUid = 1234;
         $record = [
@@ -440,7 +442,7 @@ final class SlugGeneratorTest extends FunctionalTestCase
      */
     public function generateSlugPassesSlugifiedTitleToEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleEventWithSlug.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithSlug.csv');
 
         $uid = 1234;
         $record = ['uid' => $uid, 'object_type' => EventInterface::TYPE_SINGLE_EVENT, 'title' => 'Some event'];

@@ -18,8 +18,10 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class DataHandlerHookTest extends FunctionalTestCase
 {
-    private const EVENTS_TABLE = 'tx_seminars_seminars';
     private const ASSERTIONS_PATH = __DIR__ . '/Assertions/DataHandlerHook';
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/DataHandlerHook';
+    private const SHARED_FIXTURES_PATH = __DIR__ . '/Fixtures';
+    private const EVENTS_TABLE = 'tx_seminars_seminars';
 
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
@@ -52,7 +54,7 @@ final class DataHandlerHookTest extends FunctionalTestCase
 
     private function initializeBackEndUser(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DataHandlerHook/BackEndUser.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/BackEndUser.csv');
         $GLOBALS['LANG'] = $this
             ->get(LanguageServiceFactory::class)
             ->createFromUserPreferences($this->setUpBackendUser(1));
@@ -140,7 +142,7 @@ final class DataHandlerHookTest extends FunctionalTestCase
      */
     public function afterDatabaseOperationsOnUpdateKeepsValidRegistrationDeadline(int $uid): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DataHandlerHook.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/DataHandlerHook.csv');
         $result = $this->eventsTableConnection->select(['*'], self::EVENTS_TABLE, ['uid' => $uid]);
         $data = $result->fetchAssociative();
         $expectedDeadline = $data['deadline_registration'];
@@ -170,7 +172,7 @@ final class DataHandlerHookTest extends FunctionalTestCase
      */
     public function afterDatabaseOperationsOnUpdateResetsInvalidRegistrationDeadline(int $uid): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DataHandlerHook.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/DataHandlerHook.csv');
 
         $this->processUpdateActionForSeminarsTable($uid);
 
@@ -186,7 +188,7 @@ final class DataHandlerHookTest extends FunctionalTestCase
      */
     public function afterDatabaseOperationsOnNewResetsInvalidRegistrationDeadline(int $uid): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DataHandlerHook.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/DataHandlerHook.csv');
 
         $this->processNewActionForSeminarsTable($uid);
 
@@ -215,7 +217,7 @@ final class DataHandlerHookTest extends FunctionalTestCase
      */
     public function afterDatabaseOperationsOnUpdateKeepsValidEarlyBirdDeadline(int $uid): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DataHandlerHook.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/DataHandlerHook.csv');
         $result = $this->eventsTableConnection->select(['*'], self::EVENTS_TABLE, ['uid' => $uid]);
         $data = $result->fetchAssociative();
         $expectedDeadline = $data['deadline_early_bird'];
@@ -246,7 +248,7 @@ final class DataHandlerHookTest extends FunctionalTestCase
      */
     public function afterDatabaseOperationsOnUpdateResetsInvalidEarlyBirdDeadline(int $uid): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DataHandlerHook.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/DataHandlerHook.csv');
 
         $this->processUpdateActionForSeminarsTable($uid);
 
@@ -262,7 +264,7 @@ final class DataHandlerHookTest extends FunctionalTestCase
      */
     public function afterDatabaseOperationsOnNewResetsInvalidEarlyBirdDeadline(int $uid): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DataHandlerHook.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/DataHandlerHook.csv');
 
         $this->processNewActionForSeminarsTable($uid);
 
@@ -277,7 +279,7 @@ final class DataHandlerHookTest extends FunctionalTestCase
     public function afterDatabaseOperationsOnUpdateWithoutTimeSlotsKeepsBeginDate(): void
     {
         $uid = 1;
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DataHandlerHook/TimeSlots.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TimeSlots.csv');
         $result = $this->eventsTableConnection->select(['*'], self::EVENTS_TABLE, ['uid' => $uid]);
         $data = $result->fetchAssociative();
         $expectedDate = $data['begin_date'];
@@ -307,7 +309,7 @@ final class DataHandlerHookTest extends FunctionalTestCase
      */
     public function afterDatabaseOperationsOnUpdateWithTimeSlotsOverwritesBeginDate(int $uid, int $expectedDate): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DataHandlerHook/TimeSlots.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TimeSlots.csv');
 
         $this->processUpdateActionForSeminarsTable($uid);
 
@@ -322,7 +324,7 @@ final class DataHandlerHookTest extends FunctionalTestCase
     public function afterDatabaseOperationsOnNewWithoutTimeSlotsKeepsBeginDate(): void
     {
         $uid = 1;
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DataHandlerHook/TimeSlots.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TimeSlots.csv');
         $result = $this->eventsTableConnection->select(['*'], self::EVENTS_TABLE, ['uid' => $uid]);
         $data = $result->fetchAssociative();
         $expectedDate = $data['begin_date'];
@@ -341,7 +343,7 @@ final class DataHandlerHookTest extends FunctionalTestCase
      */
     public function afterDatabaseOperationsOnNewWithTimeSlotsOverwritesBeginDate(int $uid, int $expectedDate): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DataHandlerHook/TimeSlots.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TimeSlots.csv');
 
         $this->processNewActionForSeminarsTable($uid);
 
@@ -368,7 +370,7 @@ final class DataHandlerHookTest extends FunctionalTestCase
      */
     public function afterDatabaseOperationsOnUpdateWithTimeSlotsOverwritesEndDate(int $uid, int $expectedDate): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DataHandlerHook/TimeSlots.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TimeSlots.csv');
 
         $this->processUpdateActionForSeminarsTable($uid);
 
@@ -383,7 +385,7 @@ final class DataHandlerHookTest extends FunctionalTestCase
     public function afterDatabaseOperationsOnNewWithoutTimeSlotsKeepsEndDate(): void
     {
         $uid = 1;
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DataHandlerHook/TimeSlots.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TimeSlots.csv');
         $result = $this->eventsTableConnection->select(['*'], self::EVENTS_TABLE, ['uid' => $uid]);
         $data = $result->fetchAssociative();
         $expectedDate = $data['end_date'];
@@ -402,7 +404,7 @@ final class DataHandlerHookTest extends FunctionalTestCase
      */
     public function afterDatabaseOperationsOnNewWithTimeSlotsOverwritesEndDate(int $uid, int $expectedDate): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DataHandlerHook/TimeSlots.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TimeSlots.csv');
 
         $this->processNewActionForSeminarsTable($uid);
 
@@ -416,7 +418,7 @@ final class DataHandlerHookTest extends FunctionalTestCase
      */
     public function afterDatabaseOperationsForSingleEventWithSlugKeepsSlugUnchanged(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DataHandlerHook/SingleEventWithSlug.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithSlug.csv');
         $uid = 1;
 
         $this->processUpdateActionForSeminarsTable($uid);
@@ -431,7 +433,7 @@ final class DataHandlerHookTest extends FunctionalTestCase
      */
     public function afterDatabaseOperationsForTopicWithSlugKeepsSlugUnchanged(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DataHandlerHook/TopicWithSlug.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TopicWithSlug.csv');
         $uid = 1;
 
         $this->processUpdateActionForSeminarsTable($uid);
@@ -446,7 +448,7 @@ final class DataHandlerHookTest extends FunctionalTestCase
      */
     public function afterDatabaseOperationsForEventDateWithSlugKeepsSlugUnchanged(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DataHandlerHook/EventDateWithSlug.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventDateWithSlug.csv');
         $uid = 1;
 
         $this->processUpdateActionForSeminarsTable($uid);
@@ -461,7 +463,7 @@ final class DataHandlerHookTest extends FunctionalTestCase
      */
     public function afterDatabaseOperationsForSingleEventWithoutSlugSetsSlug(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DataHandlerHook/SingleEventWithoutSlug.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithoutSlug.csv');
         $uid = 1;
 
         $this->processUpdateActionForSeminarsTable($uid);
@@ -476,7 +478,7 @@ final class DataHandlerHookTest extends FunctionalTestCase
      */
     public function afterDatabaseOperationsForTopicWithoutSlugSetsSlug(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DataHandlerHook/TopicWithoutSlug.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TopicWithoutSlug.csv');
         $uid = 1;
 
         $this->processUpdateActionForSeminarsTable($uid);
@@ -491,7 +493,7 @@ final class DataHandlerHookTest extends FunctionalTestCase
      */
     public function afterDatabaseOperationsForEventDateWithoutSlugSetsSlug(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DataHandlerHook/EventDateWithoutSlug.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventDateWithoutSlug.csv');
         $uid = 1;
 
         $this->processUpdateActionForSeminarsTable($uid);
@@ -507,7 +509,7 @@ final class DataHandlerHookTest extends FunctionalTestCase
     public function eventCanBeCopied(): void
     {
         $this->initializeBackEndUser();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DataHandlerHook/copy/SingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/copy/SingleEventOnPage.csv');
 
         $dataHandler = GeneralUtility::makeInstance(DataHandler::class);
         $dataHandler->start([], [self::EVENTS_TABLE => [1 => ['copy' => -1]]]);
@@ -529,7 +531,7 @@ final class DataHandlerHookTest extends FunctionalTestCase
         }
 
         $this->initializeBackEndUser();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DataHandlerHook/copy/SingleEventWithOneRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/copy/SingleEventWithOneRegistration.csv');
 
         $dataHandler = GeneralUtility::makeInstance(DataHandler::class);
         $dataHandler->start([], [self::EVENTS_TABLE => [1 => ['copy' => -1]]]);
@@ -546,7 +548,7 @@ final class DataHandlerHookTest extends FunctionalTestCase
     public function canMoveRegistration(): void
     {
         $this->initializeBackEndUser();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DataHandlerHook/move/SingleEventOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/move/SingleEventOnPage.csv');
 
         $dataHandler = GeneralUtility::makeInstance(DataHandler::class);
         $dataHandler->start([], [self::EVENTS_TABLE => [1 => ['move' => 2]]]);
@@ -570,7 +572,7 @@ final class DataHandlerHookTest extends FunctionalTestCase
         }
 
         $this->initializeBackEndUser();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/DataHandlerHook/move/SingleEventWithOneRegistrationOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/move/SingleEventWithOneRegistrationOnPage.csv');
 
         $dataHandler = GeneralUtility::makeInstance(DataHandler::class);
         $dataHandler->start([], [self::EVENTS_TABLE => [1 => ['move' => 2]]]);

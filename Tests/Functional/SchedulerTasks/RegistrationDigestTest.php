@@ -24,6 +24,8 @@ final class RegistrationDigestTest extends FunctionalTestCase
     use EmailTrait;
 
     private const ASSERTIONS_PATH = __DIR__ . '/Assertions/RegistrationDigest';
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/RegistrationDigest';
+    private const SHARED_FIXTURES_PATH = __DIR__ . '/Fixtures';
 
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
@@ -46,7 +48,7 @@ final class RegistrationDigestTest extends FunctionalTestCase
     {
         parent::setUp();
 
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/AdminBackEndUser.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/AdminBackEndUser.csv');
         $GLOBALS['LANG'] = $this
             ->get(LanguageServiceFactory::class)
             ->createFromUserPreferences($this->setUpBackendUser(1));
@@ -107,7 +109,7 @@ final class RegistrationDigestTest extends FunctionalTestCase
      */
     public function executeForEventWithoutRegistrationsNotSendEmail(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/RegistrationDigest/EventWithoutRegistrations.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithoutRegistrations.csv');
 
         $this->email->expects(self::never())->method('send');
 
@@ -119,7 +121,7 @@ final class RegistrationDigestTest extends FunctionalTestCase
      */
     public function executeForEventWithOneAlreadyNotifiedRegistrationDoesNotSendEmail(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/RegistrationDigest/EventWithOneNotifiedRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithOneNotifiedRegistration.csv');
 
         $this->email->expects(self::never())->method('send');
 
@@ -131,7 +133,7 @@ final class RegistrationDigestTest extends FunctionalTestCase
      */
     public function executeForEventWithOneNotNotifiedRegistrationButFeatureDisabledDoesNotSendsEmail(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/RegistrationDigest/EventWithOneNotNotifiedRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithOneNotNotifiedRegistration.csv');
         $this->configuration->setAsString('enable', '0');
 
         $this->email->expects(self::never())->method('send');
@@ -144,7 +146,7 @@ final class RegistrationDigestTest extends FunctionalTestCase
      */
     public function executeForEventWithOneNotNotifiedRegistrationSendsEmail(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/RegistrationDigest/EventWithOneNotNotifiedRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithOneNotNotifiedRegistration.csv');
 
         $this->email->expects(self::once())->method('send');
 
@@ -156,7 +158,7 @@ final class RegistrationDigestTest extends FunctionalTestCase
      */
     public function emailUsesSenderFromConfiguration(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/RegistrationDigest/EventWithOneNotNotifiedRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithOneNotNotifiedRegistration.csv');
 
         $fromEmail = 'jane@example.com';
         $fromName = 'Jane Doe';
@@ -173,7 +175,7 @@ final class RegistrationDigestTest extends FunctionalTestCase
      */
     public function emailUsesToFromConfiguration(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/RegistrationDigest/EventWithOneNotNotifiedRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithOneNotNotifiedRegistration.csv');
 
         $toEmail = 'joe@example.com';
         $toName = 'Joe Doe';
@@ -190,7 +192,7 @@ final class RegistrationDigestTest extends FunctionalTestCase
      */
     public function emailHasLocalizedSubject(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/RegistrationDigest/EventWithOneNotNotifiedRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithOneNotNotifiedRegistration.csv');
 
         $this->subject->execute();
 
@@ -203,7 +205,7 @@ final class RegistrationDigestTest extends FunctionalTestCase
      */
     public function emailTextBodyContainsEventTitle(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/RegistrationDigest/EventWithOneNotNotifiedRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithOneNotNotifiedRegistration.csv');
 
         $this->subject->execute();
 
@@ -217,7 +219,7 @@ final class RegistrationDigestTest extends FunctionalTestCase
      */
     public function emailHtmlBodyContainsEventTitle(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/RegistrationDigest/EventWithOneNotNotifiedRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithOneNotNotifiedRegistration.csv');
 
         $this->subject->execute();
 
@@ -231,7 +233,7 @@ final class RegistrationDigestTest extends FunctionalTestCase
      */
     public function emailTextBodyContainsEventDate(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/RegistrationDigest/EventWithOneNotNotifiedRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithOneNotNotifiedRegistration.csv');
 
         $this->subject->execute();
 
@@ -245,7 +247,7 @@ final class RegistrationDigestTest extends FunctionalTestCase
      */
     public function emailHtmlBodyContainsEventDate(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/RegistrationDigest/EventWithOneNotNotifiedRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithOneNotNotifiedRegistration.csv');
 
         $this->subject->execute();
 
@@ -259,7 +261,7 @@ final class RegistrationDigestTest extends FunctionalTestCase
      */
     public function emailTextBodyContainsFullNameOfUser(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/RegistrationDigest/EventWithOneNotNotifiedRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithOneNotNotifiedRegistration.csv');
 
         $this->subject->execute();
 
@@ -273,7 +275,7 @@ final class RegistrationDigestTest extends FunctionalTestCase
      */
     public function emailHtmlBodyContainsFullNameOfUser(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/RegistrationDigest/EventWithOneNotNotifiedRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithOneNotNotifiedRegistration.csv');
 
         $this->subject->execute();
 
@@ -287,7 +289,7 @@ final class RegistrationDigestTest extends FunctionalTestCase
      */
     public function executeForNoMailSentKeepsEventUnchanged(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/RegistrationDigest/EventWithOneNotifiedRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithOneNotifiedRegistration.csv');
 
         $this->subject->execute();
 
@@ -299,7 +301,7 @@ final class RegistrationDigestTest extends FunctionalTestCase
      */
     public function executeForMailSentUpdateEventUnchanged(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/RegistrationDigest/EventWithOneNotNotifiedRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithOneNotNotifiedRegistration.csv');
 
         $this->subject->execute();
 

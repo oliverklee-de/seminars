@@ -14,6 +14,7 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 final class EventControllerTest extends FunctionalTestCase
 {
     private const FIXTURES_PATH = __DIR__ . '/Fixtures/EventController';
+    private const SHARED_FIXTURES_PATH = __DIR__ . '/Fixtures';
 
     protected array $testExtensionsToLoad = [
         'sjbr/static-info-tables',
@@ -49,7 +50,7 @@ final class EventControllerTest extends FunctionalTestCase
     {
         parent::setUp();
 
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Sites/SiteStructure.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/Sites/SiteStructure.csv');
         $this->setUpFrontendRootPage(1, [
             'constants' => [
                 'EXT:fluid_styled_content/Configuration/TypoScript/constants.typoscript',

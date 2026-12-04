@@ -16,6 +16,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class EventMapperTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures';
+
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
         'typo3/cms-install',
@@ -58,7 +60,7 @@ final class EventMapperTest extends FunctionalTestCase
      */
     public function findWithUidReturnsEventInstance(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Events.csv');
 
         $result = $this->subject->find(1);
 
@@ -70,7 +72,7 @@ final class EventMapperTest extends FunctionalTestCase
      */
     public function findWithUidOfExistingRecordReturnsRecordAsModel(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Events.csv');
 
         $result = $this->subject->find(1);
 
@@ -82,7 +84,7 @@ final class EventMapperTest extends FunctionalTestCase
      */
     public function findForRegistrationDigestEmailIgnoresEventWithoutRegistrationsWithoutDigestDate(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Events.csv');
 
         $result = $this->subject->findForRegistrationDigestEmail();
 
@@ -94,7 +96,7 @@ final class EventMapperTest extends FunctionalTestCase
      */
     public function findForRegistrationDigestEmailIgnoresEventWithoutRegistrationsWithDigestDateInPast(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Events.csv');
 
         $result = $this->subject->findForRegistrationDigestEmail();
 
@@ -106,7 +108,7 @@ final class EventMapperTest extends FunctionalTestCase
      */
     public function findForRegistrationDigestEmailFindsEventWithRegistrationAndWithoutDigestDate(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Events.csv');
 
         $result = $this->subject->findForRegistrationDigestEmail();
 
@@ -118,7 +120,7 @@ final class EventMapperTest extends FunctionalTestCase
      */
     public function findForRegistrationDigestEmailSortsEventsByBeginDateInAscendingOrder(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Events.csv');
 
         $result = $this->subject->findForRegistrationDigestEmail();
         self::assertContainsModelWithUid($result, 3);
@@ -136,7 +138,7 @@ final class EventMapperTest extends FunctionalTestCase
      */
     public function findForRegistrationDigestEmailFindsEventWithRegistrationAfterDigestDate(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Events.csv');
 
         $result = $this->subject->findForRegistrationDigestEmail();
 
@@ -148,7 +150,7 @@ final class EventMapperTest extends FunctionalTestCase
      */
     public function findForRegistrationDigestEmailIgnoresEventWithRegistrationOnlyBeforeDigestDate(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Events.csv');
 
         $result = $this->subject->findForRegistrationDigestEmail();
 
@@ -160,7 +162,7 @@ final class EventMapperTest extends FunctionalTestCase
      */
     public function findForRegistrationDigestEmailFindsEventWithRegistrationsBeforeAndAfterDigestDate(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Events.csv');
 
         $result = $this->subject->findForRegistrationDigestEmail();
 
@@ -172,7 +174,7 @@ final class EventMapperTest extends FunctionalTestCase
      */
     public function findForRegistrationDigestEmailFindsDateWithRegistrationAfterDigestDate(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Events.csv');
 
         $result = $this->subject->findForRegistrationDigestEmail();
 
@@ -184,7 +186,7 @@ final class EventMapperTest extends FunctionalTestCase
      */
     public function findForRegistrationDigestEmailIgnoresTopicWithRegistrationAfterDigestDate(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Events.csv');
 
         $result = $this->subject->findForRegistrationDigestEmail();
 
@@ -196,7 +198,7 @@ final class EventMapperTest extends FunctionalTestCase
      */
     public function findForRegistrationDigestEmailIgnoresHiddenEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Events.csv');
 
         $result = $this->subject->findForRegistrationDigestEmail();
 
@@ -208,7 +210,7 @@ final class EventMapperTest extends FunctionalTestCase
      */
     public function findForRegistrationDigestEmailIgnoresDeletedEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Events.csv');
 
         $result = $this->subject->findForRegistrationDigestEmail();
 
@@ -220,7 +222,7 @@ final class EventMapperTest extends FunctionalTestCase
      */
     public function findForRegistrationDigestEmailIgnoresDeletedRegistration(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Events.csv');
 
         $result = $this->subject->findForRegistrationDigestEmail();
 

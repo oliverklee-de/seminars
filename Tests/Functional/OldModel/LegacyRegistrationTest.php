@@ -22,6 +22,9 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class LegacyRegistrationTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/LegacyRegistration';
+    private const SHARED_FIXTURES_PATH = __DIR__ . '/Fixtures';
+
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
         'typo3/cms-install',
@@ -43,7 +46,7 @@ final class LegacyRegistrationTest extends FunctionalTestCase
         $this->get(ConfigurationRegistry::class)->set('plugin.tx_seminars', new DummyConfiguration());
 
         if ((new Typo3Version())->getMajorVersion() <= 11) {
-            $this->importCSVDataSet(__DIR__ . '/Fixtures/AdminBackEndUser.csv');
+            $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/AdminBackEndUser.csv');
             $GLOBALS['LANG'] = $this
                 ->get(LanguageServiceFactory::class)
                 ->createFromUserPreferences($this->setUpBackendUser(1));
@@ -57,7 +60,7 @@ final class LegacyRegistrationTest extends FunctionalTestCase
      */
     public function fromUidMapsDataFromDatabase(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Registrations.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/Registrations.csv');
 
         $subject = LegacyRegistration::fromUid(1);
 
@@ -82,7 +85,7 @@ final class LegacyRegistrationTest extends FunctionalTestCase
      */
     public function mapsFrontEndUser(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Registrations.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/Registrations.csv');
 
         $subject = LegacyRegistration::fromUid(1);
 
@@ -97,7 +100,7 @@ final class LegacyRegistrationTest extends FunctionalTestCase
      */
     public function mapsEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Registrations.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/Registrations.csv');
 
         $subject = LegacyRegistration::fromUid(1);
 
@@ -578,7 +581,7 @@ final class LegacyRegistrationTest extends FunctionalTestCase
      */
     public function getUserDataReturnsDataFromExistingUser(string $key, string $expected): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/LegacyRegistration/RegistrationWithUser.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/RegistrationWithUser.csv');
         $subject = LegacyRegistration::fromUid(1);
         self::assertInstanceOf(LegacyRegistration::class, $subject);
 
@@ -592,7 +595,7 @@ final class LegacyRegistrationTest extends FunctionalTestCase
      */
     public function getUserDataWithInexistentKeyReturnsEmptyString(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/LegacyRegistration/RegistrationWithUser.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/RegistrationWithUser.csv');
         $subject = LegacyRegistration::fromUid(1);
         self::assertInstanceOf(LegacyRegistration::class, $subject);
 
@@ -622,7 +625,7 @@ final class LegacyRegistrationTest extends FunctionalTestCase
      */
     public function getUserDataWithUnavailableUserReturnsEmptyStringAsUnstranformedData(string $fixtureName): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/LegacyRegistration/' . $fixtureName);
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/' . $fixtureName);
 
         $subject = LegacyRegistration::fromUid(1);
         self::assertInstanceOf(LegacyRegistration::class, $subject);
@@ -656,7 +659,7 @@ final class LegacyRegistrationTest extends FunctionalTestCase
      */
     public function getUserDataWithUnavailableUserReturnsEmptyStringAsData(string $key): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/LegacyRegistration/RegistrationWithDeletedUser.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/RegistrationWithDeletedUser.csv');
 
         $subject = LegacyRegistration::fromUid(1);
         self::assertInstanceOf(LegacyRegistration::class, $subject);
@@ -675,7 +678,7 @@ final class LegacyRegistrationTest extends FunctionalTestCase
      */
     public function getUserDataWithUnavailableUserReturnsUidWhenRequested(string $fixtureName): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/LegacyRegistration/' . $fixtureName);
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/' . $fixtureName);
 
         $subject = LegacyRegistration::fromUid(1);
         self::assertInstanceOf(LegacyRegistration::class, $subject);

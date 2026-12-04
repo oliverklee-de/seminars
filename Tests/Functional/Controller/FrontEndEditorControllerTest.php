@@ -15,9 +15,9 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class FrontEndEditorControllerTest extends FunctionalTestCase
 {
-    private const FIXTURES_PATH = __DIR__ . '/Fixtures/FrontEndEditorController';
     private const ASSERTIONS_PATH = __DIR__ . '/Assertions/FrontEndEditorController';
-
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/FrontEndEditorController';
+    private const SHARED_FIXTURES_PATH = __DIR__ . '/Fixtures';
     private const PAGE_UID = 8;
 
     protected array $testExtensionsToLoad = [
@@ -49,7 +49,7 @@ final class FrontEndEditorControllerTest extends FunctionalTestCase
     {
         parent::setUp();
 
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Sites/SiteStructure.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/Sites/SiteStructure.csv');
         $this->importCSVDataSet(self::FIXTURES_PATH . '/FrontEndUserAndGroup.csv');
         $this->importCSVDataSet(self::FIXTURES_PATH . '/FrontEndEditorContentElement.csv');
 

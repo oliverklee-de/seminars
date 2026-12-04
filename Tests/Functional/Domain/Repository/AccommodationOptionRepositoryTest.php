@@ -15,6 +15,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class AccommodationOptionRepositoryTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/AccommodationOptionRepository';
+
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
         'typo3/cms-install',
@@ -50,7 +52,7 @@ final class AccommodationOptionRepositoryTest extends FunctionalTestCase
     public function mapsAllModelFields(): void
     {
         $this->importCSVDataSet(
-            __DIR__ . '/Fixtures/AccommodationOptionRepository/AccommodationOptionWithAllFields.csv',
+            self::FIXTURES_PATH . '/AccommodationOptionWithAllFields.csv',
         );
 
         $result = $this->subject->findByUid(1);

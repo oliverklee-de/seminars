@@ -16,6 +16,7 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class SingleViewLinkBuilderTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures';
     private const DEFAULT_SINGLE_VIEW_PAGE_UID = 3;
 
     protected array $coreExtensionsToLoad = [
@@ -42,7 +43,7 @@ final class SingleViewLinkBuilderTest extends FunctionalTestCase
     {
         parent::setUp();
 
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleViewLinkBuilder.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleViewLinkBuilder.csv');
 
         $this->testingFramework = $this->get(TestingFramework::class);
         $this->testingFramework->createFakeFrontEnd(1);
