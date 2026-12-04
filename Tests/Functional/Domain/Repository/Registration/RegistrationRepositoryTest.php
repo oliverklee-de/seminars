@@ -30,6 +30,7 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 final class RegistrationRepositoryTest extends FunctionalTestCase
 {
     private const FIXTURES_PATH = __DIR__ . '/Fixtures';
+    private const ASSERTIONS_PATH = __DIR__ . '/Assertions';
 
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
@@ -210,7 +211,7 @@ final class RegistrationRepositoryTest extends FunctionalTestCase
         $this->subject->add($registration);
         $this->persistenceManager->persistAll();
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/persistence/Registration.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/persistence/Registration.csv');
     }
 
     /**
@@ -1324,7 +1325,7 @@ final class RegistrationRepositoryTest extends FunctionalTestCase
 
         $this->subject->deleteViaDataHandler(1);
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/deleteViaDataHandler/DeletedRegistrationOnPage.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/deleteViaDataHandler/DeletedRegistrationOnPage.csv');
     }
 
     /**
@@ -1337,7 +1338,7 @@ final class RegistrationRepositoryTest extends FunctionalTestCase
 
         $this->subject->deleteViaDataHandler(1);
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/deleteViaDataHandler/DeletedHiddenRegistrationOnPage.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/deleteViaDataHandler/DeletedHiddenRegistrationOnPage.csv');
     }
 
     /**
@@ -1350,7 +1351,7 @@ final class RegistrationRepositoryTest extends FunctionalTestCase
 
         $this->subject->deleteViaDataHandler(2);
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/deleteViaDataHandler/RegistrationOnPage.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/deleteViaDataHandler/RegistrationOnPage.csv');
     }
 
     /**
@@ -1363,7 +1364,7 @@ final class RegistrationRepositoryTest extends FunctionalTestCase
 
         $this->subject->deleteViaDataHandler(1);
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/deleteViaDataHandler/DeletedRegistrationOnPage.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/deleteViaDataHandler/DeletedRegistrationOnPage.csv');
     }
 
     /**

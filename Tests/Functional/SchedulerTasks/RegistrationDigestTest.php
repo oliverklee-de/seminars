@@ -23,6 +23,8 @@ final class RegistrationDigestTest extends FunctionalTestCase
 {
     use EmailTrait;
 
+    private const ASSERTIONS_PATH = __DIR__ . '/Assertions/RegistrationDigest';
+
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
         'typo3/cms-install',
@@ -289,7 +291,7 @@ final class RegistrationDigestTest extends FunctionalTestCase
 
         $this->subject->execute();
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/RegistrationDigest/EventWithOneNotifiedRegistration.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/EventWithOneNotifiedRegistration.csv');
     }
 
     /**
@@ -301,6 +303,6 @@ final class RegistrationDigestTest extends FunctionalTestCase
 
         $this->subject->execute();
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/RegistrationDigest/EventWithLastDigestDateSetToNow.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/EventWithLastDigestDateSetToNow.csv');
     }
 }
