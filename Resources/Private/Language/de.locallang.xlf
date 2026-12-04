@@ -299,14 +299,6 @@
         <source>Selected options</source>
         <target state="final">Weitere Informationen:</target>
       </trans-unit>
-      <trans-unit id="message_alreadyRegistered" approved="yes">
-        <source>You already have registered for this event.</source>
-        <target state="final">Sie sind für diese Veranstaltung bereits angemeldet.</target>
-      </trans-unit>
-      <trans-unit id="message_alreadyRegistered_informal" approved="yes">
-        <source>You already have registered for this event.</source>
-        <target state="final">Du bist für diese Veranstaltung bereits angemeldet.</target>
-      </trans-unit>
       <trans-unit id="message_missingSeminarNumber" approved="yes">
         <source>
           The even UID is missing from the URL. If you get this error message using a link on this page,
@@ -330,22 +322,6 @@ Eine Veranstaltung mit dieser Nummer existiert nicht. Wenn Sie diese Fehlermeldu
         </source>
         <target state="final">
 Eine Veranstaltung mit dieser Nummer existiert nicht. Wenn du diese Fehlermeldung durch einen Link auf unserer Seite bekommen hast, benachrichtige bitte den Webmaster. Vielen Dank        </target>
-      </trans-unit>
-      <trans-unit id="message_noRegistrationNecessary" approved="yes">
-        <source>For this event, no registration is necessary.</source>
-        <target state="final">Für diese Veranstaltung ist keine Anmeldung erforderlich.</target>
-      </trans-unit>
-      <trans-unit id="message_seminarCancelled" approved="yes">
-        <source>Alas, this event has been canceled.</source>
-        <target state="final">Diese Veranstaltung wurde leider abgesagt.</target>
-      </trans-unit>
-      <trans-unit id="message_seminarRegistrationIsClosed" approved="yes">
-        <source>Sorry, the registration period for this event is over.</source>
-        <target state="final">Die Anmeldefrist für diese Veranstaltung ist leider schon vorbei.</target>
-      </trans-unit>
-      <trans-unit id="message_noVacancies" approved="yes">
-        <source>Sorry, there are no more vacancies.</source>
-        <target state="final">Es sind leider keine Plätze mehr frei.</target>
       </trans-unit>
       <trans-unit id="message_forFree" approved="yes">
         <source>free</source>
