@@ -299,14 +299,6 @@
         <source>Selected options</source>
         <target state="translated">Kiválasztott opciók</target>
       </trans-unit>
-      <trans-unit id="message_alreadyRegistered">
-        <source>You already have registered for this event.</source>
-        <target state="translated">Ön már regisztrált erre az eseményre.</target>
-      </trans-unit>
-      <trans-unit id="message_alreadyRegistered_informal">
-        <source>You already have registered for this event.</source>
-        <target state="translated">Ön már regisztrált erre az eseményre.</target>
-      </trans-unit>
       <trans-unit id="message_missingSeminarNumber">
         <source>
           The even UID is missing from the URL. If you get this error message using a link on this page,
@@ -336,22 +328,6 @@
           Nincs ilyen számú esemény. Ha ezt a hibaüzenetet ezen az oldalon lévő hivatkozással
           kapta, kérjük, értesítse a webmestert. Köszönjük!
         </target>
-      </trans-unit>
-      <trans-unit id="message_noRegistrationNecessary">
-        <source>For this event, no registration is necessary.</source>
-        <target state="translated">Ehhez az eseményhez nincs szükség regisztrációra.</target>
-      </trans-unit>
-      <trans-unit id="message_seminarCancelled">
-        <source>Alas, this event has been canceled.</source>
-        <target state="translated">Sajnos ezt az eseményt törölték.</target>
-      </trans-unit>
-      <trans-unit id="message_seminarRegistrationIsClosed">
-        <source>Sorry, the registration period for this event is over.</source>
-        <target state="translated">Sajnáljuk, az erre az eseményre vonatkozó regisztrációs időszak lejárt.</target>
-      </trans-unit>
-      <trans-unit id="message_noVacancies">
-        <source>Sorry, there are no more vacancies.</source>
-        <target state="translated">Sajnáljuk, már nincs több szabad hely.</target>
       </trans-unit>
       <trans-unit id="message_forFree">
         <source>free</source>
