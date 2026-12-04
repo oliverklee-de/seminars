@@ -299,14 +299,6 @@
         <source>Selected options</source>
         <target>crwdns301874:0crwdne301874:0</target>
       </trans-unit>
-      <trans-unit id="message_alreadyRegistered">
-        <source>You already have registered for this event.</source>
-        <target>crwdns301880:0crwdne301880:0</target>
-      </trans-unit>
-      <trans-unit id="message_alreadyRegistered_informal">
-        <source>You already have registered for this event.</source>
-        <target>crwdns301882:0crwdne301882:0</target>
-      </trans-unit>
       <trans-unit id="message_missingSeminarNumber">
         <source>
           The even UID is missing from the URL. If you get this error message using a link on this page,
@@ -327,22 +319,6 @@
           please notify the webmaster. Thank you!
         </source>
         <target>crwdns384176:0crwdne384176:0</target>
-      </trans-unit>
-      <trans-unit id="message_noRegistrationNecessary">
-        <source>For this event, no registration is necessary.</source>
-        <target>crwdns301890:0crwdne301890:0</target>
-      </trans-unit>
-      <trans-unit id="message_seminarCancelled">
-        <source>Alas, this event has been canceled.</source>
-        <target>crwdns301892:0crwdne301892:0</target>
-      </trans-unit>
-      <trans-unit id="message_seminarRegistrationIsClosed">
-        <source>Sorry, the registration period for this event is over.</source>
-        <target>crwdns301896:0crwdne301896:0</target>
-      </trans-unit>
-      <trans-unit id="message_noVacancies">
-        <source>Sorry, there are no more vacancies.</source>
-        <target>crwdns301898:0crwdne301898:0</target>
       </trans-unit>
       <trans-unit id="message_forFree">
         <source>free</source>
