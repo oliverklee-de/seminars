@@ -299,14 +299,6 @@
         <source>Selected options</source>
         <target state="final">Следующая информация:</target>
       </trans-unit>
-      <trans-unit id="message_alreadyRegistered" approved="yes">
-        <source>You already have registered for this event.</source>
-        <target state="final">Вы уже зарегистрированы на это мероприятие</target>
-      </trans-unit>
-      <trans-unit id="message_alreadyRegistered_informal" approved="yes">
-        <source>You already have registered for this event.</source>
-        <target state="final">Ты уже зарегистрированы на это мероприятие.</target>
-      </trans-unit>
       <trans-unit id="message_missingSeminarNumber">
         <source>
           The even UID is missing from the URL. If you get this error message using a link on this page,
@@ -336,22 +328,6 @@
           There is no event with this number. If you get this error message using a link on this page,
           please notify the webmaster. Thank you!
         </target>
-      </trans-unit>
-      <trans-unit id="message_noRegistrationNecessary" approved="yes">
-        <source>For this event, no registration is necessary.</source>
-        <target state="final">Регистрация на это мероприятие не требуется</target>
-      </trans-unit>
-      <trans-unit id="message_seminarCancelled" approved="yes">
-        <source>Alas, this event has been canceled.</source>
-        <target state="final">К сожалению, мероприятие было отменено</target>
-      </trans-unit>
-      <trans-unit id="message_seminarRegistrationIsClosed" approved="yes">
-        <source>Sorry, the registration period for this event is over.</source>
-        <target state="final">Срок регистрации на это мероприятие истёк.</target>
-      </trans-unit>
-      <trans-unit id="message_noVacancies" approved="yes">
-        <source>Sorry, there are no more vacancies.</source>
-        <target state="final">Извините, свободных мест не осталось</target>
       </trans-unit>
       <trans-unit id="message_forFree" approved="yes">
         <source>free</source>
