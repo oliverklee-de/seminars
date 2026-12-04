@@ -25,6 +25,8 @@ final class LegacyRegistrationTest extends FunctionalTestCase
 {
     use BackendLanguageTrait;
 
+    private const FIXTURES_PATH = __DIR__ . '/../../Functional/Fixtures';
+
     protected array $testExtensionsToLoad = [
         'sjbr/static-info-tables',
         'oliverklee/feuserextrafields',
@@ -65,7 +67,7 @@ final class LegacyRegistrationTest extends FunctionalTestCase
 
         $currenciesConnection = $this->get(ConnectionPool::class)->getConnectionForTable('static_currencies');
         if ($currenciesConnection->count('*', 'static_currencies', []) === 0) {
-            $this->importCSVDataSet(__DIR__ . '/../../Functional/Fixtures/EuroCurrency.csv');
+            $this->importCSVDataSet(self::FIXTURES_PATH . '/EuroCurrency.csv');
         }
 
         $this->configuration = new DummyConfiguration();

@@ -40,8 +40,9 @@ final class RegistrationManagerTest extends FunctionalTestCase
     use EmailTrait;
     use MakeInstanceTrait;
 
-    private const FIXTURES_PATH = __DIR__ . '/Fixtures/RegistrationManager';
     private const ASSERTIONS_PATH = __DIR__ . '/Assertions/RegistrationManager';
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/RegistrationManager';
+    private const SHARED_FIXTURES_PATH = __DIR__ . '/Fixtures';
     private const EMAIL_TEMPLATE_PATH = 'EXT:seminars/Resources/Private/Templates/Mail/e-mail.html';
 
     /**
@@ -86,7 +87,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
         parent::setUp();
 
         if ((new Typo3Version())->getMajorVersion() <= 11) {
-            $this->importCSVDataSet(__DIR__ . '/Fixtures/AdminBackEndUser.csv');
+            $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/AdminBackEndUser.csv');
             $GLOBALS['LANG'] = $this
                 ->get(LanguageServiceFactory::class)
                 ->createFromUserPreferences($this->setUpBackendUser(1));
@@ -133,7 +134,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
 
     private function setUpFakeFrontEnd(): TestingDefaultController
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/RegistrationPage.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/RegistrationPage.csv');
         $this->testingFramework->createFakeFrontEnd(1);
         $frontendController = $GLOBALS['TSFE'] ?? null;
         self::assertInstanceOf(TypoScriptFrontendController::class, $frontendController);
@@ -252,7 +253,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
     public function notifyOrganizersForEventWithOneVacancyShowsVacanciesLabelWithVacancyNumber(): void
     {
         $this->importCSVDataSet(
-            __DIR__ . '/Fixtures/RegistrationManager/notifyOrganizers/RegistrationForEventWithOneVacancy.csv',
+            self::FIXTURES_PATH . '/notifyOrganizers/RegistrationForEventWithOneVacancy.csv',
         );
         $this->addMockedInstance(MailMessage::class, $this->email);
         $registration = LegacyRegistration::fromUid(1);
@@ -275,7 +276,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
      */
     public function notifyOrganizersForOnSiteRegistationContainsOnSiteLabel(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/RegistrationManager/notifyOrganizers/OnSiteRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/notifyOrganizers/OnSiteRegistration.csv');
         $this->configuration->setAsString('showAttendanceFieldsInNotificationMail', 'attendance_mode');
         $this->addMockedInstance(MailMessage::class, $this->email);
         $registration = LegacyRegistration::fromUid(1);
@@ -298,7 +299,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
      */
     public function notifyOrganizersForOnlineRegistationContainsOnlineLabel(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/RegistrationManager/notifyOrganizers/OnlineRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/notifyOrganizers/OnlineRegistration.csv');
         $this->configuration->setAsString('showAttendanceFieldsInNotificationMail', 'attendance_mode');
         $this->addMockedInstance(MailMessage::class, $this->email);
         $registration = LegacyRegistration::fromUid(1);
@@ -325,7 +326,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
     {
         $plugin = $this->setUpFakeFrontEnd();
 
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventWithVacancies.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/EventWithVacancies.csv');
         $event = LegacyEvent::fromUid(1);
         self::assertInstanceOf(LegacyEvent::class, $event);
 
@@ -341,7 +342,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
     {
         $plugin = $this->setUpFakeFrontEnd();
 
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventWithVacancies.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/EventWithVacancies.csv');
         $event = LegacyEvent::fromUid(1);
         self::assertInstanceOf(LegacyEvent::class, $event);
 
@@ -357,7 +358,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
     {
         $plugin = $this->setUpFakeFrontEnd();
 
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/FullyBookedEvent.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/FullyBookedEvent.csv');
         $event = LegacyEvent::fromUid(1);
         self::assertInstanceOf(LegacyEvent::class, $event);
 
@@ -373,7 +374,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
     {
         $plugin = $this->setUpFakeFrontEnd();
 
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventWithUnlimitedVacancies.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/EventWithUnlimitedVacancies.csv');
         $event = LegacyEvent::fromUid(1);
         self::assertInstanceOf(LegacyEvent::class, $event);
 
@@ -389,7 +390,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
     {
         $plugin = $this->setUpFakeFrontEnd();
 
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/FullyBookedEventWithQueue.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/FullyBookedEventWithQueue.csv');
         $event = LegacyEvent::fromUid(1);
         self::assertInstanceOf(LegacyEvent::class, $event);
 
@@ -406,7 +407,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
     public function getLinkToRegistrationPageCreatesLinkToRegistrationPageWithEventUid(): void
     {
         $plugin = $this->setUpFakeFrontEnd();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventWithVacancies.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/EventWithVacancies.csv');
         $event = LegacyEvent::fromUid(1);
         self::assertInstanceOf(LegacyEvent::class, $event);
 
@@ -422,7 +423,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
     public function getLinkToRegistrationPageWithSeparateDetailsPageCreatesLinkToRegistrationPage(): void
     {
         $plugin = $this->setUpFakeFrontEnd();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventWithVacanciesWithSeparateDetailsPage.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/EventWithVacanciesWithSeparateDetailsPage.csv');
         $event = LegacyEvent::fromUid(1);
         self::assertInstanceOf(LegacyEvent::class, $event);
 
@@ -438,7 +439,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
     public function getLinkToRegistrationPageWithEventWithoutDateCreatesPrebookingLabel(): void
     {
         $plugin = $this->setUpFakeFrontEnd();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventWithoutDate.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/EventWithoutDate.csv');
         $event = LegacyEvent::fromUid(1);
         self::assertInstanceOf(LegacyEvent::class, $event);
 
@@ -455,7 +456,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
     public function getLinkToRegistrationPageWithFullyBookedWithoutDateCreatesRegistrationLabel(): void
     {
         $plugin = $this->setUpFakeFrontEnd();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/FullyBookedEventWithoutDate.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/FullyBookedEventWithoutDate.csv');
         $event = LegacyEvent::fromUid(1);
         self::assertInstanceOf(LegacyEvent::class, $event);
 
@@ -472,7 +473,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
     public function getLinkToRegistrationPageWithFullyBookedWithQueueCreatesQueueLabel(): void
     {
         $plugin = $this->setUpFakeFrontEnd();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/FullyBookedEventWithQueue.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/FullyBookedEventWithQueue.csv');
         $event = LegacyEvent::fromUid(1);
         self::assertInstanceOf(LegacyEvent::class, $event);
 
@@ -2344,7 +2345,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
         $this->configuration->setAsBoolean('sendConfirmation', true);
 
         $this->createEventWithOrganizer();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/RegistrationManager/notifyAttendee/OnSiteRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/notifyAttendee/OnSiteRegistration.csv');
         $registration = new LegacyRegistration(1);
 
         $this->subject->notifyAttendee($registration);
@@ -2364,7 +2365,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
         $this->configuration->setAsBoolean('sendConfirmation', true);
 
         $this->createEventWithOrganizer();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/RegistrationManager/notifyAttendee/OnSiteRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/notifyAttendee/OnSiteRegistration.csv');
         $registration = new LegacyRegistration(1);
 
         $this->subject->notifyAttendee($registration);
@@ -2384,7 +2385,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
         $this->configuration->setAsBoolean('sendConfirmation', true);
 
         $this->createEventWithOrganizer();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/RegistrationManager/notifyAttendee/OnlineRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/notifyAttendee/OnlineRegistration.csv');
         $registration = new LegacyRegistration(1);
 
         $this->subject->notifyAttendee($registration);
@@ -2404,7 +2405,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
         $this->configuration->setAsBoolean('sendConfirmation', true);
 
         $this->createEventWithOrganizer();
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/RegistrationManager/notifyAttendee/OnlineRegistration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/notifyAttendee/OnlineRegistration.csv');
         $registration = new LegacyRegistration(1);
 
         $this->subject->notifyAttendee($registration);
@@ -2474,8 +2475,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
     {
         $this->configuration->setAsBoolean('automaticallyFillVacanciesOnUnregistration', true);
         $this->importCSVDataSet(
-            self::FIXTURES_PATH
-            . '/removeRegistration/RegularRegistrationAndNonbindingReservationWithEventAndUsers.csv',
+            self::FIXTURES_PATH . '/removeRegistration/RegularRegistrationAndNonbindingReservationWithEventAndUsers.csv',
         );
         $this->loginFrontEndUser(1);
         $registration = $this->registrationRepository->findByUid(1);

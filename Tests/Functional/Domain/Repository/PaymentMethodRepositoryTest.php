@@ -15,6 +15,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class PaymentMethodRepositoryTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/PaymentMethodRepository';
+
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
         'typo3/cms-install',
@@ -49,7 +51,7 @@ final class PaymentMethodRepositoryTest extends FunctionalTestCase
      */
     public function mapsAllModelFields(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/PaymentMethodRepository/PaymentMethodWithAllFields.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/PaymentMethodWithAllFields.csv');
 
         $result = $this->subject->findByUid(1);
 

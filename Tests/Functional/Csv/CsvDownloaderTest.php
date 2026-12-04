@@ -15,6 +15,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class CsvDownloaderTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/CsvDownloader';
+
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
         'typo3/cms-install',
@@ -85,7 +87,7 @@ final class CsvDownloaderTest extends FunctionalTestCase
      */
     public function createAndOutputListOfRegistrationsForExistentEventWithoutRegistrationsHasHeaderOnly(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/CsvDownloader/EventWithoutRegistrations.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithoutRegistrations.csv');
 
         $this->configuration->setAsString('fieldsFromFeUserForCsv', 'name');
         $this->configuration->setAsString('fieldsFromAttendanceForCsv', 'uid');
@@ -127,7 +129,7 @@ final class CsvDownloaderTest extends FunctionalTestCase
      */
     public function createListOfRegistrationsPageReturnsExportsRegistrationsOnTheGivenPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/CsvDownloader/EventWithRegistrationOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithRegistrationOnPage.csv');
 
         $this->configuration->setAsString('fieldsFromAttendanceForCsv', 'address');
         $this->configuration->setAsString('fieldsFromFeUserForCsv', 'name');
@@ -142,7 +144,7 @@ final class CsvDownloaderTest extends FunctionalTestCase
      */
     public function createListOfRegistrationsPageReturnsIgnoresRegistrationsOnOtherPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/CsvDownloader/EventWithRegistrationOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventWithRegistrationOnPage.csv');
 
         $this->configuration->setAsString('fieldsFromAttendanceForCsv', 'address');
         $this->configuration->setAsString('fieldsFromFeUserForCsv', 'name');

@@ -26,9 +26,9 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class MailNotifierTest extends FunctionalTestCase
 {
-    private const FIXTURES_PATH = __DIR__ . '/Fixtures/MailNotifier';
-
     private const ASSERTIONS_PATH = __DIR__ . '/Assertions/MailNotifier';
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/MailNotifier';
+    private const SHARED_FIXTURES_PATH = __DIR__ . '/Fixtures';
 
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
@@ -61,7 +61,7 @@ final class MailNotifierTest extends FunctionalTestCase
     {
         parent::setUp();
 
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/AdminBackEndUser.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/AdminBackEndUser.csv');
         $GLOBALS['LANG'] = $this
             ->get(LanguageServiceFactory::class)
             ->createFromUserPreferences($this->setUpBackendUser(1));
@@ -143,7 +143,7 @@ final class MailNotifierTest extends FunctionalTestCase
      */
     public function executeWithPageConfigurationReturnsTrue(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/MailNotifierConfiguration.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/MailNotifierConfiguration.csv');
 
         $subject = new MailNotifier();
         $subject->setConfigurationPageUid(1);
@@ -158,7 +158,7 @@ final class MailNotifierTest extends FunctionalTestCase
      */
     public function executeWithPageConfigurationCallsAllSeparateSteps(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/MailNotifierConfiguration.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/MailNotifierConfiguration.csv');
         $subject = $this->getMockBuilder(MailNotifier::class)->onlyMethods(
             [
                 'sendEventTakesPlaceReminders',
@@ -201,7 +201,7 @@ final class MailNotifierTest extends FunctionalTestCase
      */
     public function executeWithPageConfigurationExecutesRegistrationDigest(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/MailNotifierConfiguration.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/MailNotifierConfiguration.csv');
         $subject = $this->getMockBuilder(MailNotifier::class)->onlyMethods(
             [
                 'sendEventTakesPlaceReminders',

@@ -29,6 +29,8 @@ final class LegacyEventTest extends FunctionalTestCase
 {
     use BackendLanguageTrait;
 
+    private const FIXTURES_PATH = __DIR__ . '/../../Functional/Fixtures';
+
     private const SECONDS_PER_DAY = 86400;
     private const SECONDS_PER_WEEK = 604800;
 
@@ -78,7 +80,7 @@ final class LegacyEventTest extends FunctionalTestCase
 
         $currenciesConnection = $this->connectionPool->getConnectionForTable('static_currencies');
         if ($currenciesConnection->count('*', 'static_currencies', []) === 0) {
-            $this->importCSVDataSet(__DIR__ . '/../../Functional/Fixtures/EuroCurrency.csv');
+            $this->importCSVDataSet(self::FIXTURES_PATH . '/EuroCurrency.csv');
         }
 
         $this->configuration = new DummyConfiguration();

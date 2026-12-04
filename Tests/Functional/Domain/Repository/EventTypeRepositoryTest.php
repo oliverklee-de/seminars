@@ -16,6 +16,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class EventTypeRepositoryTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/EventTypeRepository';
+
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
         'typo3/cms-install',
@@ -50,7 +52,7 @@ final class EventTypeRepositoryTest extends FunctionalTestCase
      */
     public function mapsAllModelFields(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventTypeRepository/EventTypeWithAllFields.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventTypeWithAllFields.csv');
 
         $result = $this->subject->findByUid(1);
 
@@ -63,7 +65,7 @@ final class EventTypeRepositoryTest extends FunctionalTestCase
      */
     public function findsRecordOnPages(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventTypeRepository/EventTypeOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventTypeOnPage.csv');
 
         $result = $this->subject->findAll();
 
@@ -75,7 +77,7 @@ final class EventTypeRepositoryTest extends FunctionalTestCase
      */
     public function sortsRecordsByTitleInAscendingOrder(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventTypeRepository/TwoEventTypesInReverseOrder.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TwoEventTypesInReverseOrder.csv');
 
         $result = $this->subject->findAll();
 
@@ -101,7 +103,7 @@ final class EventTypeRepositoryTest extends FunctionalTestCase
      */
     public function findAllPlusNullEventTypeReturnsNullEventTypeAndRecords(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventTypeRepository/EventTypeWithAllFields.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventTypeWithAllFields.csv');
 
         $result = $this->subject->findAllPlusNullEventType();
 
@@ -115,7 +117,7 @@ final class EventTypeRepositoryTest extends FunctionalTestCase
      */
     public function findAllPlusNullEventTypeAlsoFindsRecordsOnPages(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventTypeRepository/EventTypeOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventTypeOnPage.csv');
 
         $result = $this->subject->findAllPlusNullEventType();
 

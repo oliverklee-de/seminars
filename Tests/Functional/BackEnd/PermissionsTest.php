@@ -12,6 +12,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class PermissionsTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/Permissions';
+
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
         'typo3/cms-install',
@@ -29,7 +31,7 @@ final class PermissionsTest extends FunctionalTestCase
      */
     public function isAvailableViaContainer(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Permissions/BackEndUser.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/BackEndUser.csv');
         $this->setUpBackendUser(1);
 
         self::assertInstanceOf(Permissions::class, $this->get(Permissions::class));

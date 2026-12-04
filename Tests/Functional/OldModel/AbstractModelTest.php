@@ -16,6 +16,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class AbstractModelTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures';
+
     /**
      * @var positive-int
      */
@@ -62,7 +64,7 @@ final class AbstractModelTest extends FunctionalTestCase
      */
     public function fromUidForNonExistentRecordReturnsNull(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Test.csv');
 
         $result = TestingModel::fromUid(99);
 
@@ -74,7 +76,7 @@ final class AbstractModelTest extends FunctionalTestCase
      */
     public function fromUidByDefaultIgnoresHiddenRecords(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Test.csv');
 
         $result = TestingModel::fromUid(2);
 
@@ -86,7 +88,7 @@ final class AbstractModelTest extends FunctionalTestCase
      */
     public function fromUidByDefaultIgnoresNotStartedRecords(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Test.csv');
 
         $result = TestingModel::fromUid(4);
 
@@ -98,7 +100,7 @@ final class AbstractModelTest extends FunctionalTestCase
      */
     public function fromUidByDefaultIgnoresExpiredRecords(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Test.csv');
 
         $result = TestingModel::fromUid(5);
 
@@ -110,7 +112,7 @@ final class AbstractModelTest extends FunctionalTestCase
      */
     public function fromUidByDefaultIgnoresDeletedRecords(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Test.csv');
 
         $result = TestingModel::fromUid(3);
 
@@ -122,7 +124,7 @@ final class AbstractModelTest extends FunctionalTestCase
      */
     public function fromUidByDefaultForHiddenAllowedFindsHiddenRecords(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Test.csv');
 
         $result = TestingModel::fromUid(2, true);
 
@@ -134,7 +136,7 @@ final class AbstractModelTest extends FunctionalTestCase
      */
     public function fromUidByDefaultForHiddenAllowedFindsNotStartedRecords(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Test.csv');
 
         $result = TestingModel::fromUid(4, true);
 
@@ -146,7 +148,7 @@ final class AbstractModelTest extends FunctionalTestCase
      */
     public function fromUidByDefaultForHiddenAllowedFindsExpiredRecords(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Test.csv');
 
         $result = TestingModel::fromUid(5, true);
 
@@ -158,7 +160,7 @@ final class AbstractModelTest extends FunctionalTestCase
      */
     public function fromUidByDefaultForHiddenAllowedFindsVisibleRecords(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Test.csv');
 
         $result = TestingModel::fromUid(1, true);
 
@@ -170,7 +172,7 @@ final class AbstractModelTest extends FunctionalTestCase
      */
     public function fromUidByDefaultForHiddenAllowedIgnoresDeletedRecords(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Test.csv');
 
         $result = TestingModel::fromUid(3, true);
 
@@ -182,7 +184,7 @@ final class AbstractModelTest extends FunctionalTestCase
      */
     public function fromUidForExistingRecordCreatesInstanceOfSubclass(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Test.csv');
 
         $result = TestingModel::fromUid(1);
 
@@ -194,7 +196,7 @@ final class AbstractModelTest extends FunctionalTestCase
      */
     public function fromUidMapsDataFromDatabase(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Test.csv');
 
         /** @var TestingModel $result */
         $result = TestingModel::fromUid(1);
@@ -207,7 +209,7 @@ final class AbstractModelTest extends FunctionalTestCase
      */
     public function constructionByUidForNonExistentRecordReturnsModelWithoutUid(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Test.csv');
 
         $result = new TestingModel(99);
 
@@ -219,7 +221,7 @@ final class AbstractModelTest extends FunctionalTestCase
      */
     public function constructionByUidByDefaultIgnoresHiddenRecords(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Test.csv');
 
         $result = new TestingModel(2);
 
@@ -231,7 +233,7 @@ final class AbstractModelTest extends FunctionalTestCase
      */
     public function constructionByUidByDefaultIgnoresDeletedRecords(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Test.csv');
 
         $result = new TestingModel(3);
 
@@ -243,7 +245,7 @@ final class AbstractModelTest extends FunctionalTestCase
      */
     public function constructionByUidByDefaultForHiddenAllowedFindsHiddenRecords(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Test.csv');
 
         $result = new TestingModel(2, true);
 
@@ -255,7 +257,7 @@ final class AbstractModelTest extends FunctionalTestCase
      */
     public function constructionByUidByDefaultForHiddenAllowedFindsVisibleRecords(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Test.csv');
 
         $result = new TestingModel(1, true);
 
@@ -267,7 +269,7 @@ final class AbstractModelTest extends FunctionalTestCase
      */
     public function constructionByUidByDefaultForHiddenAllowedIgnoresDeletedRecords(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Test.csv');
 
         $result = new TestingModel(3, true);
 
@@ -279,7 +281,7 @@ final class AbstractModelTest extends FunctionalTestCase
      */
     public function constructionByUidSetsDataFromDatabase(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Test.csv');
 
         /** @var TestingModel $result */
         $result = new TestingModel(1);
@@ -394,7 +396,7 @@ final class AbstractModelTest extends FunctionalTestCase
      */
     public function commitToDatabaseCanUpdateExistingRecord(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Test.csv');
 
         $model = TestingModel::fromUid(1);
         $newTitle = 'new title';
@@ -413,7 +415,7 @@ final class AbstractModelTest extends FunctionalTestCase
      */
     public function commitToDatabaseForExistingRecordReturnsTrue(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Test.csv');
 
         $model = TestingModel::fromUid(1);
         $newTitle = 'new title';
@@ -429,7 +431,7 @@ final class AbstractModelTest extends FunctionalTestCase
      */
     public function commitToDatabaseKeepsCreationDateOfExistingRecordUnchanged(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Test.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Test.csv');
 
         $model = TestingModel::fromUid(1);
         self::assertInstanceOf(TestingModel::class, $model);

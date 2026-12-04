@@ -15,6 +15,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class ListViewTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/ListView';
+
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
         'typo3/cms-install',
@@ -38,7 +40,7 @@ final class ListViewTest extends FunctionalTestCase
 
     private function buildSubjectForListView(string $fixtureFileName): TestingDefaultController
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/ListView/' . $fixtureFileName . '.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/' . $fixtureFileName . '.csv');
         $this->testingFramework->createFakeFrontEnd(1);
 
         $frontEndController = $GLOBALS['TSFE'] ?? null;

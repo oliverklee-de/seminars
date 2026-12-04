@@ -17,6 +17,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class SalutationBuilderTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/SalutationBuilder';
+
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
         'typo3/cms-install',
@@ -40,7 +42,7 @@ final class SalutationBuilderTest extends FunctionalTestCase
         $this->configuration = new DummyConfiguration();
         $this->get(ConfigurationRegistry::class)->set('plugin.tx_seminars', $this->configuration);
 
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SalutationBuilder/AdminBackendUser.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/AdminBackendUser.csv');
         $GLOBALS['LANG'] = $this
             ->get(LanguageServiceFactory::class)
             ->createFromUserPreferences($this->setUpBackendUser(1));

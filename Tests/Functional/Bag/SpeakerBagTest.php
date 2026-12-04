@@ -13,6 +13,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class SpeakerBagTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures';
+
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
         'typo3/cms-install',
@@ -54,7 +56,7 @@ final class SpeakerBagTest extends FunctionalTestCase
      */
     public function canHaveAtLeastOneElement(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Speakers.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Speakers.csv');
 
         $bag = new SpeakerBag();
 
@@ -66,7 +68,7 @@ final class SpeakerBagTest extends FunctionalTestCase
      */
     public function containsVisibleSpeakers(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Speakers.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Speakers.csv');
 
         $bag = new SpeakerBag();
 
@@ -78,7 +80,7 @@ final class SpeakerBagTest extends FunctionalTestCase
      */
     public function byDefaultIgnoresHiddenSpeakers(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Speakers.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Speakers.csv');
 
         $bag = new SpeakerBag();
 
@@ -90,7 +92,7 @@ final class SpeakerBagTest extends FunctionalTestCase
      */
     public function withShowHiddenRecordsSetToMinusOneIgnoresHiddenSpeakers(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Speakers.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Speakers.csv');
 
         $bag = new SpeakerBag('1=1', '', '', '', '', -1);
 
@@ -102,7 +104,7 @@ final class SpeakerBagTest extends FunctionalTestCase
      */
     public function withShowHiddenRecordsSetToOneFindsHiddenSpeakers(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Speakers.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Speakers.csv');
 
         $bag = new SpeakerBag('1=1', '', '', '', '', 1);
 

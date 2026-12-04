@@ -15,6 +15,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class TargetGroupRepositoryTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/TargetGroupRepository';
+
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
         'typo3/cms-install',
@@ -50,7 +52,7 @@ final class TargetGroupRepositoryTest extends FunctionalTestCase
     public function mapsAllModelFields(): void
     {
         $this->importCSVDataSet(
-            __DIR__ . '/Fixtures/TargetGroupRepository/propertyMapping/TargetGroupWithAllFields.csv',
+            self::FIXTURES_PATH . '/propertyMapping/TargetGroupWithAllFields.csv',
         );
 
         $result = $this->subject->findByUid(1);
@@ -64,7 +66,7 @@ final class TargetGroupRepositoryTest extends FunctionalTestCase
      */
     public function findsRecordOnPages(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/TargetGroupRepository/TargetGroupOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TargetGroupOnPage.csv');
 
         $result = $this->subject->findAll();
 
@@ -76,7 +78,7 @@ final class TargetGroupRepositoryTest extends FunctionalTestCase
      */
     public function sortsRecordsByTitleInAscendingOrder(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/TargetGroupRepository/TwoTargetGroupsInReverseOrder.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TwoTargetGroupsInReverseOrder.csv');
 
         $result = $this->subject->findAll();
 

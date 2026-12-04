@@ -15,6 +15,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class CategoryRepositoryTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/CategoryRepository';
+
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
         'typo3/cms-install',
@@ -49,7 +51,7 @@ final class CategoryRepositoryTest extends FunctionalTestCase
      */
     public function mapsAllModelFields(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/CategoryRepository/propertyMapping/CategoryWithAllFields.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/CategoryWithAllFields.csv');
 
         $result = $this->subject->findByUid(1);
 
@@ -62,7 +64,7 @@ final class CategoryRepositoryTest extends FunctionalTestCase
      */
     public function findsRecordOnPages(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/CategoryRepository/CategoryOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/CategoryOnPage.csv');
 
         $result = $this->subject->findAll();
 
@@ -74,7 +76,7 @@ final class CategoryRepositoryTest extends FunctionalTestCase
      */
     public function sortsRecordsByTitleInAscendingOrder(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/CategoryRepository/TwoCategoriesInReverseOrder.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TwoCategoriesInReverseOrder.csv');
 
         $result = $this->subject->findAll();
 

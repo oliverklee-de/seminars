@@ -18,6 +18,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class SingleViewTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/SingleView';
+
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
         'typo3/cms-install',
@@ -44,7 +46,7 @@ final class SingleViewTest extends FunctionalTestCase
 
     private function buildSubjectForSingleView(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleView/PageStructure.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/PageStructure.csv');
         $this->testingFramework->createFakeFrontEnd(1);
 
         $frontEndController = $GLOBALS['TSFE'] ?? null;
@@ -141,7 +143,7 @@ final class SingleViewTest extends FunctionalTestCase
      */
     public function singleViewContainsEncodedEventData(string $expected): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleView/SingleEventWithOrganizer.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithOrganizer.csv');
         $this->subject->piVars['showUid'] = '1';
 
         $result = $this->subject->main('', []);
@@ -168,7 +170,7 @@ final class SingleViewTest extends FunctionalTestCase
      */
     public function singleViewContainsEncodedOrganizerData(string $expected): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleView/SingleEventWithOrganizer.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithOrganizer.csv');
         $this->subject->piVars['showUid'] = '1';
 
         $result = $this->subject->main('', []);
@@ -181,7 +183,7 @@ final class SingleViewTest extends FunctionalTestCase
      */
     public function singleViewProvidesPageTitleProviderWithEventTitleAsTitle(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleView/SingleEventWithOrganizer.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithOrganizer.csv');
 
         $pageTitleProvider = new SingleViewPageTitleProvider();
         GeneralUtility::setSingletonInstance(SingleViewPageTitleProvider::class, $pageTitleProvider);
@@ -198,7 +200,7 @@ final class SingleViewTest extends FunctionalTestCase
      */
     public function singleViewForEventWithoutVenuesDoesNotHaveVenueHeading(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleView/SingleEventWithoutVenue.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithoutVenue.csv');
         $this->subject->piVars['showUid'] = '1';
 
         $result = $this->subject->main('', []);
@@ -213,7 +215,7 @@ final class SingleViewTest extends FunctionalTestCase
      */
     public function singleViewForEventWithVenueHasVenueHeading(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleView/SingleEventWithOneVenue.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithOneVenue.csv');
         $this->subject->piVars['showUid'] = '1';
 
         $result = $this->subject->main('', []);
@@ -228,7 +230,7 @@ final class SingleViewTest extends FunctionalTestCase
      */
     public function singleViewForEventWithVenueAndVenueDetailsEnabledHasEncodedVenueTitle(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleView/SingleEventWithOneVenue.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithOneVenue.csv');
         $this->subject->setConfigurationValue('showSiteDetails', true);
         $this->subject->piVars['showUid'] = '1';
 
@@ -242,7 +244,7 @@ final class SingleViewTest extends FunctionalTestCase
      */
     public function singleViewForEventWithVenueAndVenueDetailsDisabledHasEncodedVenueTitle(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleView/SingleEventWithOneVenue.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithOneVenue.csv');
         $this->subject->setConfigurationValue('showSiteDetails', false);
         $this->subject->piVars['showUid'] = '1';
 
@@ -256,7 +258,7 @@ final class SingleViewTest extends FunctionalTestCase
      */
     public function singleViewForEventWithVenueAndVenueDetailsEnabledHasEncodedVenueAddress(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleView/SingleEventWithOneVenue.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/SingleEventWithOneVenue.csv');
         $this->subject->setConfigurationValue('showSiteDetails', true);
         $this->subject->piVars['showUid'] = '1';
 

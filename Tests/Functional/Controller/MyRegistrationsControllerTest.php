@@ -15,6 +15,7 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 final class MyRegistrationsControllerTest extends FunctionalTestCase
 {
     private const FIXTURES_PATH = __DIR__ . '/Fixtures/MyRegistrationsController';
+    private const SHARED_FIXTURES_PATH = __DIR__ . '/Fixtures';
 
     protected array $pathsToProvideInTestInstance = [
         'typo3conf/ext/seminars/Tests/Functional/Controller/Fixtures/MyRegistrationsController/showAction/ImageFile.png' => 'fileadmin/user_upload/ImageFile.png',
@@ -52,7 +53,7 @@ final class MyRegistrationsControllerTest extends FunctionalTestCase
     {
         parent::setUp();
 
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Sites/SiteStructure.csv');
+        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/Sites/SiteStructure.csv');
         $this->importCSVDataSet(self::FIXTURES_PATH . '/MyRegistrationsContentElement.csv');
         $this->setUpFrontendRootPage(1, [
             'constants' => [

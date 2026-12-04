@@ -13,6 +13,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class AbstractBagBuilderTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures';
+
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
         'typo3/cms-install',
@@ -63,7 +65,7 @@ final class AbstractBagBuilderTest extends FunctionalTestCase
      */
     public function findsVisibleRecords(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Testing.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Testing.csv');
 
         $bag = $this->subject->build();
 
@@ -75,7 +77,7 @@ final class AbstractBagBuilderTest extends FunctionalTestCase
      */
     public function byDefaultIgnoresHiddenRecords(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Testing.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Testing.csv');
 
         $bag = $this->subject->build();
 
@@ -87,7 +89,7 @@ final class AbstractBagBuilderTest extends FunctionalTestCase
      */
     public function inBackEndModeFindsHiddenRecords(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Testing.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Testing.csv');
 
         $this->subject->setBackEndMode();
         $bag = $this->subject->build();
@@ -100,7 +102,7 @@ final class AbstractBagBuilderTest extends FunctionalTestCase
      */
     public function byDefaultIgnoresTimedRecords(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Testing.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Testing.csv');
 
         $bag = $this->subject->build();
 
@@ -112,7 +114,7 @@ final class AbstractBagBuilderTest extends FunctionalTestCase
      */
     public function inBackEndModeFindsTimedRecords(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Testing.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Testing.csv');
 
         $this->subject->setBackEndMode();
         $bag = $this->subject->build();
@@ -125,7 +127,7 @@ final class AbstractBagBuilderTest extends FunctionalTestCase
      */
     public function byDefaultIgnoresDeletedRecords(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Testing.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Testing.csv');
 
         $bag = $this->subject->build();
 
@@ -137,7 +139,7 @@ final class AbstractBagBuilderTest extends FunctionalTestCase
      */
     public function inBackEndModeIgnoresDeletedRecords(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Testing.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Testing.csv');
 
         $this->subject->setBackEndMode();
         $bag = $this->subject->build();
@@ -150,7 +152,7 @@ final class AbstractBagBuilderTest extends FunctionalTestCase
      */
     public function limitToTitleFindRecordWithMatchingTitle(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Testing.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Testing.csv');
 
         $this->subject->limitToTitle('visible');
         $bag = $this->subject->build();
@@ -163,7 +165,7 @@ final class AbstractBagBuilderTest extends FunctionalTestCase
      */
     public function limitToTitleIgnoresRecordWithNonMatchingTitle(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Testing.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Testing.csv');
 
         $this->subject->limitToTitle('some other title');
         $bag = $this->subject->build();

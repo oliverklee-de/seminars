@@ -15,6 +15,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class FoodOptionRepositoryTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/FoodOptionRepository';
+
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
         'typo3/cms-install',
@@ -49,7 +51,7 @@ final class FoodOptionRepositoryTest extends FunctionalTestCase
      */
     public function mapsAllModelFields(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/FoodOptionRepository/FoodOptionWithAllFields.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/FoodOptionWithAllFields.csv');
 
         $result = $this->subject->findByUid(1);
 

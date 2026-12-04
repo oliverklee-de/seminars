@@ -20,6 +20,7 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class MailNotifierConfigurationTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures';
     private const LABEL_PREFIX = 'LLL:EXT:seminars/Resources/Private/Language/locallang.xlf:';
 
     protected array $coreExtensionsToLoad = [
@@ -43,7 +44,7 @@ final class MailNotifierConfigurationTest extends FunctionalTestCase
     {
         parent::setUp();
 
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/AdminBackEndUser.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/AdminBackEndUser.csv');
         $GLOBALS['LANG'] = $this
             ->get(LanguageServiceFactory::class)
             ->createFromUserPreferences($this->setUpBackendUser(1));
@@ -107,7 +108,7 @@ final class MailNotifierConfigurationTest extends FunctionalTestCase
      */
     public function validateAdditionalFieldsForUidOfExistingPageReturnsTrue(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/MailNotifierConfiguration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/MailNotifierConfiguration.csv');
         $submittedData = ['seminars_configurationPageUid' => '1'];
 
         $result = $this->subject->validateAdditionalFields($submittedData, $this->moduleController);
@@ -120,7 +121,7 @@ final class MailNotifierConfigurationTest extends FunctionalTestCase
      */
     public function validateAdditionalFieldsForUidOfExistingPageNotAddsErrorMessage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/MailNotifierConfiguration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/MailNotifierConfiguration.csv');
         $submittedData = ['seminars_configurationPageUid' => '1'];
 
         $this->subject->validateAdditionalFields($submittedData, $this->moduleController);
@@ -191,7 +192,7 @@ final class MailNotifierConfigurationTest extends FunctionalTestCase
      */
     public function saveAdditionalFieldsSavesIntegerPageUidToTask(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/MailNotifierConfiguration.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/MailNotifierConfiguration.csv');
         $pageUid = 1;
         $submittedData = ['seminars_configurationPageUid' => (string)$pageUid];
 

@@ -13,6 +13,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class LegacyCategoryTest extends FunctionalTestCase
 {
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures';
+
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
         'typo3/cms-install',
@@ -30,7 +32,7 @@ final class LegacyCategoryTest extends FunctionalTestCase
      */
     public function fromUidMapsDataFromDatabase(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Categories.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Categories.csv');
 
         $subject = LegacyCategory::fromUid(1);
 

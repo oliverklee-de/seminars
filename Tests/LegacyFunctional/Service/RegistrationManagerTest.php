@@ -41,6 +41,8 @@ final class RegistrationManagerTest extends FunctionalTestCase
     use EmailTrait;
     use MakeInstanceTrait;
 
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures';
+
     private const SECONDS_PER_DAY = 86400;
 
     protected array $coreExtensionsToLoad = [
@@ -102,7 +104,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
         parent::setUp();
 
         if ((new Typo3Version())->getMajorVersion() <= 11) {
-            $this->importCSVDataSet(__DIR__ . '/Fixtures/AdminBackEndUser.csv');
+            $this->importCSVDataSet(self::FIXTURES_PATH . '/AdminBackEndUser.csv');
             $GLOBALS['LANG'] = $this
                 ->get(LanguageServiceFactory::class)
                 ->createFromUserPreferences($this->setUpBackendUser(1));

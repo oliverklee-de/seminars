@@ -28,6 +28,10 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class LegacyEventTest extends FunctionalTestCase
 {
+    private const COMMON_FIXTURES_PATH = __DIR__ . '/Fixtures';
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/Events';
+    private const SHARED_FIXTURES_PATH = __DIR__ . '/../Fixtures';
+
     protected array $testExtensionsToLoad = [
         'sjbr/static-info-tables',
         'oliverklee/feuserextrafields',
@@ -49,7 +53,7 @@ final class LegacyEventTest extends FunctionalTestCase
         parent::setUp();
 
         if ((new Typo3Version())->getMajorVersion() <= 11) {
-            $this->importCSVDataSet(__DIR__ . '/Fixtures/AdminBackEndUser.csv');
+            $this->importCSVDataSet(self::COMMON_FIXTURES_PATH . '/AdminBackEndUser.csv');
             $GLOBALS['LANG'] = $this
                 ->get(LanguageServiceFactory::class)
                 ->createFromUserPreferences($this->setUpBackendUser(1));
@@ -73,7 +77,7 @@ final class LegacyEventTest extends FunctionalTestCase
 
     private function buildFrontEndAndPlugin(): DefaultController
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/SingleRootPage.csv');
+        $this->importCSVDataSet(self::COMMON_FIXTURES_PATH . '/SingleRootPage.csv');
         $this->testingFramework->createFakeFrontEnd(1);
 
         $plugin = new DefaultController();
@@ -89,9 +93,9 @@ final class LegacyEventTest extends FunctionalTestCase
     {
         $currenciesConnection = $this->get(ConnectionPool::class)->getConnectionForTable('static_currencies');
         if ($currenciesConnection->count('*', 'static_currencies', []) === 0) {
-            $this->importCSVDataSet(__DIR__ . '/../Fixtures/EuroCurrency.csv');
+            $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/EuroCurrency.csv');
         }
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::COMMON_FIXTURES_PATH . '/Events.csv');
 
         $subject = TestingLegacyEvent::fromUid(1);
         self::assertSame('event with all scalar data set', $subject->getTitle());
@@ -133,7 +137,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getAttendancesForNoRegistrationsReturnsZero(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::COMMON_FIXTURES_PATH . '/Events.csv');
 
         $subject = TestingLegacyEvent::fromUid(2);
 
@@ -145,7 +149,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getAttendancesCountsOfflineRegistrations(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::COMMON_FIXTURES_PATH . '/Events.csv');
 
         $subject = TestingLegacyEvent::fromUid(3);
 
@@ -157,7 +161,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getAttendancesSumsSeatsOfRegistrationsWithSeats(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::COMMON_FIXTURES_PATH . '/Events.csv');
 
         $subject = TestingLegacyEvent::fromUid(4);
 
@@ -169,7 +173,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getAttendancesCalculatesSeatsOfRegistrationsWithoutSeatsAsOneEach(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::COMMON_FIXTURES_PATH . '/Events.csv');
 
         $subject = TestingLegacyEvent::fromUid(5);
 
@@ -181,7 +185,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getAttendancesIgnoresRegistrationsOnQueue(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::COMMON_FIXTURES_PATH . '/Events.csv');
 
         $subject = TestingLegacyEvent::fromUid(6);
 
@@ -193,7 +197,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function calculateStatisticsTakesNewOfflineRegistrationsIntoAccount(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::COMMON_FIXTURES_PATH . '/Events.csv');
 
         $subject = TestingLegacyEvent::fromUid(2);
         self::assertSame(0, $subject->getAttendances());
@@ -210,7 +214,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function calculateStatisticsTakesRegularRegistrationRecordsIntoAccount(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::COMMON_FIXTURES_PATH . '/Events.csv');
 
         $eventUid = 4;
         $subject = TestingLegacyEvent::fromUid($eventUid);
@@ -230,7 +234,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function calculateStatisticsIgnoresNonbindingReservations(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::COMMON_FIXTURES_PATH . '/Events.csv');
 
         $eventUid = 4;
         $subject = TestingLegacyEvent::fromUid($eventUid);
@@ -254,7 +258,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getVacanciesForNoMaxAttendancesAndNoRegistrationsReturnsZero(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::COMMON_FIXTURES_PATH . '/Events.csv');
 
         $subject = TestingLegacyEvent::fromUid(2);
 
@@ -266,7 +270,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getVacanciesForMaxAttendancesAndNoRegistrationsReturnsMaxAttendances(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::COMMON_FIXTURES_PATH . '/Events.csv');
 
         $subject = TestingLegacyEvent::fromUid(9);
 
@@ -278,7 +282,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getVacanciesReturnsMaxVacanciesMinusOfflineRegistrations(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::COMMON_FIXTURES_PATH . '/Events.csv');
 
         $subject = TestingLegacyEvent::fromUid(3);
 
@@ -290,7 +294,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getVacanciesReturnsMaxVacanciesMinusRegistrations(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::COMMON_FIXTURES_PATH . '/Events.csv');
 
         $subject = TestingLegacyEvent::fromUid(4);
 
@@ -302,7 +306,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getVacanciesForMoreRegisteredSeatsThanAllowedReturnsZero(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::COMMON_FIXTURES_PATH . '/Events.csv');
 
         $subject = TestingLegacyEvent::fromUid(5);
 
@@ -314,7 +318,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getVacanciesIgnoresQueueRegistrations(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events.csv');
+        $this->importCSVDataSet(self::COMMON_FIXTURES_PATH . '/Events.csv');
 
         $subject = TestingLegacyEvent::fromUid(6);
 
@@ -326,7 +330,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getCheckboxesForNoCheckboxesReturnsEmptyArray(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/Checkboxes.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Checkboxes.csv');
 
         $subject = TestingLegacyEvent::fromUid(1);
         $result = $subject->getCheckboxes();
@@ -339,7 +343,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getCheckboxesReturnsCaptionAndUidOfAssociatedCheckboxesForSingleEvent(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/Checkboxes.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Checkboxes.csv');
 
         $subject = TestingLegacyEvent::fromUid(2);
         $result = $subject->getCheckboxes();
@@ -353,7 +357,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getCheckboxesReturnsCaptionAndUidOfAssociatedCheckboxesForEventDate(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/Checkboxes.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Checkboxes.csv');
 
         $subject = TestingLegacyEvent::fromUid(4);
         $result = $subject->getCheckboxes();
@@ -367,7 +371,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getCheckboxesReturnsAssociatedCheckboxesOrderedBySorting(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/Checkboxes.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Checkboxes.csv');
 
         $subject = TestingLegacyEvent::fromUid(3);
         $result = $subject->getCheckboxes();
@@ -381,7 +385,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getTargetGroupsAsArrayForNoTargetGroupsReturnsEmptyArray(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/TargetGroups.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TargetGroups.csv');
 
         $subject = TestingLegacyEvent::fromUid(1);
         $result = $subject->getTargetGroupsAsArray();
@@ -394,7 +398,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getTargetGroupsAsArrayReturnsTitlesOfAssociatedTargetGroups(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/TargetGroups.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TargetGroups.csv');
 
         $subject = TestingLegacyEvent::fromUid(2);
         $result = $subject->getTargetGroupsAsArray();
@@ -408,7 +412,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getTargetGroupsAsArrayReturnsAssociatedTargetGroupsOrderedBySorting(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/TargetGroups.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TargetGroups.csv');
 
         $subject = TestingLegacyEvent::fromUid(3);
         $result = $subject->getTargetGroupsAsArray();
@@ -422,7 +426,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getTargetGroupsAsArrayForDateReturnsTitlesOfTopicTargetGroups(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/TargetGroups.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TargetGroups.csv');
 
         $subject = TestingLegacyEvent::fromUid(5);
         $result = $subject->getTargetGroupsAsArray();
@@ -436,7 +440,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getAttachedFilesForNoAttachedFilesReturnsEmptyArray(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventsWithAttachments.csv');
+        $this->importCSVDataSet(self::COMMON_FIXTURES_PATH . '/EventsWithAttachments.csv');
 
         $subject = new LegacyEvent(1);
 
@@ -448,7 +452,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getAttachedFilesForNotMigratedFilesReturnsEmptyArray(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventsWithAttachments.csv');
+        $this->importCSVDataSet(self::COMMON_FIXTURES_PATH . '/EventsWithAttachments.csv');
 
         $subject = new LegacyEvent(2);
 
@@ -460,7 +464,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getAttachedFilesWithPositiveFileCountWithoutFileReferenceReturnsEmptyArray(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventsWithAttachments.csv');
+        $this->importCSVDataSet(self::COMMON_FIXTURES_PATH . '/EventsWithAttachments.csv');
 
         $subject = new LegacyEvent(3);
 
@@ -472,7 +476,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getAttachedFilesWithOneDirectlyAttachedFileFileReferenceInArray(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventsWithAttachments.csv');
+        $this->importCSVDataSet(self::COMMON_FIXTURES_PATH . '/EventsWithAttachments.csv');
 
         $subject = new LegacyEvent(4);
         $files = $subject->getAttachedFiles();
@@ -486,7 +490,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getAttachedFilesForDateReturnsFilesFromTopic(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventsWithAttachments.csv');
+        $this->importCSVDataSet(self::COMMON_FIXTURES_PATH . '/EventsWithAttachments.csv');
 
         $subject = new LegacyEvent(5);
         $files = $subject->getAttachedFiles();
@@ -500,7 +504,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getAttachedFilesForDateReturnsFilesFromTopicAndDateCombined(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventsWithAttachments.csv');
+        $this->importCSVDataSet(self::COMMON_FIXTURES_PATH . '/EventsWithAttachments.csv');
 
         $subject = new LegacyEvent(6);
         $files = $subject->getAttachedFiles();
@@ -515,7 +519,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getPlaceWithDetailsForEventWithoutVenuesReturnsEmptyString(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/EventsWithPlaces.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventsWithPlaces.csv');
         $plugin = $this->buildFrontEndAndPlugin();
         $subject = TestingLegacyEvent::fromUid(1);
 
@@ -529,7 +533,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getPlaceWithDetailsContainsTitleOfPlace(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/EventsWithPlaces.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventsWithPlaces.csv');
         $plugin = $this->buildFrontEndAndPlugin();
         $subject = TestingLegacyEvent::fromUid(2);
 
@@ -543,7 +547,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getPlaceWithDetailsContainsTitlesOfAllRelatedPlaces(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/EventsWithPlaces.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventsWithPlaces.csv');
         $plugin = $this->buildFrontEndAndPlugin();
         $subject = TestingLegacyEvent::fromUid(8);
 
@@ -558,7 +562,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getPlaceWithDetailsCanContainAddressOfOneVenue(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/EventsWithPlaces.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventsWithPlaces.csv');
         $plugin = $this->buildFrontEndAndPlugin();
         $subject = TestingLegacyEvent::fromUid(2);
 
@@ -573,7 +577,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getPlaceWithDetailsHasCityOfVenueOnlyOnce(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/EventsWithPlaces.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventsWithPlaces.csv');
         $plugin = $this->buildFrontEndAndPlugin();
         $subject = TestingLegacyEvent::fromUid(2);
 
@@ -587,7 +591,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getPlaceWithDetailsContainsHomepageLinkOfOnePlace(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/EventsWithPlaces.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventsWithPlaces.csv');
         $plugin = $this->buildFrontEndAndPlugin();
         $subject = TestingLegacyEvent::fromUid(2);
 
@@ -602,7 +606,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getPlaceWithDetailsContainsDirectionsOfOnePlace(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/EventsWithPlaces.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventsWithPlaces.csv');
         $plugin = $this->buildFrontEndAndPlugin();
         $subject = TestingLegacyEvent::fromUid(2);
 
@@ -616,7 +620,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getPlaceWithDetailsRawForEventWithoutVenuesReturnsEmptyString(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/EventsWithPlaces.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventsWithPlaces.csv');
         $subject = TestingLegacyEvent::fromUid(1);
 
         $result = $subject->getPlaceWithDetailsRaw();
@@ -629,7 +633,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getPlaceWithDetailsRawContainsTitleOfPlace(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/EventsWithPlaces.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventsWithPlaces.csv');
         $subject = TestingLegacyEvent::fromUid(2);
 
         $result = $subject->getPlaceWithDetailsRaw();
@@ -642,7 +646,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getPlaceWithDetailsRawSeparatesPlacesByNewline(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/EventsWithPlaces.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventsWithPlaces.csv');
         $subject = TestingLegacyEvent::fromUid(8);
 
         $result = $subject->getPlaceWithDetailsRaw();
@@ -655,7 +659,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getPlaceWithDetailsRawContainsAddressOfOnePlace(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/EventsWithPlaces.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventsWithPlaces.csv');
         $subject = TestingLegacyEvent::fromUid(2);
 
         $result = $subject->getPlaceWithDetailsRaw();
@@ -668,7 +672,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getPlaceWithDetailsRawForNonEmptyZipAndCityContainsZipAndCity(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/EventsWithPlaces.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventsWithPlaces.csv');
         $subject = TestingLegacyEvent::fromUid(2);
 
         $result = $subject->getPlaceWithDetailsRaw();
@@ -682,7 +686,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getPlaceWithDetailsRawContainsHomepageLinkOfOnePlace(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/EventsWithPlaces.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventsWithPlaces.csv');
         $subject = TestingLegacyEvent::fromUid(2);
 
         $result = $subject->getPlaceWithDetailsRaw();
@@ -695,7 +699,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getPlaceWithDetailsRawContainsDirectionsOfOnePlace(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/EventsWithPlaces.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventsWithPlaces.csv');
         $subject = TestingLegacyEvent::fromUid(2);
 
         $result = $subject->getPlaceWithDetailsRaw();
@@ -710,7 +714,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getPlaceShortForEventWithoutVenuesReturnsEmptyString(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/EventsWithPlaces.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventsWithPlaces.csv');
         $subject = TestingLegacyEvent::fromUid(1);
 
         $result = $subject->getPlaceShort();
@@ -723,7 +727,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getPlaceShortReturnsPlaceNameForOnePlace(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/EventsWithPlaces.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventsWithPlaces.csv');
         $subject = TestingLegacyEvent::fromUid(2);
 
         $result = $subject->getPlaceShort();
@@ -736,7 +740,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getPlaceShortReturnsPlaceNamesWithCommaForTwoPlaces(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/EventsWithPlaces.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventsWithPlaces.csv');
         $subject = TestingLegacyEvent::fromUid(8);
 
         $result = $subject->getPlaceShort();
@@ -751,7 +755,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getPlacesForEventWithNoPlacesReturnsEmptyList(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/EventsWithPlaces.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventsWithPlaces.csv');
         $subject = TestingLegacyEvent::fromUid(1);
 
         $result = $subject->getPlaces();
@@ -765,7 +769,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getPlacesForSeminarWithOnePlacesReturnsListWithPlace(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/EventsWithPlaces.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventsWithPlaces.csv');
         $subject = TestingLegacyEvent::fromUid(2);
 
         $result = $subject->getPlaces();
@@ -782,7 +786,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getImageWithoutImageReturnsNull(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventsWithImages.csv');
+        $this->importCSVDataSet(self::COMMON_FIXTURES_PATH . '/EventsWithImages.csv');
 
         $subject = new LegacyEvent(1);
 
@@ -794,7 +798,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getImageWithNotYetMigratedImageReturnsNull(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventsWithImages.csv');
+        $this->importCSVDataSet(self::COMMON_FIXTURES_PATH . '/EventsWithImages.csv');
 
         $subject = new LegacyEvent(4);
 
@@ -806,7 +810,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getImageWithPositiveImageCountWithoutFileReferenceReturnsNull(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventsWithImages.csv');
+        $this->importCSVDataSet(self::COMMON_FIXTURES_PATH . '/EventsWithImages.csv');
 
         $subject = new LegacyEvent(2);
 
@@ -818,7 +822,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getImageWithFileReferenceReturnsFileReference(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventsWithImages.csv');
+        $this->importCSVDataSet(self::COMMON_FIXTURES_PATH . '/EventsWithImages.csv');
 
         $subject = new LegacyEvent(3);
 
@@ -830,7 +834,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function getImageForDateForSingleEventWithFileReferenceReturnsFileReference(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/EventsWithImages.csv');
+        $this->importCSVDataSet(self::COMMON_FIXTURES_PATH . '/EventsWithImages.csv');
 
         $subject = new LegacyEvent(5);
 
@@ -842,7 +846,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function hasTimeForEventWithoutDateReturnsFalse(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/hasTime/SingleEventWithoutDate.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/hasTime/SingleEventWithoutDate.csv');
         $subject = new LegacyEvent(1);
 
         self::assertFalse($subject->hasTime());
@@ -853,7 +857,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function hasTimeForEventWithBeginAndEndDateReturnsTrue(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/hasTime/SingleEventWithBeginAndWithEndDate.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/hasTime/SingleEventWithBeginAndWithEndDate.csv');
         $subject = new LegacyEvent(1);
 
         self::assertTrue($subject->hasTime());
@@ -864,7 +868,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function hasTimeForEventWithBeginDateAndWithoutEndDateReturnsTrue(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/hasTime/SingleEventWithBeginAndWithoutEndDate.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/hasTime/SingleEventWithBeginAndWithoutEndDate.csv');
         $subject = new LegacyEvent(1);
 
         self::assertTrue($subject->hasTime());
@@ -875,7 +879,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function hasTimeForEventWithoutBeginDateAndWithEndDateReturnsFalse(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/hasTime/SingleEventWithoutBeginAndWithEndDate.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/hasTime/SingleEventWithoutBeginAndWithEndDate.csv');
         $subject = new LegacyEvent(1);
 
         self::assertFalse($subject->hasTime());
@@ -886,7 +890,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function hasTimeForEventWithOneTimeSlotReturnsFalse(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/hasTime/SingleEventWithOneTimeSlot.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/hasTime/SingleEventWithOneTimeSlot.csv');
         $subject = new LegacyEvent(1);
 
         self::assertFalse($subject->hasTime());
@@ -897,7 +901,7 @@ final class LegacyEventTest extends FunctionalTestCase
      */
     public function hasTimeForEventWithTwoTimeSlotsReturnsFalse(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Events/hasTime/SingleEventWithTwoTimeSlots.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/hasTime/SingleEventWithTwoTimeSlots.csv');
         $subject = new LegacyEvent(1);
 
         self::assertFalse($subject->hasTime());
