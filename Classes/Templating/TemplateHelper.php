@@ -1369,7 +1369,7 @@ abstract class TemplateHelper
             $conf['ATagParams'] = 'rel="nofollow"';
         }
 
-        return $this->cObj->typoLink($str, $conf);
+        return (string)$this->cObj->typoLink($str, $conf);
     }
 
     /**

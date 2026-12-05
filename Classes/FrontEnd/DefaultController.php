@@ -319,9 +319,7 @@ class DefaultController extends TemplateHelper
             );
         }
 
-        $redirectUrl = GeneralUtility::locationHeaderUrl(
-            $this->cObj->typoLink_URL($linkConfiguration),
-        );
+        $redirectUrl = GeneralUtility::locationHeaderUrl($this->cObj->typoLink_URL($linkConfiguration));
 
         // XXX We need to do this workaround of manually encoding brackets in
         // the URL due to a bug in the TYPO3 core:
@@ -332,7 +330,7 @@ class DefaultController extends TemplateHelper
             $redirectUrl,
         );
 
-        return $this->cObj->typoLink(
+        return (string)$this->cObj->typoLink(
             $label,
             [
                 'parameter' => $this->getConfValueInteger('loginPID'),
@@ -1025,7 +1023,7 @@ class DefaultController extends TemplateHelper
         $contentObjectRenderer = $this->cObj;
         \assert($contentObjectRenderer instanceof ContentObjectRenderer);
 
-        $result = $contentObjectRenderer->typoLink(
+        return (string)$contentObjectRenderer->typoLink(
             $label,
             [
                 'parameter' => (string)$this->getConfValueInteger('registerPID'),
@@ -1035,8 +1033,6 @@ class DefaultController extends TemplateHelper
                 ),
             ],
         );
-
-        return (string)$result;
     }
 
     /**
@@ -1832,7 +1828,8 @@ class DefaultController extends TemplateHelper
             $encodedName = \htmlspecialchars($organizer->getName(), ENT_QUOTES | ENT_HTML5);
             if ($organizer->hasHomepage()) {
                 \assert($this->cObj instanceof ContentObjectRenderer);
-                $organizerHtml = $this->cObj->typoLink($encodedName, ['parameter' => $organizer->getHomepage()]);
+                $organizerHtml =
+                    (string)$this->cObj->typoLink($encodedName, ['parameter' => $organizer->getHomepage()]);
             } else {
                 $organizerHtml = $encodedName;
             }
