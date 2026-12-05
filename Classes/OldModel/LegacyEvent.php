@@ -235,7 +235,7 @@ class LegacyEvent extends AbstractTimeSpan
             $encodedPlaceTitle = \htmlspecialchars((string)$place['title'], ENT_QUOTES | ENT_HTML5);
             $homepage = (string)($place['homepage'] ?? '');
             if ($contentObject instanceof ContentObjectRenderer && $homepage !== '') {
-                $placeTitleHtml = $contentObject->typoLink($encodedPlaceTitle, ['parameter' => $homepage]);
+                $placeTitleHtml = (string)$contentObject->typoLink($encodedPlaceTitle, ['parameter' => $homepage]);
             } else {
                 $placeTitleHtml = $encodedPlaceTitle;
             }
@@ -539,7 +539,7 @@ class LegacyEvent extends AbstractTimeSpan
             $encodedTitle = \htmlspecialchars($speaker->getTitle(), ENT_QUOTES | ENT_HTML5);
 
             if ($contentObject instanceof ContentObjectRenderer && $speaker->hasHomepage()) {
-                $result[] = $contentObject->typoLink($encodedTitle, ['parameter' => $speaker->getHomepage()]);
+                $result[] = (string)$contentObject->typoLink($encodedTitle, ['parameter' => $speaker->getHomepage()]);
             } else {
                 $result[] = $encodedTitle;
             }
@@ -1358,7 +1358,7 @@ class LegacyEvent extends AbstractTimeSpan
         $frontEndController = $GLOBALS['TSFE'] ?? null;
         $contentObject = $frontEndController instanceof TypoScriptFrontendController ? $frontEndController->cObj : null;
         if ($contentObject instanceof ContentObjectRenderer) {
-            $html = $contentObject->typoLink($encodedName, ['parameter' => $organizer->getHomepage()]);
+            $html = (string)$contentObject->typoLink($encodedName, ['parameter' => $organizer->getHomepage()]);
         } else {
             $html = $encodedName;
         }
