@@ -28,6 +28,7 @@ use OliverKlee\Seminars\ViewHelpers\RichTextViewHelper;
 use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Resource\FileReference;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Core\Utility\HttpUtility;
 use TYPO3\CMS\Core\Utility\MathUtility;
 use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
 
@@ -990,20 +991,95 @@ class DefaultController extends TemplateHelper
     }
 
     /**
+     * Creates an HTML link to the registration or login page.
+     *
+     * @param LegacyEvent $event the seminar to create the registration link for
+     *
+     * @return string the HTML tag, will be empty if the event needs no registration, nobody can register to this event
+     *     or the currently logged-in user is already registered to this event and the event does not allow multiple
+     *     registrations by one user
+     */
+    public function getRegistrationLink(LegacyEvent $event): string
+    {
+        if (!$event->needsRegistration() || !$this->registrationManager->canRegisterIfLoggedIn($event)) {
+            return '';
+        }
+
+        return $this->getLinkToRegistrationPage($event);
+    }
+
+    /**
+     * Creates an HTML link to either the registration page (if a user is logged in) or the login page (if no user is
+     * logged in).
+     *
+     * Before you can call this function, you should make sure that the link makes sense (ie. the seminar still has
+     * vacancies, the user has not registered for this seminar etc.).
+     *
+     * @param LegacyEvent $event a seminar for which we'll check if it is possible to register
+     *
+     * @return string HTML with the link
+     */
+    public function getLinkToRegistrationPage(LegacyEvent $event): string
+    {
+        $label = $this->getRegistrationLabel($event);
+        $contentObjectRenderer = $this->cObj;
+        \assert($contentObjectRenderer instanceof ContentObjectRenderer);
+
+        $result = $contentObjectRenderer->typoLink(
+            $label,
+            [
+                'parameter' => (string)$this->getConfValueInteger('registerPID'),
+                'additionalParams' => HttpUtility::buildQueryString(
+                    ['tx_seminars_eventregistration[event]' => $event->getUid()],
+                    '&',
+                ),
+            ],
+        );
+
+        return (string)$result;
+    }
+
+    /**
+     * Creates the label for the registration link.
+     *
+     * @param LegacyEvent $event a seminar to which the registration should relate
+     *
+     * @return string label for the registration link, will not be empty
+     */
+    private function getRegistrationLabel(LegacyEvent $event): string
+    {
+        if ($event->hasVacancies()) {
+            if ($event->hasDate()) {
+                $label = $this->translate('label_onlineRegistration');
+            } else {
+                $label = $this->translate('label_onlinePrebooking');
+            }
+        } elseif ($event->hasRegistrationQueue()) {
+            $label = \sprintf($this->translate('label_onlineRegistrationOnQueue'), '');
+        } else {
+            $label = $this->translate('label_onlineRegistration');
+        }
+
+        return $label;
+    }
+
+    /**
      * Fills in the matching marker for the link to the registration form or
      * hides the subpart if the registration is disabled.
      */
     private function setRegistrationMarker(): void
     {
-        if (!$this->isRegistrationEnabled() || $this->seminar->getPriceOnRequest()) {
+        $event = $this->seminar;
+        assert($event instanceof LegacyEvent);
+        if (!$this->isRegistrationEnabled() || $event->getPriceOnRequest()) {
             $this->hideSubparts('registration', 'field_wrapper');
             return;
         }
 
         $this->setMarker(
             'registration',
-            $this->registrationManager->canRegisterIfLoggedIn($this->seminar)
-                ? $this->registrationManager->getLinkToRegistrationPage($this, $this->seminar)
+            $this->registrationManager->canRegisterIfLoggedIn($event)
+                ? $this->getLinkToRegistrationPage($event)
                 : '',
         );
     }
@@ -1784,9 +1860,11 @@ class DefaultController extends TemplateHelper
      */
     private function setRegistrationLinkMarker(): void
     {
-        $registrationLink = $this->registrationManager->getRegistrationLink($this, $this->seminar);
+        $event = $this->seminar;
+        assert($event instanceof LegacyEvent);
+        $registrationLink = $this->getRegistrationLink($event);
 
-        if ($registrationLink === '' && !$this->registrationManager->registrationHasStarted($this->seminar)) {
+        if (($registrationLink === '') && !$this->registrationManager->registrationHasStarted($event)) {
             $registrationLink = sprintf(
                 $this->translate('message_registrationOpensOn'),
                 $this->seminar->getRegistrationBegin(),

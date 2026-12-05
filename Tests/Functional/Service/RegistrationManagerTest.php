@@ -12,7 +12,6 @@ use OliverKlee\Seminars\Domain\Model\Event\EventInterface;
 use OliverKlee\Seminars\Domain\Model\Registration\Registration;
 use OliverKlee\Seminars\Domain\Repository\Registration\RegistrationRepository;
 use OliverKlee\Seminars\Model\FrontEndUser;
-use OliverKlee\Seminars\OldModel\LegacyEvent;
 use OliverKlee\Seminars\OldModel\LegacyRegistration;
 use OliverKlee\Seminars\Service\RegistrationManager;
 use OliverKlee\Seminars\Tests\Functional\FrontEnd\Fixtures\TestingDefaultController;
@@ -139,11 +138,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
         $frontendController = $GLOBALS['TSFE'] ?? null;
         self::assertInstanceOf(TypoScriptFrontendController::class, $frontendController);
 
-        $defaultController = new TestingDefaultController();
-        $defaultController->setContentObjectRenderer($frontendController->cObj);
-        $defaultController->conf = ['registerPID' => '3'];
-
-        return $defaultController;
+        return new TestingDefaultController();
     }
 
     /**
@@ -315,173 +310,6 @@ final class RegistrationManagerTest extends FunctionalTestCase
         self::assertIsString($label);
         $emailBody = $this->extractTextBodyFromEmail($this->email);
         self::assertStringContainsString($label, $emailBody);
-    }
-
-    // Tests concerning getRegistrationLink
-
-    /**
-     * @test
-     */
-    public function getRegistrationLinkWithEventWithVacanciesReturnsLinkToRegistrationPage(): void
-    {
-        $plugin = $this->setUpFakeFrontEnd();
-
-        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/EventWithVacancies.csv');
-        $event = LegacyEvent::fromUid(1);
-        self::assertInstanceOf(LegacyEvent::class, $event);
-
-        $result = $this->subject->getRegistrationLink($plugin, $event);
-
-        self::assertStringContainsString('/registration', $result);
-    }
-
-    /**
-     * @test
-     */
-    public function getRegistrationLinkWithEventWithVacanciesReturnsLinkWithEventUid(): void
-    {
-        $plugin = $this->setUpFakeFrontEnd();
-
-        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/EventWithVacancies.csv');
-        $event = LegacyEvent::fromUid(1);
-        self::assertInstanceOf(LegacyEvent::class, $event);
-
-        $result = $this->subject->getRegistrationLink($plugin, $event);
-
-        self::assertStringContainsString('%5Bevent%5D=1', $result);
-    }
-
-    /**
-     * @test
-     */
-    public function getRegistrationLinkWithFullyBookedEventReturnsEmptyString(): void
-    {
-        $plugin = $this->setUpFakeFrontEnd();
-
-        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/FullyBookedEvent.csv');
-        $event = LegacyEvent::fromUid(1);
-        self::assertInstanceOf(LegacyEvent::class, $event);
-
-        $result = $this->subject->getRegistrationLink($plugin, $event);
-
-        self::assertSame('', $result);
-    }
-
-    /**
-     * @test
-     */
-    public function getRegistrationLinkWithEventWithUnlimitedVacanciesReturnsLinkWithEventUid(): void
-    {
-        $plugin = $this->setUpFakeFrontEnd();
-
-        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/EventWithUnlimitedVacancies.csv');
-        $event = LegacyEvent::fromUid(1);
-        self::assertInstanceOf(LegacyEvent::class, $event);
-
-        $result = $this->subject->getRegistrationLink($plugin, $event);
-
-        self::assertStringContainsString('%5Bevent%5D=1', $result);
-    }
-
-    /**
-     * @test
-     */
-    public function getRegistrationLinkWithFullyBookedEventWithQueueReturnsLinkWithEventUid(): void
-    {
-        $plugin = $this->setUpFakeFrontEnd();
-
-        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/FullyBookedEventWithQueue.csv');
-        $event = LegacyEvent::fromUid(1);
-        self::assertInstanceOf(LegacyEvent::class, $event);
-
-        $result = $this->subject->getRegistrationLink($plugin, $event);
-
-        self::assertStringContainsString('%5Bevent%5D=1', $result);
-    }
-
-    // Tests concerning getLinkToRegistrationPage
-
-    /**
-     * @test
-     */
-    public function getLinkToRegistrationPageCreatesLinkToRegistrationPageWithEventUid(): void
-    {
-        $plugin = $this->setUpFakeFrontEnd();
-        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/EventWithVacancies.csv');
-        $event = LegacyEvent::fromUid(1);
-        self::assertInstanceOf(LegacyEvent::class, $event);
-
-        $result = $this->subject->getLinkToRegistrationPage($plugin, $event);
-
-        self::assertStringContainsString('/registration', $result);
-        self::assertStringContainsString('%5Bevent%5D=1', $result);
-    }
-
-    /**
-     * @test
-     */
-    public function getLinkToRegistrationPageWithSeparateDetailsPageCreatesLinkToRegistrationPage(): void
-    {
-        $plugin = $this->setUpFakeFrontEnd();
-        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/EventWithVacanciesWithSeparateDetailsPage.csv');
-        $event = LegacyEvent::fromUid(1);
-        self::assertInstanceOf(LegacyEvent::class, $event);
-
-        $result = $this->subject->getLinkToRegistrationPage($plugin, $event);
-
-        self::assertStringContainsString('/registration', $result);
-        self::assertStringContainsString('%5Bevent%5D=1', $result);
-    }
-
-    /**
-     * @test
-     */
-    public function getLinkToRegistrationPageWithEventWithoutDateCreatesPrebookingLabel(): void
-    {
-        $plugin = $this->setUpFakeFrontEnd();
-        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/EventWithoutDate.csv');
-        $event = LegacyEvent::fromUid(1);
-        self::assertInstanceOf(LegacyEvent::class, $event);
-
-        $result = $this->subject->getLinkToRegistrationPage($plugin, $event);
-
-        $label = LocalizationUtility::translate('label_onlinePrebooking', 'seminars');
-        self::assertIsString($label);
-        self::assertStringContainsString($label, $result);
-    }
-
-    /**
-     * @test
-     */
-    public function getLinkToRegistrationPageWithFullyBookedWithoutDateCreatesRegistrationLabel(): void
-    {
-        $plugin = $this->setUpFakeFrontEnd();
-        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/FullyBookedEventWithoutDate.csv');
-        $event = LegacyEvent::fromUid(1);
-        self::assertInstanceOf(LegacyEvent::class, $event);
-
-        $result = $this->subject->getLinkToRegistrationPage($plugin, $event);
-
-        $label = LocalizationUtility::translate('label_onlineRegistration', 'seminars');
-        self::assertIsString($label);
-        self::assertStringContainsString($label, $result);
-    }
-
-    /**
-     * @test
-     */
-    public function getLinkToRegistrationPageWithFullyBookedWithQueueCreatesQueueLabel(): void
-    {
-        $plugin = $this->setUpFakeFrontEnd();
-        $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/FullyBookedEventWithQueue.csv');
-        $event = LegacyEvent::fromUid(1);
-        self::assertInstanceOf(LegacyEvent::class, $event);
-
-        $result = $this->subject->getLinkToRegistrationPage($plugin, $event);
-
-        $label = LocalizationUtility::translate('label_onlineRegistrationOnQueue', 'seminars');
-        self::assertIsString($label);
-        self::assertStringContainsString($label, $result);
     }
 
     // Tests concerning notifyAttendee
@@ -2475,7 +2303,8 @@ final class RegistrationManagerTest extends FunctionalTestCase
     {
         $this->configuration->setAsBoolean('automaticallyFillVacanciesOnUnregistration', true);
         $this->importCSVDataSet(
-            self::FIXTURES_PATH . '/removeRegistration/RegularRegistrationAndNonbindingReservationWithEventAndUsers.csv',
+            self::FIXTURES_PATH
+            . '/removeRegistration/RegularRegistrationAndNonbindingReservationWithEventAndUsers.csv',
         );
         $this->loginFrontEndUser(1);
         $registration = $this->registrationRepository->findByUid(1);

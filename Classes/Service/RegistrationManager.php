@@ -19,21 +19,17 @@ use OliverKlee\Seminars\Domain\Repository\FrontendUserRepository;
 use OliverKlee\Seminars\Domain\Repository\Registration\RegistrationRepository;
 use OliverKlee\Seminars\Email\EmailBuilder;
 use OliverKlee\Seminars\Email\SalutationBuilder;
-use OliverKlee\Seminars\FrontEnd\DefaultController;
 use OliverKlee\Seminars\Model\FrontEndUser as LegacyFrontEndUser;
 use OliverKlee\Seminars\Model\Place;
 use OliverKlee\Seminars\OldModel\LegacyEvent;
 use OliverKlee\Seminars\OldModel\LegacyOrganizer;
 use OliverKlee\Seminars\OldModel\LegacyRegistration;
-use OliverKlee\Seminars\Templating\TemplateHelper;
 use Pelago\Emogrifier\CssInliner;
 use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\SingletonInterface;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
-use TYPO3\CMS\Core\Utility\HttpUtility;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
-use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
 
 /**
  * This service checks and creates registrations for seminars.
@@ -138,82 +134,6 @@ class RegistrationManager implements SingletonInterface
         // A user can register either if the event allows multiple registrations
         // or the user isn't registered yet and isn't blocked either.
         return $event->allowsMultipleRegistrations() || !$this->isUserRegistered($event);
-    }
-
-    /**
-     * Creates an HTML link to the registration or login page.
-     *
-     * @param DefaultController $plugin the pi1 object with configuration data
-     * @param LegacyEvent $event the seminar to create the registration link for
-     *
-     * @return string the HTML tag, will be empty if the event needs no registration, nobody can register to this event
-     *     or the currently logged-in user is already registered to this event and the event does not allow multiple
-     *     registrations by one user
-     */
-    public function getRegistrationLink(DefaultController $plugin, LegacyEvent $event): string
-    {
-        if (!$event->needsRegistration() || !$this->canRegisterIfLoggedIn($event)) {
-            return '';
-        }
-
-        return $this->getLinkToRegistrationPage($plugin, $event);
-    }
-
-    /**
-     * Creates an HTML link to either the registration page (if a user is logged in) or the login page (if no user is
-     * logged in).
-     *
-     * Before you can call this function, you should make sure that the link makes sense (ie. the seminar still has
-     * vacancies, the user has not registered for this seminar etc.).
-     *
-     * @param LegacyEvent $event a seminar for which we'll check if it is possible to register
-     *
-     * @return string HTML with the link
-     */
-    public function getLinkToRegistrationPage(DefaultController $plugin, LegacyEvent $event): string
-    {
-        return $this->getContentObjectRendererFromPlugin($plugin)->typoLink(
-            $this->getRegistrationLabel($event),
-            [
-                'parameter' => (string)$plugin->getConfValueInteger('registerPID'),
-                'additionalParams' => HttpUtility::buildQueryString(
-                    ['tx_seminars_eventregistration[event]' => $event->getUid()],
-                    '&',
-                ),
-            ],
-        );
-    }
-
-    private function getContentObjectRendererFromPlugin(TemplateHelper $plugin): ContentObjectRenderer
-    {
-        $contentObject = $plugin->getContentObjectRenderer();
-        \assert($contentObject instanceof ContentObjectRenderer);
-
-        return $contentObject;
-    }
-
-    /**
-     * Creates the label for the registration link.
-     *
-     * @param LegacyEvent $event a seminar to which the registration should relate
-     *
-     * @return string label for the registration link, will not be empty
-     */
-    private function getRegistrationLabel(LegacyEvent $event): string
-    {
-        if ($event->hasVacancies()) {
-            if ($event->hasDate()) {
-                $label = $this->translate('label_onlineRegistration');
-            } else {
-                $label = $this->translate('label_onlinePrebooking');
-            }
-        } elseif ($event->hasRegistrationQueue()) {
-            $label = \sprintf($this->translate('label_onlineRegistrationOnQueue'), '');
-        } else {
-            $label = $this->translate('label_onlineRegistration');
-        }
-
-        return $label;
     }
 
     /**
