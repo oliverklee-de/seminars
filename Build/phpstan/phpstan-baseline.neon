@@ -206,11 +206,6 @@ parameters:
 			path: ../../Classes/FrontEnd/CategoryList.php
 
 		-
-			message: "#^Method OliverKlee\\\\Seminars\\\\FrontEnd\\\\CategoryList\\:\\:createLinkToListViewLimitedByCategory\\(\\) should return string but returns string\\|TYPO3\\\\CMS\\\\Frontend\\\\Typolink\\\\LinkResult\\.$#"
-			count: 1
-			path: ../../Classes/FrontEnd/CategoryList.php
-
-		-
 			message: "#^Cannot access property \\$currentRecord on TYPO3\\\\CMS\\\\Frontend\\\\ContentObject\\\\ContentObjectRenderer\\|null\\.$#"
 			count: 1
 			path: ../../Classes/FrontEnd/DefaultController.php
@@ -591,11 +586,6 @@ parameters:
 			path: ../../Classes/FrontEnd/DefaultController.php
 
 		-
-			message: "#^Method OliverKlee\\\\Seminars\\\\FrontEnd\\\\DefaultController\\:\\:getLoginLink\\(\\) should return string but returns string\\|TYPO3\\\\CMS\\\\Frontend\\\\Typolink\\\\LinkResult\\.$#"
-			count: 1
-			path: ../../Classes/FrontEnd/DefaultController.php
-
-		-
 			message: "#^Method OliverKlee\\\\Seminars\\\\FrontEnd\\\\DefaultController\\:\\:getToDate\\(\\) should return int but returns int\\|false\\.$#"
 			count: 1
 			path: ../../Classes/FrontEnd/DefaultController.php
@@ -846,11 +836,6 @@ parameters:
 			path: ../../Classes/OldModel/LegacyEvent.php
 
 		-
-			message: "#^Method OliverKlee\\\\Seminars\\\\OldModel\\\\LegacyEvent\\:\\:buildHtmlForOrganizerWithPossibleHomepageLink\\(\\) should return string but returns string\\|TYPO3\\\\CMS\\\\Frontend\\\\Typolink\\\\LinkResult\\.$#"
-			count: 1
-			path: ../../Classes/OldModel/LegacyEvent.php
-
-		-
 			message: "#^Method OliverKlee\\\\Seminars\\\\OldModel\\\\LegacyEvent\\:\\:getAssociationAsArray\\(\\) should return array\\<int, array\\<string, int\\|string\\>\\> but returns array\\<int, array\\<string, mixed\\>\\>\\.$#"
 			count: 1
 			path: ../../Classes/OldModel/LegacyEvent.php
@@ -924,11 +909,6 @@ parameters:
 			message: "#^Parameter \\#1 \\$string of function trim expects string, string\\|null given\\.$#"
 			count: 1
 			path: ../../Classes/OldModel/LegacyRegistration.php
-
-		-
-			message: "#^Method OliverKlee\\\\Seminars\\\\OldModel\\\\LegacySpeaker\\:\\:getLinkedTitle\\(\\) should return string but returns string\\|TYPO3\\\\CMS\\\\Frontend\\\\Typolink\\\\LinkResult\\.$#"
-			count: 1
-			path: ../../Classes/OldModel/LegacySpeaker.php
 
 		-
 			message: "#^Method OliverKlee\\\\Seminars\\\\OldModel\\\\LegacyTimeSlot\\:\\:getPlaceShort\\(\\) should return string but returns mixed\\.$#"
@@ -1037,11 +1017,6 @@ parameters:
 
 		-
 			message: "#^Method OliverKlee\\\\Seminars\\\\Templating\\\\TemplateHelper\\:\\:pi_linkTP\\(\\) has parameter \\$urlParameters with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: ../../Classes/Templating/TemplateHelper.php
-
-		-
-			message: "#^Method OliverKlee\\\\Seminars\\\\Templating\\\\TemplateHelper\\:\\:pi_linkTP\\(\\) should return string but returns string\\|TYPO3\\\\CMS\\\\Frontend\\\\Typolink\\\\LinkResult\\.$#"
 			count: 1
 			path: ../../Classes/Templating/TemplateHelper.php
 

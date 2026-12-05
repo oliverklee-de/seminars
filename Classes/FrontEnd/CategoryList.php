@@ -88,7 +88,7 @@ class CategoryList extends AbstractView
         }
         \assert($this->cObj instanceof ContentObjectRenderer);
 
-        return $this->cObj->typoLink(
+        return (string)$this->cObj->typoLink(
             $title,
             [
                 'parameter' => (string)$this->getConfValueInteger('listPID'),

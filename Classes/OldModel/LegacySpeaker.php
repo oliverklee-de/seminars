@@ -190,7 +190,7 @@ class LegacySpeaker extends AbstractModel
         $frontEndController = $GLOBALS['TSFE'] ?? null;
         $contentObject = $frontEndController instanceof TypoScriptFrontendController ? $frontEndController->cObj : null;
         if ($contentObject instanceof ContentObjectRenderer && $this->hasHomepage()) {
-            $result = $contentObject->typoLink($encodedTitle, ['parameter' => $this->getHomepage()]);
+            $result = (string)$contentObject->typoLink($encodedTitle, ['parameter' => $this->getHomepage()]);
         } else {
             $result = $encodedTitle;
         }
