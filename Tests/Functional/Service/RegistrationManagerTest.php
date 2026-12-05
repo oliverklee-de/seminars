@@ -14,7 +14,6 @@ use OliverKlee\Seminars\Domain\Repository\Registration\RegistrationRepository;
 use OliverKlee\Seminars\Model\FrontEndUser;
 use OliverKlee\Seminars\OldModel\LegacyRegistration;
 use OliverKlee\Seminars\Service\RegistrationManager;
-use OliverKlee\Seminars\Tests\Functional\FrontEnd\Fixtures\TestingDefaultController;
 use OliverKlee\Seminars\Tests\Unit\Traits\EmailTrait;
 use OliverKlee\Seminars\Tests\Unit\Traits\MakeInstanceTrait;
 use Symfony\Component\Mime\Part\DataPart;
@@ -27,7 +26,6 @@ use TYPO3\CMS\Core\Mail\MailMessage;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 use TYPO3\CMS\Frontend\Authentication\FrontendUserAuthentication;
-use TYPO3\CMS\Frontend\Controller\TypoScriptFrontendController;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 /**
@@ -131,14 +129,10 @@ final class RegistrationManagerTest extends FunctionalTestCase
         parent::tearDown();
     }
 
-    private function setUpFakeFrontEnd(): TestingDefaultController
+    private function setUpFakeFrontEnd(): void
     {
         $this->importCSVDataSet(self::SHARED_FIXTURES_PATH . '/RegistrationPage.csv');
         $this->testingFramework->createFakeFrontEnd(1);
-        $frontendController = $GLOBALS['TSFE'] ?? null;
-        self::assertInstanceOf(TypoScriptFrontendController::class, $frontendController);
-
-        return new TestingDefaultController();
     }
 
     /**
