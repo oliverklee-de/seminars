@@ -28,34 +28,6 @@ final class EventTest extends UnitTestCase
         $this->subject = new Event();
     }
 
-    // Tests regarding the begin date.
-
-    /**
-     * @test
-     */
-    public function getBeginDateAsUnixTimeStampWithoutBeginDateReturnsZero(): void
-    {
-        $this->subject->setData([]);
-
-        self::assertSame(
-            0,
-            $this->subject->getBeginDateAsUnixTimeStamp(),
-        );
-    }
-
-    /**
-     * @test
-     */
-    public function getBeginDateAsUnixTimeStampWithBeginDateReturnsBeginDate(): void
-    {
-        $this->subject->setData(['begin_date' => 42]);
-
-        self::assertSame(
-            42,
-            $this->subject->getBeginDateAsUnixTimeStamp(),
-        );
-    }
-
     ///////////////////////////////////
     // Tests regarding isEventDate().
     ///////////////////////////////////

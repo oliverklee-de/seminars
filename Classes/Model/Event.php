@@ -14,14 +14,6 @@ use OliverKlee\Seminars\Domain\Model\Event\EventInterface;
 class Event extends AbstractModel
 {
     /**
-     * @return int<0, max> our begin date as UNIX time-stamp, will be >= 0, 0 means "no begin date"
-     */
-    public function getBeginDateAsUnixTimeStamp(): int
-    {
-        return $this->getAsNonNegativeInteger('begin_date');
-    }
-
-    /**
      * Returns whether this event is a valid event date (i.e., a date with an associated topic).
      *
      * @return bool TRUE if this event is an event date, FALSE otherwise
