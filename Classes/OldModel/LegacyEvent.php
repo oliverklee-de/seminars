@@ -1020,41 +1020,6 @@ class LegacyEvent extends AbstractTimeSpan
     }
 
     /**
-     * Gets the number of vacancies for this seminar. If there are at least as
-     * many vacancies as configured as "showVacanciesThreshold" or this event
-     * has an unlimited number of vacancies, a localized string "enough" is
-     * returned instead. If there are no vacancies, a localized string
-     * "fully booked" is returned.
-     *
-     * If this seminar does not require a registration or has been canceled, an empty string is returned.
-     *
-     * @return string string showing the number of vacancies, may be empty
-     */
-    public function getVacanciesString(): string
-    {
-        if ($this->isCanceled() || !$this->needsRegistration() || $this->isRegistrationDeadlineOver()) {
-            return '';
-        }
-
-        if ($this->hasUnlimitedVacancies()) {
-            return $this->translate('message_enough');
-        }
-
-        $vacancies = $this->getVacancies();
-        $vacanciesThreshold = $this->getSharedConfiguration()->getAsNonNegativeInteger('showVacanciesThreshold');
-
-        if ($vacancies === 0) {
-            $result = $this->translate('message_fullyBooked');
-        } elseif ($vacancies >= $vacanciesThreshold) {
-            $result = $this->translate('message_enough');
-        } else {
-            $result = (string)$vacancies;
-        }
-
-        return $result;
-    }
-
-    /**
      * Checks whether this seminar still has vacancies (is not full yet).
      *
      * @return bool true if the seminar has vacancies, false if it is full

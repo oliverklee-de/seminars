@@ -996,11 +996,46 @@ class DefaultController extends TemplateHelper
     }
 
     /**
+     * Creates a string showing the number of vacancies for an event.
+     *
+     * @param LegacyEvent $event the event to create the vacancies string for
+     *
+     * @return string the number of vacancies, may be empty
+     */
+    public function createVacanciesString(LegacyEvent $event): string
+    {
+        if ($event->isCanceled() || !$event->needsRegistration() || $event->isRegistrationDeadlineOver()) {
+            return '';
+        }
+
+        if ($event->hasUnlimitedVacancies()) {
+            return $this->translate('message_enough');
+        }
+
+        $vacancies = $event->getVacancies();
+        $vacanciesThreshold = $this->configurationRegistry
+            ->getByNamespace('plugin.tx_seminars')
+            ->getAsNonNegativeInteger('showVacanciesThreshold');
+
+        if ($vacancies === 0) {
+            $result = $this->translate('message_fullyBooked');
+        } elseif ($vacancies >= $vacanciesThreshold) {
+            $result = $this->translate('message_enough');
+        } else {
+            $result = (string)$vacancies;
+        }
+
+        return $result;
+    }
+
+    /**
      * Fills in the matching marker for the vacancies or hides the subpart no registration is possible.
      */
     private function setVacanciesMarker(): void
     {
-        $vacancies = $this->seminar->getVacanciesString();
+        $legacyEvent = $this->seminar;
+        assert($legacyEvent instanceof LegacyEvent);
+        $vacancies = $this->createVacanciesString($legacyEvent);
         if ($vacancies !== '') {
             $this->setMarker('vacancies', $vacancies);
         } else {
@@ -1433,26 +1468,27 @@ class DefaultController extends TemplateHelper
     {
         $result = '';
 
-        \assert($this->seminar instanceof LegacyEvent);
-        $eventUid = $this->seminar->getUid();
+        $legacyEvent = $this->seminar;
+        assert($legacyEvent instanceof LegacyEvent);
+        $eventUid = $legacyEvent->getUid();
         if ($eventUid > 0) {
             $event = $this->eventMapper->find($eventUid);
 
             $cssClasses = [];
 
             $cssClasses[] = ($rowCounter % 2) ? 'listrow-odd' : 'listrow-even';
-            if ($this->seminar->isCanceled()) {
+            if ($legacyEvent->isCanceled()) {
                 $cssClasses[] = $this->pi_getClassName('canceled');
             }
             $completeClass = implode(' ', $cssClasses);
 
             $this->setMarker('class_itemrow', $completeClass);
 
-            $image = $this->seminar->getImage();
+            $image = $legacyEvent->getImage();
             if ($image instanceof FileReference) {
                 $imageConfiguration = [
-                    'altText' => $this->seminar->getTitle(),
-                    'titleText' => $this->seminar->getTitle(),
+                    'altText' => $legacyEvent->getTitle(),
+                    'titleText' => $legacyEvent->getTitle(),
                     'file' => $image->getPublicUrl(),
                     'file.' => [
                         'width' => $this->getConfValueInteger('seminarImageListViewWidth') . 'c',
@@ -1466,7 +1502,7 @@ class DefaultController extends TemplateHelper
             $this->setMarker('image', $image);
 
             $listOfCategories = GeneralUtility::makeInstance(CategoryList::class, $this->conf, $this->cObj)
-                ->createCategoryList($this->seminar->getCategories());
+                ->createCategoryList($legacyEvent->getCategories());
 
             if (
                 $listOfCategories === $this->previousCategory
@@ -1478,38 +1514,38 @@ class DefaultController extends TemplateHelper
             }
             $this->setMarker('category', $listOfCategories);
 
-            $this->setMarker('title_link', $this->createSingleViewLink($event, $this->seminar->getTitle()));
-            $this->setMarker('subtitle', \htmlspecialchars($this->seminar->getSubtitle(), ENT_QUOTES | ENT_HTML5));
-            $this->setMarker('uid', $this->seminar->getUid());
-            $this->setMarker('event_type', \htmlspecialchars($this->seminar->getEventType(), ENT_QUOTES | ENT_HTML5));
+            $this->setMarker('title_link', $this->createSingleViewLink($event, $legacyEvent->getTitle()));
+            $this->setMarker('subtitle', \htmlspecialchars($legacyEvent->getSubtitle(), ENT_QUOTES | ENT_HTML5));
+            $this->setMarker('uid', $legacyEvent->getUid());
+            $this->setMarker('event_type', \htmlspecialchars($legacyEvent->getEventType(), ENT_QUOTES | ENT_HTML5));
             $this->setMarker(
                 'accreditation_number',
-                \htmlspecialchars($this->seminar->getAccreditationNumber(), ENT_QUOTES | ENT_HTML5),
+                \htmlspecialchars($legacyEvent->getAccreditationNumber(), ENT_QUOTES | ENT_HTML5),
             );
-            $this->setMarker('credit_points', $this->seminar->getCreditPoints());
+            $this->setMarker('credit_points', $legacyEvent->getCreditPoints());
             $this->setMarker('teaser', $this->createSingleViewLink($event, $event->getTeaser()));
-            $this->setMarker('speakers', $this->seminar->getSpeakersShort());
+            $this->setMarker('speakers', $legacyEvent->getSpeakersShort());
 
             if ($whatToDisplay === 'other_dates') {
-                $dateToShow = $this->createSingleViewLink($event, $this->seminar->getDate(), false);
+                $dateToShow = $this->createSingleViewLink($event, $legacyEvent->getDate(), false);
             } else {
-                $dateToShow = $this->seminar->getDate();
+                $dateToShow = $legacyEvent->getDate();
             }
             $this->setMarker('date', $dateToShow);
-            $this->setMarker('time', $this->seminar->getTime());
+            $this->setMarker('time', $legacyEvent->getTime());
 
-            $this->setMarker('place', \htmlspecialchars($this->seminar->getPlaceShort(), ENT_QUOTES | ENT_HTML5));
-            $this->setMarker('city', \htmlspecialchars($this->seminar->getCities(), ENT_QUOTES | ENT_HTML5));
-            $this->setMarker('price_regular', $this->seminar->getCurrentPriceRegular());
-            $this->setMarker('price_special', $this->seminar->getCurrentPriceSpecial());
-            $this->setMarker('organizers', $this->seminar->getOrganizers($this));
+            $this->setMarker('place', \htmlspecialchars($legacyEvent->getPlaceShort(), ENT_QUOTES | ENT_HTML5));
+            $this->setMarker('city', \htmlspecialchars($legacyEvent->getCities(), ENT_QUOTES | ENT_HTML5));
+            $this->setMarker('price_regular', $legacyEvent->getCurrentPriceRegular());
+            $this->setMarker('price_special', $legacyEvent->getCurrentPriceSpecial());
+            $this->setMarker('organizers', $legacyEvent->getOrganizers());
             $this->setMarker(
                 'target_groups',
-                \htmlspecialchars($this->seminar->getTargetGroupNames(), ENT_QUOTES | ENT_HTML5),
+                \htmlspecialchars($legacyEvent->getTargetGroupNames(), ENT_QUOTES | ENT_HTML5),
             );
             $this->setMarker('attached_files', $this->getAttachedFilesListMarkerContent());
-            $this->setMarker('vacancies', $this->seminar->getVacanciesString());
-            $this->setMarker('class_listvacancies', $this->getVacanciesClasses($this->seminar));
+            $this->setMarker('vacancies', $this->createVacanciesString($legacyEvent));
+            $this->setMarker('class_listvacancies', $this->getVacanciesClasses($legacyEvent));
             $this->setRegistrationLinkMarker();
 
             $this->getListViewHookProvider()->executeHook('modifyListRow', $this);
