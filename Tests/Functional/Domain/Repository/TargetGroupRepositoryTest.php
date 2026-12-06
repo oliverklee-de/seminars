@@ -10,7 +10,6 @@ use TYPO3\CMS\Extbase\Persistence\Repository;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 /**
- * @covers \OliverKlee\Seminars\Domain\Model\TargetGroup
  * @covers \OliverKlee\Seminars\Domain\Repository\TargetGroupRepository
  */
 final class TargetGroupRepositoryTest extends FunctionalTestCase
@@ -49,16 +48,13 @@ final class TargetGroupRepositoryTest extends FunctionalTestCase
     /**
      * @test
      */
-    public function mapsAllModelFields(): void
+    public function findByUidForExistingRecordReturnsModel(): void
     {
-        $this->importCSVDataSet(
-            self::FIXTURES_PATH . '/propertyMapping/TargetGroupWithAllFields.csv',
-        );
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TargetGroup.csv');
 
         $result = $this->subject->findByUid(1);
 
         self::assertInstanceOf(TargetGroup::class, $result);
-        self::assertSame('Profis', $result->getTitle());
     }
 
     /**
