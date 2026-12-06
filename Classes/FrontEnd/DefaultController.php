@@ -998,21 +998,22 @@ class DefaultController extends TemplateHelper
     /**
      * Creates a string showing the number of vacancies for an event.
      *
-     * @param LegacyEvent $event the event to create the vacancies string for
+     * @param LegacyEvent $legacyEvent the event to create the vacancies string for
      *
      * @return string the number of vacancies, may be empty
      */
-    public function createVacanciesString(LegacyEvent $event): string
+    public function createVacanciesString(LegacyEvent $legacyEvent): string
     {
-        if ($event->isCanceled() || !$event->needsRegistration() || $event->isRegistrationDeadlineOver()) {
+        if ($legacyEvent->isCanceled() || !$legacyEvent->needsRegistration()
+            || $legacyEvent->isRegistrationDeadlineOver()) {
             return '';
         }
 
-        if ($event->hasUnlimitedVacancies()) {
+        if ($legacyEvent->hasUnlimitedVacancies()) {
             return $this->translate('message_enough');
         }
 
-        $vacancies = $event->getVacancies();
+        $vacancies = $legacyEvent->getVacancies();
         $vacanciesThreshold = $this->configurationRegistry
             ->getByNamespace('plugin.tx_seminars')
             ->getAsNonNegativeInteger('showVacanciesThreshold');
