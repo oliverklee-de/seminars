@@ -15,21 +15,16 @@ class Registration extends AbstractModel
 {
     public function getFrontEndUser(): ?FrontEndUser
     {
-        /** @var FrontEndUser|null $user */
         $user = $this->getAsModel('user');
+        assert(($user instanceof FrontEndUser) || ($user === null));
 
         return $user;
     }
 
-    public function setFrontEndUser(FrontEndUser $user): void
-    {
-        $this->set('user', $user);
-    }
-
     public function getEvent(): Event
     {
-        /** @var Event $event */
         $event = $this->getAsModel('seminar');
+        assert($event instanceof Event);
 
         return $event;
     }

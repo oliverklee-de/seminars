@@ -66,10 +66,10 @@ final class RegistrationTest extends FunctionalTestCase
     /**
      * @test
      */
-    public function setFrontEndUserSetsFrontEndUser(): void
+    public function getFrontEndUserReturnsFrontEndUser(): void
     {
         $frontEndUser = new FrontEndUser();
-        $this->subject->setFrontEndUser($frontEndUser);
+        $this->subject->setData(['user' => $frontEndUser]);
 
         self::assertSame($frontEndUser, $this->subject->getFrontEndUser());
     }
