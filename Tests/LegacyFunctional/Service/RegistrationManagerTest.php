@@ -8,6 +8,7 @@ use OliverKlee\Oelib\Configuration\ConfigurationRegistry;
 use OliverKlee\Oelib\Configuration\DummyConfiguration;
 use OliverKlee\Oelib\Templating\TemplateRegistry;
 use OliverKlee\Oelib\Testing\TestingFramework;
+use OliverKlee\Seminars\Csv\LegacyCsvRenderer;
 use OliverKlee\Seminars\Domain\Model\Event\EventInterface;
 use OliverKlee\Seminars\Domain\Repository\Event\EventRepository;
 use OliverKlee\Seminars\Domain\Repository\FrontendUserRepository;
@@ -81,6 +82,8 @@ final class RegistrationManagerTest extends FunctionalTestCase
 
     private EmailService $emailService;
 
+    private LegacyCsvRenderer $legacyCsvRenderer;
+
     /**
      * @var positive-int
      */
@@ -119,6 +122,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
         $this->configurationRegistry = $this->get(ConfigurationRegistry::class);
         $this->salutationBuilder = $this->get(SalutationBuilder::class);
         $this->emailService = $this->get(EmailService::class);
+        $this->legacyCsvRenderer = $this->get(LegacyCsvRenderer::class);
 
         $now = new \DateTimeImmutable('2018-04-26 12:42:23');
         $this->context->setAspect('date', new DateTimeAspect($now));
@@ -581,6 +585,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
                     $this->configurationRegistry,
                     $this->salutationBuilder,
                     $this->emailService,
+                    $this->legacyCsvRenderer,
                 ],
             )
             ->getMock();
@@ -620,6 +625,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
                     $this->configurationRegistry,
                     $this->salutationBuilder,
                     $this->emailService,
+                    $this->legacyCsvRenderer,
                 ],
             )
             ->onlyMethods(['getUnregistrationNotice'])->getMock();
@@ -654,6 +660,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
                     $this->configurationRegistry,
                     $this->salutationBuilder,
                     $this->emailService,
+                    $this->legacyCsvRenderer,
                 ],
             )
             ->onlyMethods(['getUnregistrationNotice'])->getMock();
@@ -695,6 +702,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
                     $this->configurationRegistry,
                     $this->salutationBuilder,
                     $this->emailService,
+                    $this->legacyCsvRenderer,
                 ],
             )
             ->onlyMethods(['getUnregistrationNotice'])->getMock();
@@ -744,6 +752,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
                     $this->configurationRegistry,
                     $this->salutationBuilder,
                     $this->emailService,
+                    $this->legacyCsvRenderer,
                 ],
             )
             ->onlyMethods(['getUnregistrationNotice'])->getMock();
