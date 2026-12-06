@@ -20,6 +20,7 @@ use OliverKlee\Seminars\Middleware\ResponseHeadersModifier;
 use OliverKlee\Seminars\Model\Event;
 use OliverKlee\Seminars\OldModel\LegacyEvent;
 use OliverKlee\Seminars\OldModel\LegacyOrganizer;
+use OliverKlee\Seminars\OldModel\LegacySpeaker;
 use OliverKlee\Seminars\Seo\SingleViewPageTitleProvider;
 use OliverKlee\Seminars\Service\RegistrationManager;
 use OliverKlee\Seminars\Service\SingleViewLinkBuilder;
@@ -703,10 +704,46 @@ class DefaultController extends TemplateHelper
             throw new \InvalidArgumentException('The given speaker type is not valid.', 1333293083);
         }
 
+        $legacyEvent = $this->seminar;
+        assert($legacyEvent instanceof LegacyEvent);
         $speakerContent = $this->getConfValueBoolean('showSpeakerDetails', 's_template_special')
-            ? $this->seminar->getSpeakersWithDetails($this, $speakerType)
+            ? $this->renderSpeakersWithDetails($legacyEvent, $speakerType)
             : $this->seminar->getSpeakersShort($speakerType);
         $this->setMarker($speakerType, $speakerContent);
+    }
+
+    /**
+     * Renders our speaker (or speakers), complete as RTE'ed HTML with details and links.
+     *
+     * As speakers can be related to this event as speakers, partners, tutors or
+     * leaders, the type relation can be specified. The default is "speakers".
+     *
+     * @param 'speakers'|'tutors'|'leaders'|'partners' $speakerType
+     */
+    public function renderSpeakersWithDetails(LegacyEvent $legacyEvent, string $speakerType = 'speakers'): string
+    {
+        if (!$legacyEvent->hasSpeakersOfType($speakerType)) {
+            return '';
+        }
+
+        $result = [];
+
+        foreach ($legacyEvent->getSpeakerBag($speakerType) as $speaker) {
+            assert($speaker instanceof LegacySpeaker);
+            $name = $speaker->getLinkedTitle();
+            if ($speaker->hasOrganization()) {
+                $name .= ', ' . \htmlspecialchars($speaker->getOrganization(), ENT_QUOTES | ENT_HTML5);
+            }
+            $this->setMarker('speaker_item_title', $name);
+            $this->setMarker(
+                'speaker_item_description',
+                $speaker->hasDescription() ? $speaker->getDescription() : '',
+            );
+            $this->setMarker('speaker_image', '');
+            $result[] = $this->getSubpart('SPEAKER_LIST_ITEM');
+        }
+
+        return \implode("\n", $result);
     }
 
     /**

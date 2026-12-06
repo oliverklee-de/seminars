@@ -453,6 +453,56 @@ final class DefaultControllerTest extends FunctionalTestCase
         );
     }
 
+    // Tests concerning renderSpeakersWithDetails
+
+    /**
+     * @test
+     */
+    public function renderSpeakersWithDetailsWithNoSpeakersReturnsAnEmptyString(): void
+    {
+        $this->subject->createSeminar($this->seminarUid);
+        $legacyEvent = LegacyEvent::fromUid($this->seminarUid);
+        self::assertInstanceOf(LegacyEvent::class, $legacyEvent);
+
+        $result = $this->subject->renderSpeakersWithDetails($legacyEvent);
+
+        self::assertSame('', $result);
+    }
+
+    /**
+     * @test
+     */
+    public function renderSpeakersWithDetailsForSpeakerRendersSpeakerDetails(): void
+    {
+        $speakerUid = $this->testingFramework->createRecord(
+            'tx_seminars_speakers',
+            [
+                'title' => 'John Doe',
+                'organization' => 'Example organization',
+                'description' => 'Example description',
+            ],
+        );
+        $this->testingFramework->createRelation(
+            'tx_seminars_seminars_speakers_mm',
+            $this->seminarUid,
+            $speakerUid,
+        );
+        $this->testingFramework->changeRecord(
+            'tx_seminars_seminars',
+            $this->seminarUid,
+            ['speakers' => '1'],
+        );
+        $this->subject->createSeminar($this->seminarUid);
+        $legacyEvent = LegacyEvent::fromUid($this->seminarUid);
+        self::assertInstanceOf(LegacyEvent::class, $legacyEvent);
+
+        $result = $this->subject->renderSpeakersWithDetails($legacyEvent);
+
+        self::assertStringContainsString('John Doe', $result);
+        self::assertStringContainsString('Example organization', $result);
+        self::assertStringContainsString('Example description', $result);
+    }
+
     // Tests concerning the single view
 
     /**
