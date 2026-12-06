@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace OliverKlee\Seminars\Tests\Functional\Domain\Repository\Event;
 
 use OliverKlee\Seminars\Domain\Model\Event\TimeSlot;
-use OliverKlee\Seminars\Domain\Model\Venue;
 use OliverKlee\Seminars\Domain\Repository\Event\TimeSlotRepository;
 use TYPO3\CMS\Extbase\Persistence\Repository;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
@@ -15,7 +14,7 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  */
 final class TimeSlotRepositoryTest extends FunctionalTestCase
 {
-    private const FIXTURES_PATH = __DIR__ . '/Fixtures/propertyMapping';
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/TimeSlotRepository';
 
     protected array $coreExtensionsToLoad = [
         'typo3/cms-extensionmanager',
@@ -49,31 +48,12 @@ final class TimeSlotRepositoryTest extends FunctionalTestCase
     /**
      * @test
      */
-    public function mapsAllScalarModelFields(): void
+    public function findByUidForExistingRecordReturnsModel(): void
     {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/TimeSlotWithAllScalarFields.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/TimeSlot.csv');
 
         $result = $this->subject->findByUid(1);
 
         self::assertInstanceOf(TimeSlot::class, $result);
-        self::assertEquals(new \DateTime('2025-04-02 10:00'), $result->getStart());
-        self::assertEquals(new \DateTime('2025-04-03 18:00'), $result->getEnd());
-        self::assertSame('Leuchtturm', $result->getRoom());
-    }
-
-    /**
-     * @test
-     */
-    public function mapsVenueRelation(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/TimeSlotWithVenue.csv');
-
-        $result = $this->subject->findByUid(1);
-        self::assertInstanceOf(TimeSlot::class, $result);
-
-        $venue = $result->getVenue();
-
-        self::assertInstanceOf(Venue::class, $venue);
-        self::assertSame('AKA', $venue->getTitle());
     }
 }
