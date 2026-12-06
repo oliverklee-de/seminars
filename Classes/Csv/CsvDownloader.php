@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace OliverKlee\Seminars\Csv;
 
 use OliverKlee\Seminars\Middleware\ResponseHeadersModifier;
-use OliverKlee\Seminars\OldModel\LegacyEvent;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
@@ -49,29 +48,6 @@ class CsvDownloader
         $listView->setPageUid($pageUid);
 
         $this->setContentTypeForRegistrationLists();
-
-        return $listView->render();
-    }
-
-    /**
-     * Creates a CSV list of registrations for the event with the UID given in
-     * $eventUid, including a heading line.
-     *
-     * This function does not do any access checks.
-     *
-     * @param int<0, max> $eventUid UID of the event for which the registration list should be created, must be > 0
-     *
-     * @return string CSV list of registrations for the given seminar or an
-     *                empty string if there is not event with the provided UID
-     */
-    public function createListOfRegistrations(int $eventUid): string
-    {
-        if (LegacyEvent::fromUid($eventUid, true) === null) {
-            return '';
-        }
-
-        $listView = GeneralUtility::makeInstance(DownloadRegistrationListView::class);
-        $listView->setEventUid($eventUid);
 
         return $listView->render();
     }
