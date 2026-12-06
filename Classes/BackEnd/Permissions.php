@@ -22,8 +22,6 @@ class Permissions implements SingletonInterface
 
     private bool $readAccessToRegistrations;
 
-    private bool $readAccessToFrontEndUsers;
-
     private bool $writeAccessToEvents;
 
     private bool $writeAccessToRegistrations;
@@ -41,7 +39,6 @@ class Permissions implements SingletonInterface
         $this->admin = $user->isAdmin();
         $this->readAccessToEvents = $user->check('tables_select', self::EVENTS_TABLE_NAME);
         $this->readAccessToRegistrations = $user->check('tables_select', self::REGISTRATIONS_TABLE_NAME);
-        $this->readAccessToFrontEndUsers = $user->check('tables_select', self::USERS_TABLE_NAME);
         $this->writeAccessToEvents = $user->check('tables_modify', self::EVENTS_TABLE_NAME);
         $this->writeAccessToRegistrations = $user->check('tables_modify', self::REGISTRATIONS_TABLE_NAME);
         $this->writeAccessToFrontEndUsers = $user->check('tables_modify', self::USERS_TABLE_NAME);
@@ -60,11 +57,6 @@ class Permissions implements SingletonInterface
     public function hasReadAccessToRegistrations(): bool
     {
         return $this->readAccessToRegistrations;
-    }
-
-    public function hasReadAccessToFrontEndUsers(): bool
-    {
-        return $this->readAccessToFrontEndUsers;
     }
 
     public function hasWriteAccessToEvents(): bool

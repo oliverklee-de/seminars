@@ -61,7 +61,6 @@ final class PermissionsTest extends UnitTestCase
             [
                 ['tables_select', self::EVENTS_TABLE_NAME, false],
                 ['tables_select', self::REGISTRATIONS_TABLE_NAME, false],
-                ['tables_select', self::USERS_TABLE_NAME, false],
                 ['tables_modify', self::EVENTS_TABLE_NAME, false],
                 ['tables_modify', self::REGISTRATIONS_TABLE_NAME, false],
                 ['tables_modify', self::USERS_TABLE_NAME, false],
@@ -82,7 +81,6 @@ final class PermissionsTest extends UnitTestCase
             [
                 ['tables_select', self::EVENTS_TABLE_NAME, true],
                 ['tables_select', self::REGISTRATIONS_TABLE_NAME, false],
-                ['tables_select', self::USERS_TABLE_NAME, false],
                 ['tables_modify', self::EVENTS_TABLE_NAME, false],
                 ['tables_modify', self::REGISTRATIONS_TABLE_NAME, false],
                 ['tables_modify', self::USERS_TABLE_NAME, false],
@@ -103,7 +101,6 @@ final class PermissionsTest extends UnitTestCase
             [
                 ['tables_select', self::EVENTS_TABLE_NAME, false],
                 ['tables_select', self::REGISTRATIONS_TABLE_NAME, false],
-                ['tables_select', self::USERS_TABLE_NAME, false],
                 ['tables_modify', self::EVENTS_TABLE_NAME, false],
                 ['tables_modify', self::REGISTRATIONS_TABLE_NAME, false],
                 ['tables_modify', self::USERS_TABLE_NAME, false],
@@ -124,7 +121,6 @@ final class PermissionsTest extends UnitTestCase
             [
                 ['tables_select', self::EVENTS_TABLE_NAME, false],
                 ['tables_select', self::REGISTRATIONS_TABLE_NAME, true],
-                ['tables_select', self::USERS_TABLE_NAME, false],
                 ['tables_modify', self::EVENTS_TABLE_NAME, false],
                 ['tables_modify', self::REGISTRATIONS_TABLE_NAME, false],
                 ['tables_modify', self::USERS_TABLE_NAME, false],
@@ -138,48 +134,6 @@ final class PermissionsTest extends UnitTestCase
     /**
      * @test
      */
-    public function hasReadAccessToFrontEndUsersForNoAccessReturnsFalse(): void
-    {
-        $this->backendUserMock->method('isAdmin')->willReturn(false);
-        $this->backendUserMock->method('check')->willReturnMap(
-            [
-                ['tables_select', self::EVENTS_TABLE_NAME, false],
-                ['tables_select', self::REGISTRATIONS_TABLE_NAME, false],
-                ['tables_select', self::USERS_TABLE_NAME, false],
-                ['tables_modify', self::EVENTS_TABLE_NAME, false],
-                ['tables_modify', self::REGISTRATIONS_TABLE_NAME, false],
-                ['tables_modify', self::USERS_TABLE_NAME, false],
-            ],
-        );
-        $subject = new Permissions();
-
-        self::assertFalse($subject->hasReadAccessToFrontEndUsers());
-    }
-
-    /**
-     * @test
-     */
-    public function hasReadAccessToFrontEndUsersForAccessReturnsTrue(): void
-    {
-        $this->backendUserMock->method('isAdmin')->willReturn(false);
-        $this->backendUserMock->method('check')->willReturnMap(
-            [
-                ['tables_select', self::EVENTS_TABLE_NAME, false],
-                ['tables_select', self::REGISTRATIONS_TABLE_NAME, false],
-                ['tables_select', self::USERS_TABLE_NAME, true],
-                ['tables_modify', self::EVENTS_TABLE_NAME, false],
-                ['tables_modify', self::REGISTRATIONS_TABLE_NAME, false],
-                ['tables_modify', self::USERS_TABLE_NAME, false],
-            ],
-        );
-        $subject = new Permissions();
-
-        self::assertTrue($subject->hasReadAccessToFrontEndUsers());
-    }
-
-    /**
-     * @test
-     */
     public function hasWriteAccessToEventsForNoAccessReturnsFalse(): void
     {
         $this->backendUserMock->method('isAdmin')->willReturn(false);
@@ -187,7 +141,6 @@ final class PermissionsTest extends UnitTestCase
             [
                 ['tables_select', self::EVENTS_TABLE_NAME, false],
                 ['tables_select', self::REGISTRATIONS_TABLE_NAME, false],
-                ['tables_select', self::USERS_TABLE_NAME, false],
                 ['tables_modify', self::EVENTS_TABLE_NAME, false],
                 ['tables_modify', self::REGISTRATIONS_TABLE_NAME, false],
                 ['tables_modify', self::USERS_TABLE_NAME, false],
@@ -208,7 +161,6 @@ final class PermissionsTest extends UnitTestCase
             [
                 ['tables_select', self::EVENTS_TABLE_NAME, false],
                 ['tables_select', self::REGISTRATIONS_TABLE_NAME, false],
-                ['tables_select', self::USERS_TABLE_NAME, false],
                 ['tables_modify', self::EVENTS_TABLE_NAME, true],
                 ['tables_modify', self::REGISTRATIONS_TABLE_NAME, false],
                 ['tables_modify', self::USERS_TABLE_NAME, false],
@@ -229,7 +181,6 @@ final class PermissionsTest extends UnitTestCase
             [
                 ['tables_select', self::EVENTS_TABLE_NAME, false],
                 ['tables_select', self::REGISTRATIONS_TABLE_NAME, false],
-                ['tables_select', self::USERS_TABLE_NAME, false],
                 ['tables_modify', self::EVENTS_TABLE_NAME, false],
                 ['tables_modify', self::REGISTRATIONS_TABLE_NAME, false],
                 ['tables_modify', self::USERS_TABLE_NAME, false],
@@ -250,7 +201,6 @@ final class PermissionsTest extends UnitTestCase
             [
                 ['tables_select', self::EVENTS_TABLE_NAME, false],
                 ['tables_select', self::REGISTRATIONS_TABLE_NAME, false],
-                ['tables_select', self::USERS_TABLE_NAME, false],
                 ['tables_modify', self::EVENTS_TABLE_NAME, false],
                 ['tables_modify', self::REGISTRATIONS_TABLE_NAME, true],
                 ['tables_modify', self::USERS_TABLE_NAME, false],
@@ -271,7 +221,6 @@ final class PermissionsTest extends UnitTestCase
             [
                 ['tables_select', self::EVENTS_TABLE_NAME, false],
                 ['tables_select', self::REGISTRATIONS_TABLE_NAME, false],
-                ['tables_select', self::USERS_TABLE_NAME, false],
                 ['tables_modify', self::EVENTS_TABLE_NAME, false],
                 ['tables_modify', self::REGISTRATIONS_TABLE_NAME, false],
                 ['tables_modify', self::USERS_TABLE_NAME, false],
@@ -292,7 +241,6 @@ final class PermissionsTest extends UnitTestCase
             [
                 ['tables_select', self::EVENTS_TABLE_NAME, false],
                 ['tables_select', self::REGISTRATIONS_TABLE_NAME, false],
-                ['tables_select', self::USERS_TABLE_NAME, true],
                 ['tables_modify', self::EVENTS_TABLE_NAME, false],
                 ['tables_modify', self::REGISTRATIONS_TABLE_NAME, false],
                 ['tables_modify', self::USERS_TABLE_NAME, true],
