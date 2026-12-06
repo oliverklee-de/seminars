@@ -111,16 +111,6 @@ parameters:
 			path: ../../Classes/Controller/FrontEndEditorController.php
 
 		-
-			message: "#^Parameter \\#1 \\$model of method OliverKlee\\\\Seminars\\\\Csv\\\\AbstractRegistrationListView\\:\\:createCsvColumnsForFrontEndUser\\(\\) expects OliverKlee\\\\Seminars\\\\OldModel\\\\LegacyRegistration, OliverKlee\\\\Seminars\\\\OldModel\\\\LegacyRegistration\\|null given\\.$#"
-			count: 1
-			path: ../../Classes/Csv/AbstractRegistrationListView.php
-
-		-
-			message: "#^Parameter \\#1 \\$model of method OliverKlee\\\\Seminars\\\\Csv\\\\AbstractRegistrationListView\\:\\:createCsvColumnsForRegistration\\(\\) expects OliverKlee\\\\Seminars\\\\OldModel\\\\LegacyRegistration, OliverKlee\\\\Seminars\\\\OldModel\\\\LegacyRegistration\\|null given\\.$#"
-			count: 1
-			path: ../../Classes/Csv/AbstractRegistrationListView.php
-
-		-
 			message: "#^Cannot cast mixed to int\\.$#"
 			count: 2
 			path: ../../Classes/Csv/CsvDownloader.php
@@ -129,16 +119,6 @@ parameters:
 			message: "#^Call to function is_string\\(\\) with non\\-empty\\-string will always evaluate to true\\.$#"
 			count: 1
 			path: ../../Classes/Csv/CsvResponse.php
-
-		-
-			message: "#^Return type \\(list\\<string\\>\\) of method OliverKlee\\\\Seminars\\\\Csv\\\\DownloadRegistrationListView\\:\\:getFrontEndUserFieldKeys\\(\\) should be covariant with return type \\(list\\<non\\-empty\\-string\\>\\) of method OliverKlee\\\\Seminars\\\\Csv\\\\AbstractRegistrationListView\\:\\:getFrontEndUserFieldKeys\\(\\)$#"
-			count: 1
-			path: ../../Classes/Csv/DownloadRegistrationListView.php
-
-		-
-			message: "#^Return type \\(list\\<string\\>\\) of method OliverKlee\\\\Seminars\\\\Csv\\\\DownloadRegistrationListView\\:\\:getRegistrationFieldKeys\\(\\) should be covariant with return type \\(list\\<non\\-empty\\-string\\>\\) of method OliverKlee\\\\Seminars\\\\Csv\\\\AbstractRegistrationListView\\:\\:getRegistrationFieldKeys\\(\\)$#"
-			count: 1
-			path: ../../Classes/Csv/DownloadRegistrationListView.php
 
 		-
 			message: "#^Call to static method OliverKlee\\\\Seminars\\\\Domain\\\\Model\\\\Price\\:\\:isPriceCodeValid\\(\\) with 'price_regular'\\|'price_regular_early'\\|'price_special'\\|'price_special_early' will always evaluate to true\\.$#"
