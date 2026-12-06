@@ -941,11 +941,6 @@ parameters:
 			path: ../../Classes/Service/RegistrationManager.php
 
 		-
-			message: "#^Property OliverKlee\\\\Seminars\\\\Service\\\\RegistrationManager\\:\\:\\$legacyCsvRenderer is never read, only written\\.$#"
-			count: 1
-			path: ../../Classes/Service/RegistrationManager.php
-
-		-
 			message: "#^Cannot cast mixed to string\\.$#"
 			count: 1
 			path: ../../Classes/Service/RegistrationProcessor.php

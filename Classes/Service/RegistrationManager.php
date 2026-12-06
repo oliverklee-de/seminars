@@ -423,7 +423,8 @@ class RegistrationManager implements SingletonInterface
         if ($this->getSharedPluginConfiguration()->hasString('showSeminarFieldsInNotificationMail')) {
             $template->setMarker(
                 'seminardata',
-                $event->dumpSeminarValues(
+                $this->legacyCsvRenderer->renderEventValues(
+                    $event,
                     $this->getSharedPluginConfiguration()->getAsString('showSeminarFieldsInNotificationMail'),
                 ),
             );
@@ -564,7 +565,10 @@ class RegistrationManager implements SingletonInterface
         if ($showSeminarFields !== '') {
             $template->setMarker(
                 'seminardata',
-                $registration->getSeminarObject()->dumpSeminarValues($showSeminarFields),
+                $this->legacyCsvRenderer->renderEventValues(
+                    $registration->getSeminarObject(),
+                    $showSeminarFields,
+                ),
             );
         } else {
             $template->hideSubparts('seminardata', 'field_wrapper');
