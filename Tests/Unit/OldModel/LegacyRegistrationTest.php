@@ -215,7 +215,6 @@ final class LegacyRegistrationTest extends UnitTestCase
      * @test
      *
      * @param string[] $data
-     * @param string $expectedName
      *
      * @dataProvider nameUserDataDataProvider
      */

@@ -1269,8 +1269,6 @@ final class RegistrationManagerTest extends FunctionalTestCase
 
     /**
      * Checks that $string does not contain a raw label key.
-     *
-     * @param string $string
      */
     private static function assertNotContainsRawLabelKey(string $string): void
     {

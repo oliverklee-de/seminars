@@ -210,8 +210,6 @@ final class AbstractModelTest extends UnitTestCase
     /**
      * @test
      *
-     * @param bool $value
-     *
      * @dataProvider booleanDataProvider
      */
     public function getRecordPropertyBooleanReturnsValueFromString(bool $value): void
@@ -223,8 +221,6 @@ final class AbstractModelTest extends UnitTestCase
 
     /**
      * @test
-     *
-     * @param bool $value
      *
      * @dataProvider booleanDataProvider
      */
