@@ -435,7 +435,8 @@ class RegistrationManager implements SingletonInterface
         if ($this->getSharedPluginConfiguration()->hasString('showFeUserFieldsInNotificationMail')) {
             $template->setMarker(
                 'feuserdata',
-                $registration->dumpUserValues(
+                $this->legacyCsvRenderer->renderUserValues(
+                    $registration,
                     $this->getSharedPluginConfiguration()->getAsString('showFeUserFieldsInNotificationMail'),
                 ),
             );

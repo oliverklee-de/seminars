@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace OliverKlee\Seminars\Tests\Functional\Csv;
 
+use OliverKlee\FeUserExtraFields\Domain\Model\Gender;
 use OliverKlee\Oelib\Configuration\ConfigurationRegistry;
 use OliverKlee\Oelib\Configuration\DummyConfiguration;
 use OliverKlee\Oelib\Testing\TestingFramework;
 use OliverKlee\Seminars\Csv\LegacyCsvRenderer;
+use OliverKlee\Seminars\Model\FrontEndUser;
+use OliverKlee\Seminars\OldModel\LegacyRegistration;
 use OliverKlee\Seminars\Tests\Unit\OldModel\Fixtures\TestingLegacyEvent;
 use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Context\DateTimeAspect;
@@ -35,6 +38,8 @@ final class LegacyCsvRendererTest extends FunctionalTestCase
     ];
 
     private TestingLegacyEvent $legacyEvent;
+
+    private LegacyRegistration $legacyRegistration;
 
     private LegacyCsvRenderer $subject;
 
@@ -75,6 +80,7 @@ final class LegacyCsvRendererTest extends FunctionalTestCase
             ],
         );
         $this->legacyEvent = new TestingLegacyEvent($uid);
+        $this->legacyRegistration = new LegacyRegistration();
 
         $this->subject = $this->get(LegacyCsvRenderer::class);
     }
@@ -103,6 +109,337 @@ final class LegacyCsvRendererTest extends FunctionalTestCase
             $this->legacyEvent->getTitle(),
             $this->subject->renderEventValues($this->legacyEvent, 'title'),
         );
+    }
+
+    /**
+     * @test
+     */
+    public function renderUserValuesCanRenderName(): void
+    {
+        $name = 'Max Doe';
+        $userData = ['name' => $name];
+        $this->legacyRegistration->setUserData($userData);
+
+        $user = new FrontEndUser();
+        $user->setData($userData);
+        $this->legacyRegistration->setFrontEndUser($user);
+
+        self::assertStringContainsString(
+            $name,
+            $this->subject->renderUserValues($this->legacyRegistration, 'name'),
+        );
+    }
+
+    /**
+     * @test
+     */
+    public function renderUserValuesForSpaceAroundCommaCanRenderTwoFields(): void
+    {
+        $name = 'Max Doe';
+        $email = 'max@example.com';
+        $userData = ['name' => $name, 'email' => $email];
+        $this->legacyRegistration->setUserData($userData);
+
+        $user = new FrontEndUser();
+        $user->setData($userData);
+        $this->legacyRegistration->setFrontEndUser($user);
+
+        $result = $this->subject->renderUserValues($this->legacyRegistration, 'name , email');
+
+        self::assertStringContainsString($name, $result);
+        self::assertStringContainsString($email, $result);
+    }
+
+    /**
+     * @test
+     */
+    public function renderUserValuesContainsLabel(): void
+    {
+        $email = 'max@example.com';
+        $this->legacyRegistration->setUserData(['email' => $email]);
+
+        $result = $this->subject->renderUserValues($this->legacyRegistration, 'email');
+
+        $expected = LocalizationUtility::translate('label_email', 'seminars');
+        self::assertIsString($expected);
+        self::assertStringContainsString($expected, $result);
+    }
+
+    /**
+     * @test
+     */
+    public function renderUserValuesForSpaceAroundCommaCanHaveTwoLabels(): void
+    {
+        $name = 'Max Doe';
+        $email = 'max@example.com';
+        $userData = ['name' => $name, 'email' => $email];
+        $this->legacyRegistration->setUserData($userData);
+
+        $user = new FrontEndUser();
+        $user->setData($userData);
+        $this->legacyRegistration->setFrontEndUser($user);
+
+        $result = $this->subject->renderUserValues($this->legacyRegistration, 'name , email');
+
+        $expectedNameLabel = LocalizationUtility::translate('label_name', 'seminars');
+        self::assertIsString($expectedNameLabel);
+        self::assertStringContainsString($expectedNameLabel, $result);
+        $expectedEmailLabel = LocalizationUtility::translate('label_email', 'seminars');
+        self::assertIsString($expectedEmailLabel);
+        self::assertStringContainsString($expectedEmailLabel, $result);
+    }
+
+    /**
+     * @test
+     */
+    public function renderUserValuesDoesNotContainRawLabelNameAsLabelForPid(): void
+    {
+        $this->legacyRegistration->setUserData(['pid' => 1234]);
+
+        $result = $this->subject->renderUserValues($this->legacyRegistration, 'pid');
+
+        self::assertStringNotContainsString('label_pid', $result);
+    }
+
+    /**
+     * @test
+     */
+    public function renderUserValuesCanContainNonRegisteredField(): void
+    {
+        $this->legacyRegistration->setUserData(['pid' => 1]);
+
+        self::assertStringContainsString(
+            'Pid: 1',
+            $this->subject->renderUserValues($this->legacyRegistration, 'pid'),
+        );
+    }
+
+    /**
+     * @return array<non-empty-string, array{0: non-empty-string}>
+     */
+    public function userDateAndTimeFieldsDataProvider(): array
+    {
+        return $this->expandForDataProvider(['crdate', 'tstamp']);
+    }
+
+    /**
+     * @test
+     *
+     * @param non-empty-string $fieldName
+     *
+     * @dataProvider userDateAndTimeFieldsDataProvider
+     */
+    public function renderUserValuesCanRenderDateAndTimeField(string $fieldName): void
+    {
+        $value = 1579816569;
+        $this->legacyRegistration->setUserData([$fieldName => $value]);
+
+        $result = $this->subject->renderUserValues($this->legacyRegistration, $fieldName);
+
+        $expected = \date('Y-m-d', $value) . ' ' . \date('H:i', $value);
+        self::assertStringContainsString($expected, $result);
+    }
+
+    /**
+     * @return array<non-empty-string, array{0: non-empty-string}>
+     */
+    public function userDateFieldsDataProvider(): array
+    {
+        return $this->expandForDataProvider(['date_of_birth']);
+    }
+
+    /**
+     * @test
+     *
+     * @param non-empty-string $fieldName
+     *
+     * @dataProvider userDateFieldsDataProvider
+     */
+    public function renderUserValuesCanRenderDate(string $fieldName): void
+    {
+        $value = 1579816569;
+        $this->legacyRegistration->setUserData([$fieldName => $value]);
+
+        $result = $this->subject->renderUserValues($this->legacyRegistration, $fieldName);
+
+        self::assertStringContainsString(\date('Y-m-d', $value), $result);
+    }
+
+    /**
+     * @return array<non-empty-string, array{0: non-empty-string}>
+     */
+    public function renderableUserFieldsDataProvider(): array
+    {
+        return $this->expandForDataProvider([
+            'uid',
+            'username',
+            'name',
+            'first_name',
+            'middle_name',
+            'last_name',
+            'address',
+            'telephone',
+            'email',
+            'crdate',
+            'title',
+            'zip',
+            'city',
+            'country',
+            'www',
+            'company',
+            'pseudonym',
+            'gender',
+            'date_of_birth',
+            'mobilephone',
+            'comments',
+        ]);
+    }
+
+    /**
+     * @param list<non-empty-string> $fields
+     *
+     * @return array<non-empty-string, array{0: non-empty-string}>
+     */
+    private function expandForDataProvider(array $fields): array
+    {
+        $result = [];
+        foreach ($fields as $field) {
+            $result[$field] = [$field];
+        }
+
+        return $result;
+    }
+
+    /**
+     * @test
+     *
+     * @param non-empty-string $fieldName
+     *
+     * @dataProvider renderableUserFieldsDataProvider
+     */
+    public function renderUserValuesCreatesNoDoubleColonsAfterLabel(string $fieldName): void
+    {
+        $userData = [$fieldName => '1234 some value'];
+        $this->legacyRegistration->setUserData($userData);
+
+        $user = new FrontEndUser();
+        $user->setData($userData);
+        $this->legacyRegistration->setFrontEndUser($user);
+
+        self::assertStringNotContainsString(
+            '::',
+            $this->subject->renderUserValues($this->legacyRegistration, $fieldName),
+        );
+    }
+
+    /**
+     * @return array<non-empty-string, array{0: non-empty-string}>
+     */
+    public function renderableStringUserFieldsDataProvider(): array
+    {
+        return $this->expandForDataProvider([
+            'username',
+            'name',
+            'first_name',
+            'middle_name',
+            'last_name',
+            'address',
+            'telephone',
+            'email',
+            'title',
+            'zip',
+            'city',
+            'country',
+            'www',
+            'company',
+            'pseudonym',
+            'mobilephone',
+            'comments',
+        ]);
+    }
+
+    /**
+     * @test
+     *
+     * @param non-empty-string $fieldName
+     *
+     * @dataProvider renderableStringUserFieldsDataProvider
+     */
+    public function renderUserValuesCanRenderStringValues(string $fieldName): void
+    {
+        $value = 'some value';
+        $userData = [$fieldName => $value];
+        $this->legacyRegistration->setUserData($userData);
+
+        $user = new FrontEndUser();
+        $user->setData($userData);
+        $this->legacyRegistration->setFrontEndUser($user);
+
+        self::assertStringContainsString(
+            $value,
+            $this->subject->renderUserValues($this->legacyRegistration, $fieldName),
+        );
+    }
+
+    /**
+     * @return array<non-empty-string, array{0: non-empty-string}>
+     */
+    public function renderableIntegerUserFieldsDataProvider(): array
+    {
+        return $this->expandForDataProvider(['uid', 'pid']);
+    }
+
+    /**
+     * @test
+     *
+     * @param non-empty-string $fieldName
+     *
+     * @dataProvider renderableIntegerUserFieldsDataProvider
+     */
+    public function renderUserValuesCanRenderIntegerValues(string $fieldName): void
+    {
+        $value = 1234;
+        $userData = [$fieldName => $value];
+        $this->legacyRegistration->setUserData($userData);
+
+        $user = new FrontEndUser();
+        $user->setData($userData);
+        $this->legacyRegistration->setFrontEndUser($user);
+
+        self::assertStringContainsString(
+            (string)$value,
+            $this->subject->renderUserValues($this->legacyRegistration, $fieldName),
+        );
+    }
+
+    /**
+     * @return array<non-empty-string, array{0: int<0, max>}>
+     */
+    public function genderDataProvider(): array
+    {
+        return [
+            'male' => [Gender::male()],
+            'female' => [Gender::female()],
+            'diverse' => [Gender::diverse()],
+        ];
+    }
+
+    /**
+     * @test
+     *
+     * @param int<0, max> $value
+     *
+     * @dataProvider genderDataProvider
+     */
+    public function renderUserValuesCanRenderGender(int $value): void
+    {
+        $this->legacyRegistration->setUserData(['gender' => $value]);
+
+        $result = $this->subject->renderUserValues($this->legacyRegistration, 'gender');
+
+        $expected = LocalizationUtility::translate('label_gender.I.' . $value, 'seminars');
+        self::assertIsString($expected);
+        self::assertStringContainsString($expected, $result);
     }
 
     /**
