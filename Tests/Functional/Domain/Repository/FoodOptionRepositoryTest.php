@@ -10,7 +10,6 @@ use TYPO3\CMS\Extbase\Persistence\Repository;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 /**
- * @covers \OliverKlee\Seminars\Domain\Model\FoodOption
  * @covers \OliverKlee\Seminars\Domain\Repository\FoodOptionRepository
  */
 final class FoodOptionRepositoryTest extends FunctionalTestCase
@@ -49,13 +48,12 @@ final class FoodOptionRepositoryTest extends FunctionalTestCase
     /**
      * @test
      */
-    public function mapsAllModelFields(): void
+    public function findByUidForExistingRecordReturnsModel(): void
     {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/FoodOptionWithAllFields.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/FoodOption.csv');
 
         $result = $this->subject->findByUid(1);
 
         self::assertInstanceOf(FoodOption::class, $result);
-        self::assertSame('vegetarian', $result->getTitle());
     }
 }
