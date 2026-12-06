@@ -503,56 +503,6 @@ class LegacyRegistration extends AbstractModel
     }
 
     /**
-     * Gets a plain text list of attendance (registration) property values (if they exist), formatted as strings (and
-     * nicely lined up) in the following format:
-     *
-     * key1: value1
-     *
-     * @param string $keysList comma-separated list of key names
-     *
-     * @return string formatted output (may be empty)
-     */
-    public function dumpAttendanceValues(string $keysList): string
-    {
-        $keys = GeneralUtility::trimExplode(',', $keysList, true);
-        /** @var array<non-empty-string, string> $labels */
-        $labels = [];
-
-        $maximumLabelLength = 0;
-        foreach ($keys as $key) {
-            if ($key === 'uid') {
-                // The UID label is a special case as we also have a UID label for events.
-                $currentLabel = $this->translate('label_registration_uid');
-            } else {
-                $currentLabel = $this->translate('label_' . $key);
-            }
-            $currentLabel = \rtrim($currentLabel, ':');
-            $labels[$key] = $currentLabel;
-            $maximumLabelLength = \max($maximumLabelLength, \mb_strlen($currentLabel, 'utf-8'));
-        }
-
-        $result = '';
-        /** @var non-empty-string $key */
-        foreach ($labels as $key => $currentLabel) {
-            $value = $this->getRegistrationData($key);
-            if ($value === '') {
-                $result .= $currentLabel . ":\n";
-                continue;
-            }
-
-            if (\str_contains($value, "\n")) {
-                $result .= $currentLabel . ": \n";
-            } else {
-                $padding = \str_pad('', $maximumLabelLength - \mb_strlen($currentLabel, 'utf-8'));
-                $result .= $currentLabel . ': ' . $padding;
-            }
-            $result .= $value . "\n";
-        }
-
-        return $result;
-    }
-
-    /**
      * Gets the billing address, formatted as plain text.
      *
      * @return string
