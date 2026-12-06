@@ -14,6 +14,7 @@ use OliverKlee\Seminars\Hooks\Interfaces\SeminarListView;
 use OliverKlee\Seminars\Hooks\Interfaces\SeminarSingleView;
 use OliverKlee\Seminars\Mapper\EventMapper;
 use OliverKlee\Seminars\OldModel\LegacyEvent;
+use OliverKlee\Seminars\OldModel\LegacySpeaker;
 use OliverKlee\Seminars\Tests\Functional\FrontEnd\Fixtures\TestingDefaultController;
 use OliverKlee\Seminars\Tests\LegacyFunctional\Support\BackendLanguageTrait;
 use OliverKlee\Seminars\Tests\Unit\OldModel\Fixtures\TestingLegacyEvent;
@@ -450,6 +451,31 @@ final class DefaultControllerTest extends FunctionalTestCase
         self::assertInstanceOf(
             LegacyEvent::class,
             $this->subject->getSeminar(),
+        );
+    }
+
+    // Tests concerning renderLinkedSpeakerTitle
+
+    /**
+     * @test
+     */
+    public function renderLinkedSpeakerTitleWithoutHomepageReturnsHtmlspecialcharedTitle(): void
+    {
+        $speaker = LegacySpeaker::fromData(['title' => 'foo & bar']);
+
+        self::assertSame('foo &amp; bar', $this->subject->renderLinkedSpeakerTitle($speaker));
+    }
+
+    /**
+     * @test
+     */
+    public function renderLinkedSpeakerTitleWithHomepageLinksHtmlspecialcharedTitle(): void
+    {
+        $speaker = LegacySpeaker::fromData(['title' => 'foo & bar', 'homepage' => 'www.foo.com']);
+
+        self::assertMatchesRegularExpression(
+            '#<a href="[a-z]+://www\.foo\.com".*>foo &amp; bar</a>#',
+            $this->subject->renderLinkedSpeakerTitle($speaker),
         );
     }
 
