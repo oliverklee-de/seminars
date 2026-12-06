@@ -102,19 +102,6 @@ final class OrganizerTest extends FunctionalTestCase
     /**
      * @test
      */
-    public function setEmailFooterSetsEmailFooter(): void
-    {
-        $this->subject->setEmailFooter('Example Inc.');
-
-        self::assertEquals(
-            'Example Inc.',
-            $this->subject->getEmailFooter(),
-        );
-    }
-
-    /**
-     * @test
-     */
     public function hasEmailFooterInitiallyReturnsFalse(): void
     {
         $this->subject->setData([]);
@@ -129,7 +116,7 @@ final class OrganizerTest extends FunctionalTestCase
      */
     public function hasEmailFooterWithNonEmptyEmailFooterReturnsTrue(): void
     {
-        $this->subject->setEmailFooter('Example Inc.');
+        $this->subject->setData(['email_footer' => 'Example Inc.']);
 
         self::assertTrue(
             $this->subject->hasEmailFooter(),
