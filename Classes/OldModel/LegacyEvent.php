@@ -405,7 +405,7 @@ class LegacyEvent extends AbstractTimeSpan
      *
      * @param 'speakers'|'tutors'|'leaders'|'partners' $speakerType
      */
-    private function getSpeakerBag(string $speakerType = 'speakers'): SpeakerBag
+    public function getSpeakerBag(string $speakerType = 'speakers'): SpeakerBag
     {
         switch ($speakerType) {
             case 'partners':
@@ -431,45 +431,6 @@ class LegacyEvent extends AbstractTimeSpan
             '',
             'sorting',
         );
-    }
-
-    /**
-     * Gets our speaker (or speakers), complete as RTE'ed HTML with details and links.
-     *
-     * Returns an empty paragraph if this seminar doesn't have any speakers.
-     *
-     * As speakers can be related to this event as speakers, partners, tutors or
-     * leaders, the type relation can be specified. The default is "speakers".
-     *
-     * @param TemplateHelper $plugin the live pibase object
-     * @param 'speakers'|'tutors'|'leaders'|'partners' $speakerType
-     *
-     * @return string our speakers (or '' if there is an error)
-     */
-    public function getSpeakersWithDetails(TemplateHelper $plugin, string $speakerType = 'speakers'): string
-    {
-        if (!$this->hasSpeakersOfType($speakerType)) {
-            return '';
-        }
-
-        $result = [];
-
-        /** @var LegacySpeaker $speaker */
-        foreach ($this->getSpeakerBag($speakerType) as $speaker) {
-            $name = $speaker->getLinkedTitle();
-            if ($speaker->hasOrganization()) {
-                $name .= ', ' . \htmlspecialchars($speaker->getOrganization(), ENT_QUOTES | ENT_HTML5);
-            }
-            $plugin->setMarker('speaker_item_title', $name);
-            $plugin->setMarker(
-                'speaker_item_description',
-                $speaker->hasDescription() ? $speaker->getDescription() : '',
-            );
-            $plugin->setMarker('speaker_image', '');
-            $result[] = $plugin->getSubpart('SPEAKER_LIST_ITEM');
-        }
-
-        return \implode("\n", $result);
     }
 
     /**
