@@ -271,18 +271,6 @@
         <source>Retired</source>
         <target state="needs-translation">Retired</target>
       </trans-unit>
-      <trans-unit id="status_regular">
-        <source>regular</source>
-        <target state="needs-translation">regular</target>
-      </trans-unit>
-      <trans-unit id="status_waiting_list">
-        <source>waiting list</source>
-        <target state="needs-translation">waiting list</target>
-      </trans-unit>
-      <trans-unit id="status_nonbinding_reservation">
-        <source>nonbinding reservation</source>
-        <target state="needs-translation">nonbinding reservation</target>
-      </trans-unit>
       <trans-unit id="label_yes">
         <source>yes</source>
         <target state="needs-translation">yes</target>
