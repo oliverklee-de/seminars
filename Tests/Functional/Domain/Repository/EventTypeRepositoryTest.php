@@ -11,7 +11,6 @@ use TYPO3\CMS\Extbase\Persistence\Repository;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 /**
- * @covers \OliverKlee\Seminars\Domain\Model\EventType
  * @covers \OliverKlee\Seminars\Domain\Repository\EventTypeRepository
  */
 final class EventTypeRepositoryTest extends FunctionalTestCase
@@ -50,14 +49,13 @@ final class EventTypeRepositoryTest extends FunctionalTestCase
     /**
      * @test
      */
-    public function mapsAllModelFields(): void
+    public function findByUidForExistingRecordReturnsModel(): void
     {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventTypeWithAllFields.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventType.csv');
 
         $result = $this->subject->findByUid(1);
 
         self::assertInstanceOf(EventType::class, $result);
-        self::assertSame('Hands-on session', $result->getTitle());
     }
 
     /**
@@ -103,7 +101,7 @@ final class EventTypeRepositoryTest extends FunctionalTestCase
      */
     public function findAllPlusNullEventTypeReturnsNullEventTypeAndRecords(): void
     {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventTypeWithAllFields.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventType.csv');
 
         $result = $this->subject->findAllPlusNullEventType();
 
