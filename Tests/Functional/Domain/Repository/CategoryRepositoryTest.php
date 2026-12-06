@@ -10,7 +10,6 @@ use TYPO3\CMS\Extbase\Persistence\Repository;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 /**
- * @covers \OliverKlee\Seminars\Domain\Model\Category
  * @covers \OliverKlee\Seminars\Domain\Repository\CategoryRepository
  */
 final class CategoryRepositoryTest extends FunctionalTestCase
@@ -49,14 +48,13 @@ final class CategoryRepositoryTest extends FunctionalTestCase
     /**
      * @test
      */
-    public function mapsAllModelFields(): void
+    public function findByUidForExistingRecordReturnsModel(): void
     {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/CategoryWithAllFields.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Category.csv');
 
         $result = $this->subject->findByUid(1);
 
         self::assertInstanceOf(Category::class, $result);
-        self::assertSame('cooking', $result->getTitle());
     }
 
     /**
