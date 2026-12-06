@@ -11,6 +11,7 @@ use OliverKlee\Oelib\Interfaces\MailRole;
 use OliverKlee\Oelib\Templating\Template;
 use OliverKlee\Oelib\Templating\TemplateRegistry;
 use OliverKlee\Seminars\BagBuilder\RegistrationBagBuilder;
+use OliverKlee\Seminars\Csv\LegacyCsvRenderer;
 use OliverKlee\Seminars\Domain\Model\Event\EventDateInterface;
 use OliverKlee\Seminars\Domain\Model\FrontendUser;
 use OliverKlee\Seminars\Domain\Model\Registration\Registration;
@@ -56,6 +57,8 @@ class RegistrationManager implements SingletonInterface
 
     private EmailService $emailService;
 
+    private LegacyCsvRenderer $legacyCsvRenderer;
+
     private ?Template $emailTemplate = null;
 
     public function __construct(
@@ -67,7 +70,8 @@ class RegistrationManager implements SingletonInterface
         TemplateRegistry $templateRegistry,
         ConfigurationRegistry $configurationRegistry,
         SalutationBuilder $salutationBuilder,
-        EmailService $emailService
+        EmailService $emailService,
+        LegacyCsvRenderer $legacyCsvRenderer
     ) {
         $this->connectionPool = $connectionPool;
         $this->context = $context;
@@ -78,6 +82,7 @@ class RegistrationManager implements SingletonInterface
         $this->configurationRegistry = $configurationRegistry;
         $this->salutationBuilder = $salutationBuilder;
         $this->emailService = $emailService;
+        $this->legacyCsvRenderer = $legacyCsvRenderer;
     }
 
     private function getSharedPluginConfiguration(): Configuration
