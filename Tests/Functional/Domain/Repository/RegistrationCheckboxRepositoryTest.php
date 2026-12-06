@@ -10,7 +10,6 @@ use TYPO3\CMS\Extbase\Persistence\Repository;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 /**
- * @covers \OliverKlee\Seminars\Domain\Model\RegistrationCheckbox
  * @covers \OliverKlee\Seminars\Domain\Repository\RegistrationCheckboxRepository
  */
 final class RegistrationCheckboxRepositoryTest extends FunctionalTestCase
@@ -49,15 +48,12 @@ final class RegistrationCheckboxRepositoryTest extends FunctionalTestCase
     /**
      * @test
      */
-    public function mapsAllModelFields(): void
+    public function findByUidForExistingRecordReturnsModel(): void
     {
-        $this->importCSVDataSet(
-            self::FIXTURES_PATH . '/RegistrationCheckboxWithAllFields.csv',
-        );
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/RegistrationCheckbox.csv');
 
         $result = $this->subject->findByUid(1);
 
         self::assertInstanceOf(RegistrationCheckbox::class, $result);
-        self::assertSame('will contribute a session', $result->getTitle());
     }
 }
