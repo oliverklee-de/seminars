@@ -8,6 +8,10 @@ services:
     resource: '../Classes/*'
     exclude: '../Classes/Domain/Model/*,../Classes/Model/*,../Classes/OldModel/*,../Classes/Service/SingleViewLinkBuilder.php'
 
+  OliverKlee\Seminars\Csv\LegacyCsvRenderer:
+    public: true
+    shared: true
+
   OliverKlee\Seminars\Email\SalutationBuilder:
     public: true
 
