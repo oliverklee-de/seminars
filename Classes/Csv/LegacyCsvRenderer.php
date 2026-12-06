@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OliverKlee\Seminars\Csv;
 
 use OliverKlee\Seminars\OldModel\LegacyEvent;
+use OliverKlee\Seminars\OldModel\LegacyRegistration;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 
@@ -105,9 +106,55 @@ class LegacyCsvRenderer
     }
 
     /**
-     * @param non-empty-string $key
+     * Gets a plain text list of front-end user property values (if they exist), formatted as strings.
      *
-     * @return string
+     * @param string $keysList comma-separated list of key names
+     */
+    public function renderUserValues(LegacyRegistration $legacyRegistration, string $keysList): string
+    {
+        $keys = GeneralUtility::trimExplode(',', $keysList, true);
+        $labels = [];
+
+        $maximumLabelLength = 0;
+        foreach ($keys as $key) {
+            $frontEndUserLabelKey = 'label_feuser_' . $key;
+            $frontEndUserLabel = $this->translate($frontEndUserLabelKey);
+
+            $defaultLabelKey = 'label_' . $key;
+            $defaultLabel = $this->translate($defaultLabelKey);
+
+            if ($frontEndUserLabel !== $frontEndUserLabelKey) {
+                $label = $frontEndUserLabel;
+            } elseif ($defaultLabel !== $defaultLabelKey) {
+                $label = $defaultLabel;
+            } else {
+                $label = \ucfirst($key);
+            }
+            $label = \rtrim($label, ':');
+
+            $labels[$key] = $label;
+            $maximumLabelLength = \max($maximumLabelLength, \mb_strlen($label, 'utf-8'));
+        }
+
+        $result = '';
+        foreach ($keys as $key) {
+            $label = $labels[$key];
+            $value = $legacyRegistration->getUserData($key);
+            // Checks whether there is a value to display.
+            // If not, we will not use the padding and break the line directly after the label.
+            if ($value !== '') {
+                $padding = \str_pad('', $maximumLabelLength - \mb_strlen($label, 'utf-8'));
+                $result .= $label . ': ' . $padding . $value . "\n";
+            } else {
+                $result .= $label . ":\n";
+            }
+        }
+
+        return $result;
+    }
+
+    /**
+     * @param non-empty-string $key
      */
     private function translate(string $key): string
     {

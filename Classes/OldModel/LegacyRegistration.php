@@ -503,59 +503,6 @@ class LegacyRegistration extends AbstractModel
     }
 
     /**
-     * Gets a plain text list of feuser property values (if they exist),
-     * formatted as strings (and nicely lined up) in the following format:
-     *
-     * key1: value1
-     *
-     * @param string $keysList comma-separated list of key names
-     *
-     * @return string formatted output (may be empty)
-     */
-    public function dumpUserValues(string $keysList): string
-    {
-        $keys = GeneralUtility::trimExplode(',', $keysList, true);
-        $labels = [];
-        $result = '';
-
-        $maximumLabelLength = 0;
-        foreach ($keys as $key) {
-            $frontEndUserLabelKey = 'label_feuser_' . $key;
-            $frontEndUserLabel = $this->translate($frontEndUserLabelKey);
-
-            $defaultLabelKey = 'label_' . $key;
-            $defaultLabel = $this->translate($defaultLabelKey);
-
-            if ($frontEndUserLabel !== $frontEndUserLabelKey) {
-                $label = $frontEndUserLabel;
-            } elseif ($defaultLabel !== $defaultLabelKey) {
-                $label = $defaultLabel;
-            } else {
-                $label = \ucfirst($key);
-            }
-            $label = \rtrim($label, ':');
-
-            $labels[$key] = $label;
-            $maximumLabelLength = \max($maximumLabelLength, \mb_strlen($label, 'utf-8'));
-        }
-
-        foreach ($keys as $key) {
-            $label = $labels[$key];
-            $value = $this->getUserData($key);
-            // Checks whether there is a value to display.
-            // If not, we will not use the padding and break the line directly after the label.
-            if ($value !== '') {
-                $padding = \str_pad('', $maximumLabelLength - \mb_strlen($label, 'utf-8'));
-                $result .= $label . ': ' . $padding . $value . "\n";
-            } else {
-                $result .= $label . ":\n";
-            }
-        }
-
-        return $result;
-    }
-
-    /**
      * Gets a plain text list of attendance (registration) property values (if they exist), formatted as strings (and
      * nicely lined up) in the following format:
      *
