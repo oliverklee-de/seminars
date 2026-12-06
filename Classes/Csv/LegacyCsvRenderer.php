@@ -154,6 +154,49 @@ class LegacyCsvRenderer
     }
 
     /**
+     * Gets a plain text list of registration property values (if they exist), formatted as strings.
+     *
+     * @param string $keysList comma-separated list of key names
+     */
+    public function renderRegistrationValues(LegacyRegistration $legacyRegistration, string $keysList): string
+    {
+        $keys = GeneralUtility::trimExplode(',', $keysList, true);
+        $labels = [];
+
+        $maximumLabelLength = 0;
+        foreach ($keys as $key) {
+            if ($key === 'uid') {
+                // The UID label is a special case as we also have a UID label for events.
+                $currentLabel = $this->translate('label_registration_uid');
+            } else {
+                $currentLabel = $this->translate('label_' . $key);
+            }
+            $currentLabel = \rtrim($currentLabel, ':');
+            $labels[$key] = $currentLabel;
+            $maximumLabelLength = \max($maximumLabelLength, \mb_strlen($currentLabel, 'utf-8'));
+        }
+
+        $result = '';
+        foreach ($labels as $key => $currentLabel) {
+            $value = $legacyRegistration->getRegistrationData($key);
+            if ($value === '') {
+                $result .= $currentLabel . ":\n";
+                continue;
+            }
+
+            if (\str_contains($value, "\n")) {
+                $result .= $currentLabel . ": \n";
+            } else {
+                $padding = \str_pad('', $maximumLabelLength - \mb_strlen($currentLabel, 'utf-8'));
+                $result .= $currentLabel . ': ' . $padding;
+            }
+            $result .= $value . "\n";
+        }
+
+        return $result;
+    }
+
+    /**
      * @param non-empty-string $key
      */
     private function translate(string $key): string

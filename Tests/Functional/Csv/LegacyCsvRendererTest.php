@@ -215,6 +215,155 @@ final class LegacyCsvRendererTest extends FunctionalTestCase
     }
 
     /**
+     * @test
+     */
+    public function renderRegistrationValuesCanContainUid(): void
+    {
+        $legacyRegistration = LegacyRegistration::fromData(['uid' => 123]);
+        $expectedLabel = LocalizationUtility::translate('label_registration_uid', 'seminars');
+        self::assertIsString($expectedLabel);
+
+        $result = $this->subject->renderRegistrationValues($legacyRegistration, 'uid');
+
+        self::assertStringContainsString((string)$legacyRegistration->getUid(), $result);
+        self::assertStringContainsString($expectedLabel, $result);
+    }
+
+    /**
+     * @test
+     */
+    public function renderRegistrationValuesContainsInterestsIfRequested(): void
+    {
+        $legacyRegistration = LegacyRegistration::fromData(['interests' => 'nothing']);
+
+        self::assertStringContainsString(
+            'nothing',
+            $this->subject->renderRegistrationValues($legacyRegistration, 'interests'),
+        );
+    }
+
+    /**
+     * @test
+     */
+    public function renderRegistrationValuesTrimsSpacesAroundCommaInKeyList(): void
+    {
+        $legacyRegistration = LegacyRegistration::fromData(['interests' => 'nothing']);
+
+        self::assertStringContainsString(
+            'nothing',
+            $this->subject->renderRegistrationValues($legacyRegistration, 'email , interests'),
+        );
+    }
+
+    /**
+     * @test
+     */
+    public function renderRegistrationValuesContainsLabel(): void
+    {
+        $legacyRegistration = LegacyRegistration::fromData(['interests' => 'nothing']);
+        $expected = LocalizationUtility::translate('label_interests', 'seminars');
+        self::assertIsString($expected);
+
+        self::assertStringContainsString(
+            $expected,
+            $this->subject->renderRegistrationValues($legacyRegistration, 'interests'),
+        );
+    }
+
+    /**
+     * @test
+     */
+    public function renderRegistrationValuesStartsMultilineValueOnNewLine(): void
+    {
+        $legacyRegistration = LegacyRegistration::fromData(['background_knowledge' => "foo\nbar"]);
+
+        self::assertStringContainsString(
+            "\nfoo\nbar",
+            $this->subject->renderRegistrationValues($legacyRegistration, 'background_knowledge'),
+        );
+    }
+
+    /**
+     * @test
+     */
+    public function renderRegistrationValuesReplacesCarriageReturnWithLineFeed(): void
+    {
+        $legacyRegistration = LegacyRegistration::fromData(['known_from' => "foo\rbar"]);
+
+        self::assertStringContainsString(
+            "\nfoo\nbar",
+            $this->subject->renderRegistrationValues($legacyRegistration, 'known_from'),
+        );
+    }
+
+    /**
+     * @test
+     */
+    public function renderRegistrationValuesCanContainNonRegisteredField(): void
+    {
+        $legacyRegistration = LegacyRegistration::fromData(['pid' => 0]);
+
+        self::assertStringContainsString(
+            'label_pid: 0',
+            $this->subject->renderRegistrationValues($legacyRegistration, 'pid'),
+        );
+    }
+
+    /**
+     * @return array<non-empty-string, array{0: non-empty-string}>
+     */
+    public function renderableRegistrationFieldsDataProvider(): array
+    {
+        return $this->expandForDataProvider([
+            'uid',
+            'interests',
+            'expectations',
+            'background_knowledge',
+            'lodgings',
+            'accommodation',
+            'foods',
+            'food',
+            'known_from',
+            'notes',
+            'checkboxes',
+            'price',
+            'seats',
+            'total_price',
+            'attendees_names',
+            'kids',
+            'method_of_payment',
+            'company',
+            'gender',
+            'name',
+            'address',
+            'zip',
+            'city',
+            'country',
+            'telephone',
+            'email',
+        ]);
+    }
+
+    /**
+     * @test
+     *
+     * @param non-empty-string $fieldName
+     *
+     * @dataProvider renderableRegistrationFieldsDataProvider
+     */
+    public function renderRegistrationValuesDoesNotAddDoubleColonsAfterLabel(string $fieldName): void
+    {
+        $legacyRegistration = LegacyRegistration::fromData([
+            $fieldName => '1234 some value',
+            'seminar' => $this->legacyEvent->getUid(),
+        ]);
+
+        $result = $this->subject->renderRegistrationValues($legacyRegistration, $fieldName);
+
+        self::assertStringNotContainsString('::', $result);
+    }
+
+    /**
      * @return array<non-empty-string, array{0: non-empty-string}>
      */
     public function userDateAndTimeFieldsDataProvider(): array

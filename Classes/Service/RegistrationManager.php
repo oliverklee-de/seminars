@@ -447,7 +447,8 @@ class RegistrationManager implements SingletonInterface
         if ($this->getSharedPluginConfiguration()->hasString('showAttendanceFieldsInNotificationMail')) {
             $template->setMarker(
                 'attendancedata',
-                $registration->dumpAttendanceValues(
+                $this->legacyCsvRenderer->renderRegistrationValues(
+                    $registration,
                     $this->getSharedPluginConfiguration()->getAsString('showAttendanceFieldsInNotificationMail'),
                 ),
             );
