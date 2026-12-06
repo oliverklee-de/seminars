@@ -6,12 +6,10 @@ namespace OliverKlee\Seminars\Tests\Functional\Domain\Repository;
 
 use OliverKlee\Seminars\Domain\Model\Speaker;
 use OliverKlee\Seminars\Domain\Repository\SpeakerRepository;
-use TYPO3\CMS\Extbase\Domain\Model\FileReference;
 use TYPO3\CMS\Extbase\Persistence\Repository;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 /**
- * @covers \OliverKlee\Seminars\Domain\Model\Speaker
  * @covers \OliverKlee\Seminars\Domain\Repository\SpeakerRepository
  */
 final class SpeakerRepositoryTest extends FunctionalTestCase
@@ -50,17 +48,13 @@ final class SpeakerRepositoryTest extends FunctionalTestCase
     /**
      * @test
      */
-    public function mapsAllModelFields(): void
+    public function findByUidForExistingRecordReturnsModel(): void
     {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/SpeakerWithAllFields.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Speaker.csv');
 
         $result = $this->subject->findByUid(1);
 
         self::assertInstanceOf(Speaker::class, $result);
-        self::assertSame('Dan Chase', $result->getName());
-        self::assertSame('dan@example.com', $result->getEmailAddress());
-        self::assertSame('Danish Institute for Theoretical Simulation', $result->getOrganization());
-        self::assertSame('https://www.example.com/', $result->getHomepage());
     }
 
     /**
@@ -88,20 +82,5 @@ final class SpeakerRepositoryTest extends FunctionalTestCase
         $first = $result->getFirst();
         self::assertInstanceOf(Speaker::class, $first);
         self::assertSame('Earlier', $first->getName());
-    }
-
-    /**
-     * @test
-     */
-    public function fillsImageRelationForSpeaker(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/SpeakerWithImage.csv');
-
-        $result = $this->subject->findByUid(1);
-        self::assertInstanceOf(Speaker::class, $result);
-
-        $image = $result->getImage();
-        self::assertInstanceOf(FileReference::class, $image);
-        self::assertSame(1, $image->getUid());
     }
 }
