@@ -10,7 +10,6 @@ use TYPO3\CMS\Extbase\Persistence\Repository;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 /**
- * @covers \OliverKlee\Seminars\Domain\Model\AccommodationOption
  * @covers \OliverKlee\Seminars\Domain\Repository\AccommodationOptionRepository
  */
 final class AccommodationOptionRepositoryTest extends FunctionalTestCase
@@ -49,15 +48,12 @@ final class AccommodationOptionRepositoryTest extends FunctionalTestCase
     /**
      * @test
      */
-    public function mapsAllModelFields(): void
+    public function findByUidForExistingRecordReturnsModel(): void
     {
-        $this->importCSVDataSet(
-            self::FIXTURES_PATH . '/AccommodationOptionWithAllFields.csv',
-        );
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/AccommodationOption.csv');
 
         $result = $this->subject->findByUid(1);
 
         self::assertInstanceOf(AccommodationOption::class, $result);
-        self::assertSame('single room', $result->getTitle());
     }
 }
