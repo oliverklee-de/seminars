@@ -36,14 +36,6 @@ class Organizer extends AbstractModel implements MailRole
         return $this->getAsString('email_footer');
     }
 
-    /**
-     * @param string $emailFooter our email footer, may be empty
-     */
-    public function setEmailFooter(string $emailFooter): void
-    {
-        $this->setAsString('email_footer', $emailFooter);
-    }
-
     public function hasEmailFooter(): bool
     {
         return $this->hasString('email_footer');
