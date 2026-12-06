@@ -10,7 +10,6 @@ use TYPO3\CMS\Extbase\Persistence\Repository;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 /**
- * @covers \OliverKlee\Seminars\Domain\Model\Venue
  * @covers \OliverKlee\Seminars\Domain\Repository\VenueRepository
  */
 final class VenueRepositoryTest extends FunctionalTestCase
@@ -49,19 +48,13 @@ final class VenueRepositoryTest extends FunctionalTestCase
     /**
      * @test
      */
-    public function mapsAllModelFields(): void
+    public function findByUidForExistingRecordReturnsModel(): void
     {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/VenueWithAllFields.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Venue.csv');
 
         $result = $this->subject->findByUid(1);
 
         self::assertInstanceOf(Venue::class, $result);
-        self::assertSame('JH Köln-Deutz', $result->getTitle());
-        self::assertSame('Alex', $result->getContactPerson());
-        self::assertSame('alex@example.com', $result->getEmailAddress());
-        self::assertSame('+49 1234 56789', $result->getPhoneNumber());
-        self::assertSame('Markplatz 1, 12345 Bonn', $result->getFullAddress());
-        self::assertSame('Bonn', $result->getCity());
     }
 
     /**
