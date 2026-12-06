@@ -83,153 +83,6 @@ final class CsvDownloaderTest extends FunctionalTestCase
         parent::tearDown();
     }
 
-    // Tests for the CSV export of registrations.
-
-    /**
-     * @test
-     */
-    public function createListOfRegistrationsCanContainOneRegistrationUid(): void
-    {
-        $this->configuration->setAsString('fieldsFromFeUserForCsv', '');
-        $this->configuration->setAsString('fieldsFromAttendanceForCsv', 'uid');
-
-        $registrationUid = $this->testingFramework->createRecord(
-            'tx_seminars_attendances',
-            [
-                'seminar' => $this->eventUid,
-                'user' => $this->testingFramework->createFrontEndUser(),
-            ],
-        );
-
-        self::assertStringContainsString(
-            (string)$registrationUid,
-            $this->subject->createListOfRegistrations($this->eventUid),
-        );
-    }
-
-    /**
-     * @test
-     */
-    public function createListOfRegistrationsCanContainOneRegistrationUidOfHiddenEvent(): void
-    {
-        $this->testingFramework->changeRecord('tx_seminars_seminars', $this->eventUid, ['hidden' => 1]);
-
-        $this->configuration->setAsString('fieldsFromFeUserForCsv', '');
-        $this->configuration->setAsString('fieldsFromAttendanceForCsv', 'uid');
-
-        $registrationUid = $this->testingFramework->createRecord(
-            'tx_seminars_attendances',
-            [
-                'seminar' => $this->eventUid,
-                'user' => $this->testingFramework->createFrontEndUser(),
-            ],
-        );
-
-        self::assertStringContainsString(
-            (string)$registrationUid,
-            $this->subject->createListOfRegistrations($this->eventUid),
-        );
-    }
-
-    /**
-     * @test
-     */
-    public function createListOfRegistrationsCanContainOneRegistrationUidOfEventWithPastEndTime(): void
-    {
-        $this->testingFramework->changeRecord(
-            'tx_seminars_seminars',
-            $this->eventUid,
-            [
-                'endtime' => $this->nowAsUnixTimestamp - 1000,
-            ],
-        );
-
-        $this->configuration->setAsString('fieldsFromFeUserForCsv', '');
-        $this->configuration->setAsString('fieldsFromAttendanceForCsv', 'uid');
-
-        $registrationUid = $this->testingFramework->createRecord(
-            'tx_seminars_attendances',
-            [
-                'seminar' => $this->eventUid,
-                'user' => $this->testingFramework->createFrontEndUser(),
-            ],
-        );
-
-        self::assertStringContainsString(
-            (string)$registrationUid,
-            $this->subject->createListOfRegistrations($this->eventUid),
-        );
-    }
-
-    /**
-     * @test
-     */
-    public function createListOfRegistrationsCanContainLocalizedRegisteredThemselves(): void
-    {
-        $this->configuration->setAsString('fieldsFromFeUserForCsv', '');
-        $this->configuration->setAsString('fieldsFromAttendanceForCsv', 'registered_themselves');
-
-        $this->testingFramework->createRecord(
-            'tx_seminars_attendances',
-            [
-                'seminar' => $this->eventUid,
-                'user' => $this->testingFramework->createFrontEndUser(),
-                'registered_themselves' => 1,
-            ],
-        );
-
-        self::assertStringContainsString(
-            'tx_seminars_attendances.registered_themselves',
-            $this->subject->createListOfRegistrations($this->eventUid),
-        );
-    }
-
-    /**
-     * @test
-     */
-    public function createListOfRegistrationsCanContainLocalizedCompanyHeading(): void
-    {
-        $this->configuration->setAsString('fieldsFromFeUserForCsv', '');
-        $this->configuration->setAsString('fieldsFromAttendanceForCsv', 'company');
-
-        $this->testingFramework->createRecord(
-            'tx_seminars_attendances',
-            [
-                'seminar' => $this->eventUid,
-                'user' => $this->testingFramework->createFrontEndUser(),
-                'company' => 'foo',
-            ],
-        );
-
-        self::assertStringContainsString(
-            'tx_seminars_attendances.company',
-            $this->subject->createListOfRegistrations($this->eventUid),
-        );
-    }
-
-    /**
-     * @test
-     */
-    public function createListOfRegistrationsCanContainCompanyContent(): void
-    {
-        $this->configuration->setAsString('fieldsFromFeUserForCsv', '');
-        $this->configuration->setAsString('fieldsFromAttendanceForCsv', 'company');
-
-        $this->testingFramework->createRecord(
-            'tx_seminars_attendances',
-            [
-                'seminar' => $this->eventUid,
-                'user' => $this->testingFramework->createFrontEndUser(),
-                'company' => 'foo bar inc.',
-            ],
-        );
-
-        self::assertStringContainsString(
-            'foo bar inc.',
-            $this->subject->createListOfRegistrations($this->eventUid),
-        );
-    }
-
     // Tests concerning the main function
 
     /**
@@ -253,43 +106,6 @@ final class CsvDownloaderTest extends FunctionalTestCase
         self::assertStringContainsString(
             (string)$registrationUid,
             $this->subject->main(),
-        );
-    }
-
-    /**
-     * @test
-     */
-    public function createListOfRegistrationsCanContainTwoRegistrationUids(): void
-    {
-        $this->configuration->setAsString('fieldsFromFeUserForCsv', '');
-        $this->configuration->setAsString('fieldsFromAttendanceForCsv', 'uid');
-
-        $firstRegistrationUid = $this->testingFramework->createRecord(
-            'tx_seminars_attendances',
-            [
-                'seminar' => $this->eventUid,
-                'crdate' => $this->nowAsUnixTimestamp,
-                'user' => $this->testingFramework->createFrontEndUser(),
-            ],
-        );
-        $secondRegistrationUid = $this->testingFramework->createRecord(
-            'tx_seminars_attendances',
-            [
-                'seminar' => $this->eventUid,
-                'crdate' => $this->nowAsUnixTimestamp + 1,
-                'user' => $this->testingFramework->createFrontEndUser(),
-            ],
-        );
-        $registrationsList
-            = $this->subject->createListOfRegistrations($this->eventUid);
-
-        self::assertStringContainsString(
-            (string)$firstRegistrationUid,
-            $registrationsList,
-        );
-        self::assertStringContainsString(
-            (string)$secondRegistrationUid,
-            $registrationsList,
         );
     }
 
@@ -659,7 +475,7 @@ final class CsvDownloaderTest extends FunctionalTestCase
     /**
      * @test
      */
-    public function createListOfRegistrationsForConfigurationAttendanceCsvFieldsEmptyDoesNotAddSemicolonOnEndOfHeader(
+    public function createAndOutputListOfRegistrationsForConfigurationAttendanceCsvFieldsEmptyDoesNotAddSemicolonOnEndOfHeader(
     ): void {
         $this->configuration->setAsString('fieldsFromAttendanceForCsv', '');
         $this->configuration->setAsString('fieldsFromFeUserForCsv', 'name');
@@ -673,7 +489,7 @@ final class CsvDownloaderTest extends FunctionalTestCase
     /**
      * @test
      */
-    public function createListOfRegistrationsForConfigurationFeUserCsvFieldsEmptyDoesNotAddSemicolonAtBeginningOfHeader(
+    public function createAndOutputListOfRegistrationsForConfigurationFeUserCsvFieldsEmptyDoesNotAddSemicolonAtBeginningOfHeader(
     ): void {
         $this->configuration->setAsString('fieldsFromAttendanceForCsv', 'address');
         $this->configuration->setAsString('fieldsFromFeUserForCsv', '');
@@ -687,7 +503,7 @@ final class CsvDownloaderTest extends FunctionalTestCase
     /**
      * @test
      */
-    public function createListOfRegistrationsForBothConfigurationFieldsEmptyReturnsCrLf(): void
+    public function createAndOutputListOfRegistrationsForBothConfigurationFieldsEmptyReturnsCrLf(): void
     {
         $this->configuration->setAsString('fieldsFromAttendanceForCsv', '');
         $this->configuration->setAsString('fieldsFromFeUserForCsv', '');
