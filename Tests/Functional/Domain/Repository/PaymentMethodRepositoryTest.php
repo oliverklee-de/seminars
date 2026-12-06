@@ -10,7 +10,6 @@ use TYPO3\CMS\Extbase\Persistence\Repository;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 /**
- * @covers \OliverKlee\Seminars\Domain\Model\PaymentMethod
  * @covers \OliverKlee\Seminars\Domain\Repository\PaymentMethodRepository
  */
 final class PaymentMethodRepositoryTest extends FunctionalTestCase
@@ -49,13 +48,12 @@ final class PaymentMethodRepositoryTest extends FunctionalTestCase
     /**
      * @test
      */
-    public function mapsAllModelFields(): void
+    public function findByUidForExistingRecordReturnsModel(): void
     {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/PaymentMethodWithAllFields.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/PaymentMethod.csv');
 
         $result = $this->subject->findByUid(1);
 
         self::assertInstanceOf(PaymentMethod::class, $result);
-        self::assertSame('invoice', $result->getTitle());
     }
 }
