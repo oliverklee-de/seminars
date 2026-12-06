@@ -309,9 +309,6 @@ class LegacyRegistration extends AbstractModel
         return $this->user;
     }
 
-    /**
-     * @param FrontEndUser $user
-     */
     public function setFrontEndUser(FrontEndUser $user): void
     {
         $this->user = $user;
@@ -381,8 +378,6 @@ class LegacyRegistration extends AbstractModel
 
     /**
      * Checks whether the attendee has stated any special interests.
-     *
-     * @return bool
      */
     public function hasInterests(): bool
     {
@@ -504,8 +499,6 @@ class LegacyRegistration extends AbstractModel
 
     /**
      * Gets the billing address, formatted as plain text.
-     *
-     * @return string
      */
     public function getBillingAddress(): string
     {

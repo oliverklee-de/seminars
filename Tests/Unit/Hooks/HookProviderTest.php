@@ -43,8 +43,6 @@ final class HookProviderTest extends UnitTestCase
 
     /**
      * Creates a TestingHookInterface implementor object.
-     *
-     * @return TestingHookImplementor
      */
     private function createTestingHookImplementor(): TestingHookImplementor
     {
@@ -53,8 +51,6 @@ final class HookProviderTest extends UnitTestCase
 
     /**
      * Creates a second TestingHookInterface implementor object.
-     *
-     * @return TestingHookImplementor2
      */
     private function createTestingHookImplementor2(): TestingHookImplementor2
     {
@@ -63,10 +59,6 @@ final class HookProviderTest extends UnitTestCase
 
     /**
      * Creates a TestingHookInterface accepting Hook object.
-     *
-     * @param string $index
-     *
-     * @return HookProvider
      */
     private function createHookObject(string $index = ''): HookProvider
     {

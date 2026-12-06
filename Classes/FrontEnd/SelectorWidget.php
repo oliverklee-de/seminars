@@ -281,8 +281,6 @@ class SelectorWidget extends AbstractView
 
     /**
      * Gets the hook provider for the selector widget.
-     *
-     * @return HookProvider
      */
     protected function getSelectorWidgetHookProvider(): HookProvider
     {
