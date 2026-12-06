@@ -8,7 +8,6 @@ use OliverKlee\Oelib\Configuration\ConfigurationRegistry;
 use OliverKlee\Oelib\Configuration\DummyConfiguration;
 use OliverKlee\Oelib\Mapper\MapperRegistry;
 use OliverKlee\Oelib\Testing\TestingFramework;
-use OliverKlee\Seminars\Domain\Model\Registration\Registration;
 use OliverKlee\Seminars\Mapper\FrontEndUserMapper;
 use OliverKlee\Seminars\OldModel\LegacyRegistration;
 use OliverKlee\Seminars\Tests\LegacyFunctional\Support\BackendLanguageTrait;
@@ -173,42 +172,6 @@ final class LegacyRegistrationTest extends FunctionalTestCase
     public function isOk(): void
     {
         self::assertTrue($this->subject->isOk());
-    }
-
-    // Tests regarding the status.
-
-    /**
-     * @test
-     */
-    public function getStatusInitiallyReturnsRegular(): void
-    {
-        self::assertSame('regular', $this->subject->getStatus());
-    }
-
-    /**
-     * @return array<string, array{0: Registration::STATUS_*, 1: non-empty-string}>
-     */
-    public static function statusDataProvider(): array
-    {
-        return [
-            'regular' => [Registration::STATUS_REGULAR, 'regular'],
-            'waiting list' => [Registration::STATUS_WAITING_LIST, 'waiting list'],
-            'nonbinding reservation' => [Registration::STATUS_NONBINDING_RESERVATION, 'nonbinding reservation'],
-        ];
-    }
-
-    /**
-     * @test
-     *
-     * @param Registration::STATUS_* $status
-     *
-     * @dataProvider statusDataProvider
-     */
-    public function getStatusReturnsLabelForStatus(int $status, string $label): void
-    {
-        $this->subject->setStatus($status);
-
-        self::assertSame($label, $this->subject->getStatus());
     }
 
     // Tests regarding getting the registration data.

@@ -204,15 +204,6 @@
       <trans-unit id="label_status.I.4">
         <source>Retired</source>
       </trans-unit>
-      <trans-unit id="status_regular">
-        <source>regular</source>
-      </trans-unit>
-      <trans-unit id="status_waiting_list">
-        <source>waiting list</source>
-      </trans-unit>
-      <trans-unit id="status_nonbinding_reservation">
-        <source>nonbinding reservation</source>
-      </trans-unit>
       <trans-unit id="label_yes">
         <source>yes</source>
       </trans-unit>

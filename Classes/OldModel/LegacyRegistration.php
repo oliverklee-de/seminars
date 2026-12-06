@@ -771,28 +771,6 @@ class LegacyRegistration extends AbstractModel
     }
 
     /**
-     * Gets this registration's status as a localized string.
-     *
-     * @return string a localized version of either "waiting list", "nonbinding reservation" or "regular"
-     */
-    public function getStatus(): string
-    {
-        $status = $this->getRecordPropertyInteger('registration_queue');
-        switch ($status) {
-            case Registration::STATUS_WAITING_LIST:
-                $languageKey = 'status_waiting_list';
-                break;
-            case Registration::STATUS_NONBINDING_RESERVATION:
-                $languageKey = 'status_nonbinding_reservation';
-                break;
-            default:
-                $languageKey = 'status_regular';
-        }
-
-        return $this->translate($languageKey);
-    }
-
-    /**
      * Returns our attendees names.
      *
      * @return string our attendees' names, will be empty if this registration has no attendees names
