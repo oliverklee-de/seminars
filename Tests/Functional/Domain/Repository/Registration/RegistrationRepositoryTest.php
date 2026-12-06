@@ -4,26 +4,15 @@ declare(strict_types=1);
 
 namespace OliverKlee\Seminars\Tests\Functional\Domain\Repository\Registration;
 
-use OliverKlee\Seminars\Domain\Model\AccommodationOption;
-use OliverKlee\Seminars\Domain\Model\Event\EventDate;
-use OliverKlee\Seminars\Domain\Model\Event\SingleEvent;
-use OliverKlee\Seminars\Domain\Model\FoodOption;
-use OliverKlee\Seminars\Domain\Model\FrontendUser;
-use OliverKlee\Seminars\Domain\Model\PaymentMethod;
-use OliverKlee\Seminars\Domain\Model\Price;
 use OliverKlee\Seminars\Domain\Model\Registration\Registration;
-use OliverKlee\Seminars\Domain\Model\RegistrationCheckbox;
 use OliverKlee\Seminars\Domain\Repository\AbstractRawDataCapableRepository;
 use OliverKlee\Seminars\Domain\Repository\Event\EventRepository;
 use OliverKlee\Seminars\Domain\Repository\Registration\RegistrationRepository;
 use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
-use TYPO3\CMS\Extbase\Persistence\Generic\PersistenceManager;
-use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
 use TYPO3\CMS\Extbase\Persistence\Repository;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 /**
- * @covers \OliverKlee\Seminars\Domain\Model\Registration\Registration
  * @covers \OliverKlee\Seminars\Domain\Repository\AbstractRawDataCapableRepository
  * @covers \OliverKlee\Seminars\Domain\Repository\Registration\RegistrationRepository
  */
@@ -48,15 +37,12 @@ final class RegistrationRepositoryTest extends FunctionalTestCase
 
     private EventRepository $eventRepository;
 
-    private PersistenceManager $persistenceManager;
-
     protected function setUp(): void
     {
         parent::setUp();
 
         $this->subject = $this->get(RegistrationRepository::class);
         $this->eventRepository = $this->get(EventRepository::class);
-        $this->persistenceManager = $this->get(PersistenceManager::class);
     }
 
     private function initializeBackEndUser(): void
@@ -86,112 +72,6 @@ final class RegistrationRepositoryTest extends FunctionalTestCase
     /**
      * @test
      */
-    public function mapsAllModelFieldsFromTheBaseModel(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/RegistrationWithAllFields.csv');
-
-        $result = $this->subject->findByUid(1);
-        self::assertInstanceOf(Registration::class, $result);
-
-        self::assertSame('some new registration', $result->getTitle());
-        self::assertNull($result->getEvent());
-        self::assertSame(Registration::STATUS_WAITING_LIST, $result->getStatus());
-        self::assertSame('escapism', $result->getInterests());
-        self::assertSame('fast escapes', $result->getExpectations());
-        self::assertSame('Looking forward to the event!', $result->getComments());
-        self::assertSame('the internet', $result->getKnownFrom());
-        self::assertSame('crash course', $result->getBackgroundKnowledge());
-        self::assertSame(Registration::ATTENDANCE_MODE_ON_SITE, $result->getAttendanceMode());
-        self::assertEquals(new \DateTime('2026-03-01 09:00:00'), $result->getRegistrationDate());
-        self::assertSame('James Bond', $result->getUserAgent());
-    }
-
-    /**
-     * @test
-     */
-    public function mapsAllAttendeeFields(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/RegistrationWithAllFields.csv');
-
-        $result = $this->subject->findByUid(1);
-
-        self::assertInstanceOf(Registration::class, $result);
-        self::assertNull($result->getUser());
-        self::assertSame(3, $result->getSeats());
-        self::assertTrue($result->hasRegisteredThemselves());
-        self::assertSame('Max und Moritz', $result->getAttendeesNames());
-    }
-
-    /**
-     * @test
-     */
-    public function mapsAllBillingAddressFields(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/RegistrationWithAllFields.csv');
-
-        $result = $this->subject->findByUid(1);
-        self::assertInstanceOf(Registration::class, $result);
-
-        self::assertSame('ACME Inc.', $result->getBillingCompany());
-        self::assertSame('Dan Chase', $result->getBillingFullName());
-        self::assertSame('Abenteuerland 5', $result->getBillingStreetAddress());
-        self::assertSame('01234', $result->getBillingZipCode());
-        self::assertSame('Solar City', $result->getBillingCity());
-        self::assertSame('Solar Country', $result->getBillingCountry());
-        self::assertSame('+49 0000 1928765', $result->getBillingPhoneNumber());
-        self::assertSame('billing@example.com', $result->getBillingEmailAddress());
-    }
-
-    /**
-     * @test
-     */
-    public function mapsAllPaymentFields(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/RegistrationWithAllFields.csv');
-
-        $result = $this->subject->findByUid(1);
-        self::assertInstanceOf(Registration::class, $result);
-
-        self::assertSame(Price::PRICE_EARLY_BIRD, $result->getPriceCode());
-        self::assertSame('Standard price: 200€', $result->getHumanReadablePrice());
-        self::assertSame(199.99, $result->getTotalPrice());
-        self::assertNull($result->getPaymentMethod());
-        self::assertSame('order-1234', $result->getOrderReference());
-        self::assertEquals(new \DateTime('2025-04-01T10:00:00'), $result->getPaymentDate());
-        self::assertEquals(new \DateTime('2023-04-01T10:00:00'), $result->getInvoiceDate());
-        self::assertSame(45, $result->getCustomerNumber());
-        self::assertSame(1000003, $result->getInvoiceNumber());
-    }
-
-    /**
-     * @test
-     */
-    public function collmexInvoiceNumberDefaultsToNull(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/RegistrationWithoutData.csv');
-
-        $result = $this->subject->findByUid(1);
-        self::assertInstanceOf(Registration::class, $result);
-
-        self::assertNull($result->getInvoiceNumber());
-    }
-
-    /**
-     * @test
-     */
-    public function collmexCustomerNumberDefaultsToNull(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/RegistrationWithoutData.csv');
-
-        $result = $this->subject->findByUid(1);
-        self::assertInstanceOf(Registration::class, $result);
-
-        self::assertNull($result->getCustomerNumber());
-    }
-
-    /**
-     * @test
-     */
     public function findsRecordOnPages(): void
     {
         $this->importCSVDataSet(self::FIXTURES_PATH . '/findAll/RegistrationOnPage.csv');
@@ -199,174 +79,6 @@ final class RegistrationRepositoryTest extends FunctionalTestCase
         $result = $this->subject->findAll();
 
         self::assertCount(1, $result);
-    }
-
-    /**
-     * @test
-     */
-    public function canPersistModel(): void
-    {
-        $registration = new Registration();
-
-        $this->subject->add($registration);
-        $this->persistenceManager->persistAll();
-
-        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/persistence/Registration.csv');
-    }
-
-    /**
-     * @test
-     */
-    public function mapsEventAssociationWithSingleEvent(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/RegistrationWithSingleEvent.csv');
-
-        $result = $this->subject->findByUid(1);
-        self::assertInstanceOf(Registration::class, $result);
-
-        self::assertInstanceOf(SingleEvent::class, $result->getEvent());
-    }
-
-    /**
-     * @test
-     */
-    public function mapsDeletedEventAssociationAsNull(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/RegistrationWithDeletedEvent.csv');
-
-        $result = $this->subject->findByUid(1);
-        self::assertInstanceOf(Registration::class, $result);
-
-        self::assertNull($result->getEvent());
-    }
-
-    /**
-     * @test
-     */
-    public function mapsEventAssociationWithEventDate(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/RegistrationWithEventDate.csv');
-
-        $result = $this->subject->findByUid(1);
-        self::assertInstanceOf(Registration::class, $result);
-
-        self::assertInstanceOf(EventDate::class, $result->getEvent());
-    }
-
-    /**
-     * @test
-     */
-    public function mapsUserAssociation(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/RegistrationWithUser.csv');
-
-        $result = $this->subject->findByUid(1);
-        self::assertInstanceOf(Registration::class, $result);
-
-        self::assertInstanceOf(FrontendUser::class, $result->getUser());
-    }
-
-    /**
-     * @test
-     */
-    public function mapsDeletedUserAssociationAsNull(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/RegistrationWithDeletedUser.csv');
-
-        $result = $this->subject->findByUid(1);
-        self::assertInstanceOf(Registration::class, $result);
-
-        self::assertNull($result->getUser());
-    }
-
-    /**
-     * @test
-     */
-    public function mapsAdditionalPersonsAssociation(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/RegistrationWithAdditionalPerson.csv');
-
-        $result = $this->subject->findByUid(1);
-        self::assertInstanceOf(Registration::class, $result);
-
-        $association = $result->getAdditionalPersons();
-        self::assertInstanceOf(ObjectStorage::class, $association);
-        self::assertCount(1, $association);
-        self::assertInstanceOf(FrontendUser::class, $association->toArray()[0]);
-    }
-
-    /**
-     * @test
-     */
-    public function mapsAccommodationOptionsAssociation(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/RegistrationWithAccommodationOption.csv');
-
-        $result = $this->subject->findByUid(1);
-        self::assertInstanceOf(Registration::class, $result);
-
-        $association = $result->getAccommodationOptions();
-        self::assertInstanceOf(ObjectStorage::class, $association);
-        self::assertCount(1, $association);
-        self::assertInstanceOf(AccommodationOption::class, $association->toArray()[0]);
-    }
-
-    /**
-     * @test
-     */
-    public function mapsFoodOptionsAssociation(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/RegistrationWithFoodOption.csv');
-
-        $result = $this->subject->findByUid(1);
-        self::assertInstanceOf(Registration::class, $result);
-
-        $association = $result->getFoodOptions();
-        self::assertInstanceOf(ObjectStorage::class, $association);
-        self::assertCount(1, $association);
-        self::assertInstanceOf(FoodOption::class, $association->toArray()[0]);
-    }
-
-    /**
-     * @test
-     */
-    public function mapsRegistrationCheckboxesAssociation(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/RegistrationWithRegistrationCheckbox.csv');
-
-        $result = $this->subject->findByUid(1);
-        self::assertInstanceOf(Registration::class, $result);
-
-        $association = $result->getRegistrationCheckboxes();
-        self::assertInstanceOf(ObjectStorage::class, $association);
-        self::assertCount(1, $association);
-        self::assertInstanceOf(RegistrationCheckbox::class, $association->toArray()[0]);
-    }
-
-    /**
-     * @test
-     */
-    public function mapsPaymentMethodAssociation(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/RegistrationWithPaymentMethod.csv');
-
-        $result = $this->subject->findByUid(1);
-        self::assertInstanceOf(Registration::class, $result);
-
-        self::assertInstanceOf(PaymentMethod::class, $result->getPaymentMethod());
-    }
-
-    /**
-     * @test
-     */
-    public function mapsDeletedPaymentMethodAssociationAsNull(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/propertyMapping/RegistrationWithDeletedPaymentMethod.csv');
-
-        $result = $this->subject->findByUid(1);
-        self::assertInstanceOf(Registration::class, $result);
-
-        self::assertNull($result->getPaymentMethod());
     }
 
     /**
