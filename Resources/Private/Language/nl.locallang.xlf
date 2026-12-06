@@ -271,18 +271,6 @@
         <source>Retired</source>
         <target state="final">Gepensioneerd</target>
       </trans-unit>
-      <trans-unit id="status_regular" approved="yes">
-        <source>regular</source>
-        <target state="final">standaar</target>
-      </trans-unit>
-      <trans-unit id="status_waiting_list" approved="yes">
-        <source>waiting list</source>
-        <target state="final">wachtlijst</target>
-      </trans-unit>
-      <trans-unit id="status_nonbinding_reservation">
-        <source>nonbinding reservation</source>
-        <target state="needs-translation">nonbinding reservation</target>
-      </trans-unit>
       <trans-unit id="label_yes" approved="yes">
         <source>yes</source>
         <target state="final">ja</target>
