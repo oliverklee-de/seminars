@@ -271,18 +271,6 @@
         <source>Retired</source>
         <target state="translated">Emekli</target>
       </trans-unit>
-      <trans-unit id="status_regular">
-        <source>regular</source>
-        <target state="translated">normal</target>
-      </trans-unit>
-      <trans-unit id="status_waiting_list">
-        <source>waiting list</source>
-        <target state="translated">bekleme listesi</target>
-      </trans-unit>
-      <trans-unit id="status_nonbinding_reservation">
-        <source>nonbinding reservation</source>
-        <target state="needs-translation">nonbinding reservation</target>
-      </trans-unit>
       <trans-unit id="label_yes">
         <source>yes</source>
         <target state="translated">evet</target>
