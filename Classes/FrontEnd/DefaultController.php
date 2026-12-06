@@ -730,11 +730,11 @@ class DefaultController extends TemplateHelper
 
         foreach ($legacyEvent->getSpeakerBag($speakerType) as $speaker) {
             assert($speaker instanceof LegacySpeaker);
-            $name = $speaker->getLinkedTitle();
+            $speakerTitle = $this->renderLinkedSpeakerTitle($speaker);
             if ($speaker->hasOrganization()) {
-                $name .= ', ' . \htmlspecialchars($speaker->getOrganization(), ENT_QUOTES | ENT_HTML5);
+                $speakerTitle .= ', ' . \htmlspecialchars($speaker->getOrganization(), ENT_QUOTES | ENT_HTML5);
             }
-            $this->setMarker('speaker_item_title', $name);
+            $this->setMarker('speaker_item_title', $speakerTitle);
             $this->setMarker(
                 'speaker_item_description',
                 $speaker->hasDescription() ? $speaker->getDescription() : '',
@@ -744,6 +744,27 @@ class DefaultController extends TemplateHelper
         }
 
         return \implode("\n", $result);
+    }
+
+    /**
+     * Creates a link to the speaker's homepage, with the title as link text.
+     *
+     * @return string the speaker's title wrapped in a link tag,
+     *                or just the speaker name if the speaker has no homepage
+     */
+    public function renderLinkedSpeakerTitle(LegacySpeaker $speaker): string
+    {
+        $encodedTitle = \htmlspecialchars($speaker->getTitle(), ENT_QUOTES | ENT_HTML5);
+        if ($speaker->hasHomepage()) {
+            $contentObjectRenderer = $this->cObj;
+            assert($contentObjectRenderer instanceof ContentObjectRenderer);
+            $result = (string)$contentObjectRenderer
+                ->typoLink($encodedTitle, ['parameter' => $speaker->getHomepage()]);
+        } else {
+            $result = $encodedTitle;
+        }
+
+        return $result;
     }
 
     /**

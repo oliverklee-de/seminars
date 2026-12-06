@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace OliverKlee\Seminars\OldModel;
 
-use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
-use TYPO3\CMS\Frontend\Controller\TypoScriptFrontendController;
-
 /**
  * This class represents a speaker.
  */
@@ -176,26 +173,6 @@ class LegacySpeaker extends AbstractModel
     public function getEmail(): string
     {
         return $this->getRecordPropertyString('email');
-    }
-
-    /**
-     * Creates a link to this speaker's homepage, with the title as link text.
-     *
-     * @return string this speaker's title wrapped in a link tag, or if the
-     *                speaker has no homepage just the speaker name
-     */
-    public function getLinkedTitle(): string
-    {
-        $encodedTitle = \htmlspecialchars($this->getTitle(), ENT_QUOTES | ENT_HTML5);
-        $frontEndController = $GLOBALS['TSFE'] ?? null;
-        $contentObject = $frontEndController instanceof TypoScriptFrontendController ? $frontEndController->cObj : null;
-        if ($contentObject instanceof ContentObjectRenderer && $this->hasHomepage()) {
-            $result = (string)$contentObject->typoLink($encodedTitle, ['parameter' => $this->getHomepage()]);
-        } else {
-            $result = $encodedTitle;
-        }
-
-        return $result;
     }
 
     /**
