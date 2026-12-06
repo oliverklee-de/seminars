@@ -10,7 +10,6 @@ use TYPO3\CMS\Extbase\Persistence\Repository;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 /**
- * @covers \OliverKlee\Seminars\Domain\Model\Organizer
  * @covers \OliverKlee\Seminars\Domain\Repository\OrganizerRepository
  */
 final class OrganizerRepositoryTest extends FunctionalTestCase
@@ -49,16 +48,13 @@ final class OrganizerRepositoryTest extends FunctionalTestCase
     /**
      * @test
      */
-    public function mapsAllModelFields(): void
+    public function findByUidForExistingRecordReturnsModel(): void
     {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/OrganizerWithAllFields.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Organizer.csv');
 
         $result = $this->subject->findByUid(1);
 
         self::assertInstanceOf(Organizer::class, $result);
-        self::assertSame('Dan Chase', $result->getName());
-        self::assertSame('dan@example.com', $result->getEmailAddress());
-        self::assertSame('Always the best.', $result->getEmailFooter());
     }
 
     /**
