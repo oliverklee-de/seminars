@@ -271,18 +271,6 @@
         <source>Retired</source>
         <target>crwdns301862:0crwdne301862:0</target>
       </trans-unit>
-      <trans-unit id="status_regular">
-        <source>regular</source>
-        <target>crwdns301864:0crwdne301864:0</target>
-      </trans-unit>
-      <trans-unit id="status_waiting_list">
-        <source>waiting list</source>
-        <target>crwdns301866:0crwdne301866:0</target>
-      </trans-unit>
-      <trans-unit id="status_nonbinding_reservation">
-        <source>nonbinding reservation</source>
-        <target>crwdns369790:0crwdne369790:0</target>
-      </trans-unit>
       <trans-unit id="label_yes">
         <source>yes</source>
         <target>crwdns301868:0crwdne301868:0</target>
