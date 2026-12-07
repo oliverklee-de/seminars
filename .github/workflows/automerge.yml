@@ -1,23 +1,33 @@
-name: automerge
+# https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+name: auto-merge
 
 on:
-  # We're using pull_request_target instead of pull_request due to permission issues with the pull_request target:
-  # https://docs.github.com/en/code-security/dependabot/working-with-dependabot/automating-dependabot-with-github-actions#responding-to-events
-  pull_request_target:
+  pull_request:
+
+permissions: { }
+
+concurrency:
+  group: auto-merge-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  automerge:
+  auto-merge:
     name: Dependabot auto-merge
 
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
+
+    permissions:
+      contents: write # required to merge to the main branch
+      pull-requests: write # required to change the state of the PR
 
     timeout-minutes: 1
 
-    if: ${{ github.actor == 'dependabot[bot]' }}
+    if: ${{ github.event.pull_request.user.login == 'dependabot[bot]' }}
 
     steps:
-      - name: Enable automerge
-        shell: bash
-        run: gh pr merge -R "${{ github.repository }}" --squash --auto "${{ github.event.pull_request.number }}"
+      - name: Enable auto-merge
+        run: gh pr merge -R "${GITHUB_REPOSITORY}" --squash --auto "${PR_NUMBER}"
         env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
