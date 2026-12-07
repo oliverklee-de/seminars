@@ -83,24 +83,6 @@ final class EventBagBuilderTest extends FunctionalTestCase
     /**
      * @test
      */
-    public function builderFindsHiddenEventsInBackEndMode(): void
-    {
-        $this->testingFramework->createRecord(
-            'tx_seminars_seminars',
-            ['hidden' => 1],
-        );
-
-        $this->subject->setBackEndMode();
-        $bag = $this->subject->build();
-
-        self::assertFalse(
-            $bag->isEmpty(),
-        );
-    }
-
-    /**
-     * @test
-     */
     public function builderIgnoresTimedEventsByDefault(): void
     {
         $this->testingFramework->createRecord(
@@ -112,26 +94,6 @@ final class EventBagBuilderTest extends FunctionalTestCase
         $bag = $this->subject->build();
 
         self::assertTrue(
-            $bag->isEmpty(),
-        );
-    }
-
-    /**
-     * @test
-     */
-    public function builderFindsTimedEventsInBackEndMode(): void
-    {
-        $this->testingFramework->createRecord(
-            'tx_seminars_seminars',
-            [
-                'endtime' => $this->nowAsUnixTimestamp - 1000,
-            ],
-        );
-
-        $this->subject->setBackEndMode();
-        $bag = $this->subject->build();
-
-        self::assertFalse(
             $bag->isEmpty(),
         );
     }

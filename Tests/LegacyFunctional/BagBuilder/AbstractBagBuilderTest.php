@@ -118,52 +118,6 @@ final class AbstractBagBuilderTest extends FunctionalTestCase
     /**
      * @test
      */
-    public function builderInitiallyHasNoSourcePages(): void
-    {
-        self::assertFalse(
-            $this->subject->hasSourcePages(),
-        );
-    }
-
-    /**
-     * @test
-     */
-    public function builderHasSourcePagesWithOnePage(): void
-    {
-        $this->subject->setSourcePages((string)$this->dummySysFolderPid);
-
-        self::assertTrue(
-            $this->subject->hasSourcePages(),
-        );
-    }
-
-    /**
-     * @test
-     */
-    public function builderHasSourcePagesWithTwoPages(): void
-    {
-        $this->subject->setSourcePages($this->dummySysFolderPid . ',' . ($this->dummySysFolderPid + 1));
-
-        self::assertTrue(
-            $this->subject->hasSourcePages(),
-        );
-    }
-
-    /**
-     * @test
-     */
-    public function builderHasNoSourcePagesWithEvilSql(): void
-    {
-        $this->subject->setSourcePages('; DROP TABLE tx_seminars_test;');
-
-        self::assertFalse(
-            $this->subject->hasSourcePages(),
-        );
-    }
-
-    /**
-     * @test
-     */
     public function builderSelectsRecordsFromAllPagesByDefault(): void
     {
         $this->testingFramework->createRecord(
@@ -484,49 +438,6 @@ final class AbstractBagBuilderTest extends FunctionalTestCase
         );
     }
 
-    /**
-     * @test
-     */
-    public function whereClausePartInitiallyIsEmpty(): void
-    {
-        self::assertSame('', $this->subject->getWhereClausePart('testpart'));
-    }
-
-    /**
-     * @test
-     */
-    public function whereClausePartCanBeSetAndCanBeRetrieved(): void
-    {
-        $this->subject->setWhereClausePart('testpart', 'testpart IN (1,2,3)');
-
-        self::assertSame('testpart IN (1,2,3)', $this->subject->getWhereClausePart('testpart'));
-    }
-
-    /**
-     * @test
-     */
-    public function whereClausePartSettingToEmptyCompletelyRemovesIt(): void
-    {
-        $this->subject->setWhereClausePart('testpart', 'testpart IN (1,2,3)');
-        $this->subject->setWhereClausePart('testpart', '');
-
-        // We're using assertNotContains here because the WHERE clause always
-        // contains a test-specific prefix
-        self::assertStringNotContainsString(' AND ', $this->subject->getWhereClause());
-    }
-
-    /**
-     * @test
-     */
-    public function whereClausePartCanBeSetAndGetsAddedToWhereClause(): void
-    {
-        $this->subject->setWhereClausePart('testpart', 'testpart IN (1,2,3)');
-
-        // We're using assertContains here because the WHERE clause always
-        // contains a test-specific prefix
-        self::assertStringContainsString('testpart IN (1,2,3)', $this->subject->getWhereClause());
-    }
-
     /////////////////////////////////
     // Test concerning limitToTitle
     /////////////////////////////////
@@ -637,40 +548,6 @@ final class AbstractBagBuilderTest extends FunctionalTestCase
         $this->subject->addAdditionalTableName('tx_seminars_seminars');
 
         self::assertContains(
-            'tx_seminars_seminars',
-            $this->subject->getAdditionalTableNames(),
-        );
-    }
-
-    /////////////////////////////////////////////////
-    // Tests concerning removeAdditionalTableName()
-    /////////////////////////////////////////////////
-
-    /**
-     * @test
-     */
-    public function removeAdditionalTableNameWithNotSetTableNameThrowsException(): void
-    {
-        $this->expectException(
-            \InvalidArgumentException::class,
-        );
-        $this->expectExceptionMessage(
-            'The given additional table name does not exist in the list '
-            . 'of additional table names.',
-        );
-
-        $this->subject->removeAdditionalTableName('tx_seminars_seminars');
-    }
-
-    /**
-     * @test
-     */
-    public function removeAdditionalTableNameWithSetTableNameRemovesAdditionalTableName(): void
-    {
-        $this->subject->addAdditionalTableName('tx_seminars_seminars');
-        $this->subject->removeAdditionalTableName('tx_seminars_seminars');
-
-        self::assertNotContains(
             'tx_seminars_seminars',
             $this->subject->getAdditionalTableNames(),
         );

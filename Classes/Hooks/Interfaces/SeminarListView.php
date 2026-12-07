@@ -24,9 +24,6 @@ interface SeminarListView extends Hook
      *
      * @param DefaultController $controller the calling controller
      * @param string $whatToDisplay the flavor of list view: 'seminar_list', 'topic_list', 'other_dates'
-     *
-     * @see AbstractBagBuilder::getWhereClausePart()
-     * @see AbstractBagBuilder::setWhereClausePart()
      */
     public function modifyEventBagBuilder(
         DefaultController $controller,

@@ -94,16 +94,6 @@ abstract class AbstractBagBuilder
     }
 
     /**
-     * Configures the bag to work like a BE list: It will use the default
-     * sorting in the BE, and hidden records will be shown.
-     */
-    public function setBackEndMode(): void
-    {
-        $this->showHiddenRecords();
-        $this->ignoreTimingOfRecords = true;
-    }
-
-    /**
      * Sets the PIDs of the system folders that contain the records.
      *
      * @param string $sourcePagePids
@@ -130,14 +120,6 @@ abstract class AbstractBagBuilder
     }
 
     /**
-     * Checks whether some source pages have already been set.
-     */
-    public function hasSourcePages(): bool
-    {
-        return isset($this->whereClauseParts['pages']);
-    }
-
-    /**
      * Returns the WHERE clause for the bag to create.
      *
      * The WHERE clause will be complete except for the enableFields additions.
@@ -156,36 +138,6 @@ abstract class AbstractBagBuilder
     }
 
     /**
-     * Returns a WHERE clause part for the bag to create.
-     *
-     * If the bag does not have such limitation imposed upon, the return value will be empty.
-     *
-     * @param non-empty-string $key the limitation key to return, must not be empty
-     *
-     * @return string WHERE clause part for the bag to create, may be empty
-     */
-    public function getWhereClausePart(string $key): string
-    {
-        return $this->whereClauseParts[$key] ?? '';
-    }
-
-    /**
-     * Sets a WHERE clause part (limitation) for the bag to create.
-     *
-     * @param non-empty-string $key the limitation key to return, must not be empty
-     * @param string $value the WHERE clause part of a limitation, empty value removes the limitation
-     */
-    public function setWhereClausePart(string $key, string $value): void
-    {
-        if ($value === '') {
-            unset($this->whereClauseParts[$key]);
-            return;
-        }
-
-        $this->whereClauseParts[$key] = $value;
-    }
-
-    /**
      * Adds the table name given in the parameter $additionalTableName to
      * $this->additionalTableNames.
      *
@@ -194,24 +146,6 @@ abstract class AbstractBagBuilder
     public function addAdditionalTableName(string $additionalTableName): void
     {
         $this->additionalTableNames[$additionalTableName] = $additionalTableName;
-    }
-
-    /**
-     * Removes the table name given in the parameter $additionalTableName from
-     * $this->additionalTableNames.
-     *
-     * @param non-empty-string $additionalTableName the table name to remove from the additional table names array
-     */
-    public function removeAdditionalTableName(string $additionalTableName): void
-    {
-        if (!isset($this->additionalTableNames[$additionalTableName])) {
-            throw new \InvalidArgumentException(
-                'The given additional table name does not exist in the list of additional table names.',
-                1333292582,
-            );
-        }
-
-        unset($this->additionalTableNames[$additionalTableName]);
     }
 
     public function setOrderBy(string $orderBy): void

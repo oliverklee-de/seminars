@@ -87,19 +87,6 @@ final class AbstractBagBuilderTest extends FunctionalTestCase
     /**
      * @test
      */
-    public function inBackEndModeFindsHiddenRecords(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/Testing.csv');
-
-        $this->subject->setBackEndMode();
-        $bag = $this->subject->build();
-
-        self::assertBagHasUid($bag, 2);
-    }
-
-    /**
-     * @test
-     */
     public function byDefaultIgnoresTimedRecords(): void
     {
         $this->importCSVDataSet(self::FIXTURES_PATH . '/Testing.csv');
@@ -112,36 +99,10 @@ final class AbstractBagBuilderTest extends FunctionalTestCase
     /**
      * @test
      */
-    public function inBackEndModeFindsTimedRecords(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/Testing.csv');
-
-        $this->subject->setBackEndMode();
-        $bag = $this->subject->build();
-
-        self::assertBagHasUid($bag, 4);
-    }
-
-    /**
-     * @test
-     */
     public function byDefaultIgnoresDeletedRecords(): void
     {
         $this->importCSVDataSet(self::FIXTURES_PATH . '/Testing.csv');
 
-        $bag = $this->subject->build();
-
-        self::assertBagNotHasUid($bag, 3);
-    }
-
-    /**
-     * @test
-     */
-    public function inBackEndModeIgnoresDeletedRecords(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/Testing.csv');
-
-        $this->subject->setBackEndMode();
         $bag = $this->subject->build();
 
         self::assertBagNotHasUid($bag, 3);
