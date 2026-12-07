@@ -951,11 +951,6 @@ parameters:
 			path: ../../Classes/Templating/TemplateHelper.php
 
 		-
-			message: "#^PHPDoc tag @var with type non\\-falsy\\-string is not subtype of native type lowercase\\-string\\.$#"
-			count: 1
-			path: ../../Classes/Templating/TemplateHelper.php
-
-		-
 			message: "#^Property OliverKlee\\\\Seminars\\\\Templating\\\\TemplateHelper\\:\\:\\$LOCAL_LANG \\(array\\<string, array\\<string, array\\<int, array\\<string, string\\>\\>\\>\\>\\) does not accept array\\<string, array\\<array\\<int, array\\<string, mixed\\>\\>\\>\\>\\.$#"
 			count: 1
 			path: ../../Classes/Templating/TemplateHelper.php

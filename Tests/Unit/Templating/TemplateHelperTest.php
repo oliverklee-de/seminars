@@ -4124,23 +4124,6 @@ final class TemplateHelperTest extends UnitTestCase
     /**
      * @test
      */
-    public function getSubpartWithLabelsReturnsVerbatimSubpartWithoutLabels(): void
-    {
-        $subpartContent = 'Subpart content';
-        $templateCode = 'Text before the subpart
-            <!-- ###MY_SUBPART### -->'
-            . $subpartContent
-            . '<!-- ###MY_SUBPART### -->'
-            . 'Text after the subpart.';
-
-        $this->subject->processTemplate($templateCode);
-
-        self::assertSame($subpartContent, $this->subject->getSubpartWithLabels('MY_SUBPART'));
-    }
-
-    /**
-     * @test
-     */
     public function getCompleteTemplateReturnsCompleteTemplateContent(): void
     {
         $templateCode = "This is a test including\na linefeed.\n";
