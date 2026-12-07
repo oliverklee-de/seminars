@@ -27,8 +27,6 @@ use TYPO3\CMS\Frontend\Controller\TypoScriptFrontendController;
  */
 abstract class TemplateHelper
 {
-    private const LABEL_PATTERN = '/###(LABEL_([A-Z\\d_]+))###/';
-
     /**
      * @var list<false|''|0|'0'|null>
      */
@@ -842,39 +840,6 @@ abstract class TemplateHelper
     public function getSubpart(string $key = ''): string
     {
         return $this->getTemplate()->getSubpart($key);
-    }
-
-    /**
-     * Retrieves a named subpart, recursively filling in its inner subparts
-     * and markers. Inner subparts that are marked to be hidden will be
-     * substituted with empty strings.
-     *
-     * This function either works on the subpart with the name $key or the
-     * complete HTML template if $key is an empty string.
-     *
-     * All label markers in the rendered subpart are automatically replaced with their corresponding localized labels,
-     * removing the need use the very expensive setLabels method.
-     *
-     * @param string $subpartKey
-     *        key of an existing subpart, for example 'LIST_ITEM' (without the ###),
-     *        or an empty string to use the complete HTML template
-     *
-     * @return string the subpart content or an empty string if the subpart is hidden or the subpart name is missing
-     */
-    public function getSubpartWithLabels(string $subpartKey = ''): string
-    {
-        $renderedSubpart = $this->getSubpart($subpartKey);
-
-        $translator = $this;
-        return (string)\preg_replace_callback(
-            self::LABEL_PATTERN,
-            static function (array $matches) use ($translator): string {
-                /** @var non-falsy-string $key */
-                $key = \strtolower($matches[1]);
-                return $translator->translate($key);
-            },
-            $renderedSubpart,
-        );
     }
 
     /**
