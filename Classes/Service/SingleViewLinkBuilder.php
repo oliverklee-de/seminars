@@ -25,16 +25,6 @@ class SingleViewLinkBuilder
     }
 
     /**
-     * Creates the absolute URL to the single view of the event $event.
-     *
-     * @return string the absolute URL for the event's single view, not htmlspecialchared
-     */
-    public function createAbsoluteUrlForEvent(Event $event): string
-    {
-        return GeneralUtility::locationHeaderUrl($this->createRelativeUrlForEvent($event));
-    }
-
-    /**
      * Creates the relative URL to the single view of the event $event.
      *
      * @return string the relative URL for the event's single view, not htmlspecialchared
