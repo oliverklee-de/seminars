@@ -57,14 +57,6 @@ class RegistrationBagBuilder extends AbstractBagBuilder
     }
 
     /**
-     * Removes the limitation for regular or on queue registrations.
-     */
-    public function removeQueueLimitation(): void
-    {
-        unset($this->whereClauseParts['queue']);
-    }
-
-    /**
      * Limits the bag to contain only registrations with seats equal or less
      * than the seats given in the parameter $seats.
      *
