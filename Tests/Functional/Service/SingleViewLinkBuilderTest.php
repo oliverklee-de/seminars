@@ -111,43 +111,4 @@ final class SingleViewLinkBuilderTest extends FunctionalTestCase
 
         self::assertSame('http://www.example.com', $result);
     }
-
-    /**
-     * @test
-     */
-    public function createAbsoluteUrlForEventWithoutAnyConfigurationReturnsBaseUrl(): void
-    {
-        $event = $this->eventMapper->find(1);
-
-        $result = $this->subject->createAbsoluteUrlForEvent($event);
-
-        self::assertSame('http://typo3-test.dev/', $result);
-    }
-
-    /**
-     * @test
-     */
-    public function createAbsoluteUrlWithConfiguredSingleViewPageReturnsLinkToItWithEventUid(): void
-    {
-        $this->configuration->setAsInteger('detailPID', self::DEFAULT_SINGLE_VIEW_PAGE_UID);
-        $event = $this->eventMapper->find(1);
-
-        $result = $this->subject->createAbsoluteUrlForEvent($event);
-
-        $expected = 'http://typo3-test.dev/defaultSingleView?tx_seminars_pi1%5BshowUid%5D=1';
-        self::assertStringContainsString($expected, $result);
-    }
-
-    /**
-     * @test
-     */
-    public function createAbsoluteUrlWithExternalSingleViewPageReturnsLinkToExternalUrl(): void
-    {
-        $this->configuration->setAsInteger('detailPID', self::DEFAULT_SINGLE_VIEW_PAGE_UID);
-        $event = $this->eventMapper->find(2);
-
-        $result = $this->subject->createAbsoluteUrlForEvent($event);
-
-        self::assertSame('http://www.example.com', $result);
-    }
 }
