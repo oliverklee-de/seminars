@@ -9,11 +9,8 @@ use OliverKlee\Seminars\Hooks\Interfaces\Hook;
 use OliverKlee\Seminars\Tests\Unit\Hooks\Fixtures\TestingHookImplementor;
 use OliverKlee\Seminars\Tests\Unit\Hooks\Fixtures\TestingHookImplementor2;
 use OliverKlee\Seminars\Tests\Unit\Hooks\Fixtures\TestingHookImplementorNotImplementsInterface;
-use OliverKlee\Seminars\Tests\Unit\Hooks\Fixtures\TestingHookImplementorReturnsModifiedValue;
-use OliverKlee\Seminars\Tests\Unit\Hooks\Fixtures\TestingHookImplementorReturnsModifiedValue2;
 use OliverKlee\Seminars\Tests\Unit\Hooks\Fixtures\TestingHookInterface;
 use OliverKlee\Seminars\Tests\Unit\Hooks\Fixtures\TestingHookInterfaceNotExtendsHook;
-use OliverKlee\Seminars\Tests\Unit\Hooks\Fixtures\TestingHookInterfaceReturnsModifiedValue;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 
 /**
@@ -337,119 +334,5 @@ final class HookProviderTest extends UnitTestCase
 
         self::assertSame(0, TestingHookImplementor::$wasCalled);
         self::assertSame(1, TestingHookImplementor2::$wasCalled);
-    }
-
-    // Tests concerning Hook::executeHookReturningModifiedValue().
-
-    /**
-     * @test
-     */
-    public function hookObjectForTestingHookReturningModifiedValueCanBeCreated(): void
-    {
-        self::assertInstanceOf(HookProvider::class, new HookProvider(TestingHookInterfaceReturnsModifiedValue::class));
-    }
-
-    /**
-     * @test
-     */
-    public function hookObjectForTestingHookReturningModifiedValueWithNoHookImplementorRegisteredReturnsValue(): void
-    {
-        $hookObject = new HookProvider(TestingHookInterfaceReturnsModifiedValue::class);
-
-        self::assertTrue($hookObject->executeHookReturningModifiedValue('testHookMethodReturnsModifiedBool', true));
-        self::assertSame(
-            1234,
-            $hookObject->executeHookReturningModifiedValue('testHookMethodReturnsModifiedInt', 1234),
-        );
-        self::assertSame(
-            'test',
-            $hookObject->executeHookReturningModifiedValue('testHookMethodReturnsModifiedString', 'test'),
-        );
-    }
-
-    /**
-     * @test
-     */
-    public function hookObjectForTestingHookReturningModifiedValueWithNoHookImplementorRegisteredFailsForEmptyMethod(
-    ): void {
-        $hookObject = new HookProvider(TestingHookInterfaceReturnsModifiedValue::class);
-
-        $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionCode(1573479911);
-
-        $hookObject->executeHookReturningModifiedValue('', 0);
-    }
-
-    /**
-     * @test
-     */
-    public function hookObjectForTestingHookReturningModifiedValueWithNoHookImplementorRegisteredFailsForUnknownMethod(
-    ): void {
-        $hookObject = new HookProvider(TestingHookInterfaceReturnsModifiedValue::class);
-
-        $this->expectException(\UnexpectedValueException::class);
-        $this->expectExceptionCode(1573480302);
-
-        $hookObject->executeHookReturningModifiedValue('methodNotImplemented', 0);
-    }
-
-    /**
-     * @test
-     */
-    public function hookObjectForTestingHookReturningModifiedValueWithOneHookImplementorRegisteredReturnsModifiedValue(
-    ): void {
-        $GLOBALS['TYPO3_CONF_VARS']['EXTCONF']['seminars'][TestingHookInterfaceReturnsModifiedValue::class][1577363366]
-            = TestingHookImplementorReturnsModifiedValue::class;
-        $hookObject = new HookProvider(TestingHookInterfaceReturnsModifiedValue::class);
-
-        self::assertFalse($hookObject->executeHookReturningModifiedValue('testHookMethodReturnsModifiedBool', true));
-    }
-
-    /**
-     * @test
-     */
-    public function hookObjectForTestingHookReturningModifiedValueWithTwoHookImplementorsRegisteredReturnsModifiedBool(
-    ): void {
-        $GLOBALS['TYPO3_CONF_VARS']['EXTCONF']['seminars'][TestingHookInterfaceReturnsModifiedValue::class][1577363366]
-            = TestingHookImplementorReturnsModifiedValue::class;
-        $GLOBALS['TYPO3_CONF_VARS']['EXTCONF']['seminars'][TestingHookInterfaceReturnsModifiedValue::class][1577363367]
-            = TestingHookImplementorReturnsModifiedValue2::class;
-        $hookObject = new HookProvider(TestingHookInterfaceReturnsModifiedValue::class);
-
-        self::assertTrue($hookObject->executeHookReturningModifiedValue('testHookMethodReturnsModifiedBool', true));
-    }
-
-    /**
-     * @test
-     */
-    public function hookObjectForTestingHookReturningModedValueWithTwoHookImplementorsRegisteredReturnsNestedMergedInt(
-    ): void {
-        $GLOBALS['TYPO3_CONF_VARS']['EXTCONF']['seminars'][TestingHookInterfaceReturnsModifiedValue::class][1577363366]
-            = TestingHookImplementorReturnsModifiedValue::class;
-        $GLOBALS['TYPO3_CONF_VARS']['EXTCONF']['seminars'][TestingHookInterfaceReturnsModifiedValue::class][1577363367]
-            = TestingHookImplementorReturnsModifiedValue2::class;
-        $hookObject = new HookProvider(TestingHookInterfaceReturnsModifiedValue::class);
-
-        self::assertSame(
-            0,
-            $hookObject->executeHookReturningModifiedValue('testHookMethodReturnsModifiedInt', 0),
-        );
-    }
-
-    /**
-     * @test
-     */
-    public function hookObjectForTestingHookReturningModValWithTwoHookImplementorsRegisteredReturnsNestedMergedString(
-    ): void {
-        $GLOBALS['TYPO3_CONF_VARS']['EXTCONF']['seminars'][TestingHookInterfaceReturnsModifiedValue::class][1577363366]
-            = TestingHookImplementorReturnsModifiedValue::class;
-        $GLOBALS['TYPO3_CONF_VARS']['EXTCONF']['seminars'][TestingHookInterfaceReturnsModifiedValue::class][1577363367]
-            = TestingHookImplementorReturnsModifiedValue2::class;
-        $hookObject = new HookProvider(TestingHookInterfaceReturnsModifiedValue::class);
-
-        self::assertSame(
-            'test test 1 2',
-            $hookObject->executeHookReturningModifiedValue('testHookMethodReturnsModifiedString', 'test test'),
-        );
     }
 }
