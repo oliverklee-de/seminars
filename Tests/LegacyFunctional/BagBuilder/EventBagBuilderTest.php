@@ -420,64 +420,6 @@ final class EventBagBuilderTest extends FunctionalTestCase
         );
     }
 
-    /**
-     * @test
-     */
-    public function builderFindsCanceledEventsWithHideCanceledEventsDisabled(): void
-    {
-        $this->testingFramework->createRecord(
-            'tx_seminars_seminars',
-            ['cancelled' => 1],
-        );
-
-        $this->subject->allowCanceledEvents();
-        $bag = $this->subject->build();
-
-        self::assertSame(
-            1,
-            $bag->count(),
-        );
-    }
-
-    /**
-     * @test
-     */
-    public function builderFindsCanceledEventsWithHideCanceledEventsEnabledThenDisabled(): void
-    {
-        $this->testingFramework->createRecord(
-            'tx_seminars_seminars',
-            ['cancelled' => 1],
-        );
-
-        $this->subject->ignoreCanceledEvents();
-        $this->subject->allowCanceledEvents();
-        $bag = $this->subject->build();
-
-        self::assertSame(
-            1,
-            $bag->count(),
-        );
-    }
-
-    /**
-     * @test
-     */
-    public function builderIgnoresCanceledEventsWithHideCanceledDisabledThenEnabled(): void
-    {
-        $this->testingFramework->createRecord(
-            'tx_seminars_seminars',
-            ['cancelled' => 1],
-        );
-
-        $this->subject->allowCanceledEvents();
-        $this->subject->ignoreCanceledEvents();
-        $bag = $this->subject->build();
-
-        self::assertTrue(
-            $bag->isEmpty(),
-        );
-    }
-
     /////////////////////////////////////////////////////////////////
     // Tests for limiting the bag to events in certain time-frames.
     //
@@ -2615,48 +2557,6 @@ final class EventBagBuilderTest extends FunctionalTestCase
         );
     }
 
-    //////////////////////////////////////////
-    // Tests for removeLimitToTopicRecords()
-    //////////////////////////////////////////
-
-    /**
-     * @test
-     */
-    public function removeLimitToTopicRecordsFindsSingleEventRecords(): void
-    {
-        $this->testingFramework->createRecord(
-            'tx_seminars_seminars',
-            ['object_type' => EventInterface::TYPE_SINGLE_EVENT],
-        );
-        $this->subject->limitToTopicRecords();
-        $this->subject->removeLimitToTopicRecords();
-        $bag = $this->subject->build();
-
-        self::assertSame(
-            1,
-            $bag->count(),
-        );
-    }
-
-    /**
-     * @test
-     */
-    public function removeLimitToTopicRecordsFindsEventDateRecords(): void
-    {
-        $this->testingFramework->createRecord(
-            'tx_seminars_seminars',
-            ['object_type' => EventInterface::TYPE_EVENT_DATE],
-        );
-        $this->subject->limitToTopicRecords();
-        $this->subject->removeLimitToTopicRecords();
-        $bag = $this->subject->build();
-
-        self::assertSame(
-            1,
-            $bag->count(),
-        );
-    }
-
     ////////////////////////////////////////////
     // Tests for limitToDateAndSingleRecords()
     ////////////////////////////////////////////
@@ -2711,25 +2611,6 @@ final class EventBagBuilderTest extends FunctionalTestCase
 
         self::assertTrue(
             $bag->isEmpty(),
-        );
-    }
-
-    /**
-     * @test
-     */
-    public function removeLimitToDateAndSingleRecordsFindsTopicRecords(): void
-    {
-        $this->testingFramework->createRecord(
-            'tx_seminars_seminars',
-            ['object_type' => EventInterface::TYPE_EVENT_TOPIC],
-        );
-        $this->subject->limitToDateAndSingleRecords();
-        $this->subject->removeLimitToDateAndSingleRecords();
-        $bag = $this->subject->build();
-
-        self::assertSame(
-            1,
-            $bag->count(),
         );
     }
 
@@ -2892,78 +2773,6 @@ final class EventBagBuilderTest extends FunctionalTestCase
 
         self::assertTrue(
             $bag->isEmpty(),
-        );
-    }
-
-    /**
-     * @test
-     */
-    public function removeLimitToOtherDatesForTopicRemovesLimitAndFindsAllDateAndTopicRecords(): void
-    {
-        $topicUid1 = $this->testingFramework->createRecord(
-            'tx_seminars_seminars',
-            ['object_type' => EventInterface::TYPE_EVENT_TOPIC],
-        );
-        $topicUid2 = $this->testingFramework->createRecord(
-            'tx_seminars_seminars',
-            ['object_type' => EventInterface::TYPE_EVENT_TOPIC],
-        );
-        $dateUid1 = $this->testingFramework->createRecord(
-            'tx_seminars_seminars',
-            [
-                'object_type' => EventInterface::TYPE_EVENT_DATE,
-                'topic' => $topicUid1,
-            ],
-        );
-        $this->testingFramework->createRecord(
-            'tx_seminars_seminars',
-            [
-                'object_type' => EventInterface::TYPE_EVENT_DATE,
-                'topic' => $topicUid2,
-            ],
-        );
-        $date = new LegacyEvent($dateUid1);
-        $this->subject->limitToOtherDatesForTopic($date);
-        $this->subject->removeLimitToOtherDatesForTopic();
-        $bag = $this->subject->build();
-
-        self::assertSame(
-            4,
-            $bag->count(),
-        );
-    }
-
-    /**
-     * @test
-     */
-    public function removeLimitToOtherDatesForTopicFindsSingleEventRecords(): void
-    {
-        $topicUid = $this->testingFramework->createRecord(
-            'tx_seminars_seminars',
-            ['object_type' => EventInterface::TYPE_EVENT_TOPIC],
-        );
-        $dateUid = $this->testingFramework->createRecord(
-            'tx_seminars_seminars',
-            [
-                'object_type' => EventInterface::TYPE_EVENT_DATE,
-                'topic' => $topicUid,
-            ],
-        );
-        $this->testingFramework->createRecord(
-            'tx_seminars_seminars',
-            [
-                'object_type' => EventInterface::TYPE_SINGLE_EVENT,
-                'topic' => $topicUid,
-            ],
-        );
-        $date = new LegacyEvent($dateUid);
-        $this->subject->limitToOtherDatesForTopic($date);
-        $this->subject->removeLimitToOtherDatesForTopic();
-        $bag = $this->subject->build();
-
-        self::assertSame(
-            3,
-            $bag->count(),
         );
     }
 

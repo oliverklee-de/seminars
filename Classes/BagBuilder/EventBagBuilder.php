@@ -150,14 +150,6 @@ class EventBagBuilder extends AbstractBagBuilder
     }
 
     /**
-     * Allows the bag to include canceled events again.
-     */
-    public function allowCanceledEvents(): void
-    {
-        unset($this->whereClauseParts['hideCanceledEvents']);
-    }
-
-    /**
      * Sets the time-frame for the events that will be found by this bag.
      *
      * @param value-of<self::VALID_TIMES_FRAMES> $timeFrameKey
@@ -362,14 +354,6 @@ class EventBagBuilder extends AbstractBagBuilder
     }
 
     /**
-     * Removes the limitation for topic event records.
-     */
-    public function removeLimitToTopicRecords(): void
-    {
-        unset($this->whereClauseParts['topic']);
-    }
-
-    /**
      * Limits the bag to date and single records.
      */
     public function limitToDateAndSingleRecords(): void
@@ -378,14 +362,6 @@ class EventBagBuilder extends AbstractBagBuilder
             . '.object_type = ' . EventInterface::TYPE_EVENT_DATE . ' OR '
             . 'tx_seminars_seminars.object_type = '
             . EventInterface::TYPE_SINGLE_EVENT . ')';
-    }
-
-    /**
-     * Removes the limitation for date and single records.
-     */
-    public function removeLimitToDateAndSingleRecords(): void
-    {
-        unset($this->whereClauseParts['date_single']);
     }
 
     /**
@@ -408,14 +384,6 @@ class EventBagBuilder extends AbstractBagBuilder
             . ' AND object_type = ' . EventInterface::TYPE_EVENT_DATE
             . ' AND uid <> ' . $event->getUid()
             . ')';
-    }
-
-    /**
-     * Removes the limitation for other dates of this topic.
-     */
-    public function removeLimitToOtherDatesForTopic(): void
-    {
-        unset($this->whereClauseParts['other_dates']);
     }
 
     /**
