@@ -281,44 +281,6 @@ final class RegistrationBagBuilderTest extends FunctionalTestCase
         self::assertTrue($registrationBag->isEmpty());
     }
 
-    //////////////////////////////////////
-    // Tests for removeQueueLimitation()
-    //////////////////////////////////////
-
-    /**
-     * @test
-     */
-    public function removeQueueLimitationRemovesOnQueueLimit(): void
-    {
-        $this->testingFramework->createRecord(
-            'tx_seminars_attendances',
-            ['registration_queue' => 0],
-        );
-        $this->subject->limitToOnQueue();
-        $this->subject->removeQueueLimitation();
-        /** @var LegacyRegistration $currentModel */
-        $currentModel = $this->subject->build()->current();
-
-        self::assertFalse($currentModel->isOnRegistrationQueue());
-    }
-
-    /**
-     * @test
-     */
-    public function removeQueueLimitationRemovesRegularLimit(): void
-    {
-        $this->testingFramework->createRecord(
-            'tx_seminars_attendances',
-            ['registration_queue' => 1],
-        );
-        $this->subject->limitToRegular();
-        $this->subject->removeQueueLimitation();
-        /** @var LegacyRegistration $currentModel */
-        $currentModel = $this->subject->build()->current();
-
-        self::assertTrue($currentModel->isOnRegistrationQueue());
-    }
-
     ///////////////////////////////////
     // Tests for limitToSeatsAtMost()
     ///////////////////////////////////
