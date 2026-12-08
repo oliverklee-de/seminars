@@ -123,7 +123,7 @@ final class EventStatusServiceTest extends FunctionalTestCase
 
         $this->subject->updateStatusAndSave($event);
 
-        self::assertTrue($event->isConfirmed());
+        self::assertSame(EventInterface::STATUS_CONFIRMED, $event->getData()['cancelled']);
     }
 
     /**
@@ -349,7 +349,7 @@ final class EventStatusServiceTest extends FunctionalTestCase
 
         $this->subject->confirmAndSave($event);
 
-        self::assertTrue($event->isConfirmed());
+        self::assertSame(EventInterface::STATUS_CONFIRMED, $event->getData()['cancelled']);
     }
 
     /**

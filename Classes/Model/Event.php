@@ -167,15 +167,6 @@ class Event extends AbstractModel
     }
 
     /**
-     * @return int<0, max> our maximum attendees, will be 0 if this event has no
-     *                     maximum attendees and allows unlimited number of attendees
-     */
-    public function getMaximumAttendees(): int
-    {
-        return $this->getAsNonNegativeInteger('attendees_max');
-    }
-
-    /**
      * @return EventInterface::STATUS_*
      */
     public function getStatus(): int
@@ -202,11 +193,6 @@ class Event extends AbstractModel
     public function isCanceled(): bool
     {
         return $this->getStatus() === EventInterface::STATUS_CANCELED;
-    }
-
-    public function isConfirmed(): bool
-    {
-        return $this->getStatus() === EventInterface::STATUS_CONFIRMED;
     }
 
     /**
