@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace OliverKlee\Seminars\OldModel;
 
 use OliverKlee\Oelib\Exception\NotFoundException;
+use OliverKlee\Oelib\Mapper\FrontEndUserMapper;
 use OliverKlee\Oelib\Mapper\MapperRegistry;
+use OliverKlee\Oelib\Model\FrontEndUser;
 use OliverKlee\Seminars\Domain\Model\Registration\Registration;
-use OliverKlee\Seminars\Mapper\FrontEndUserMapper;
-use OliverKlee\Seminars\Model\FrontEndUser;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**

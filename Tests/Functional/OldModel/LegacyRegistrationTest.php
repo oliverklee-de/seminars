@@ -6,8 +6,8 @@ namespace OliverKlee\Seminars\Tests\Functional\OldModel;
 
 use OliverKlee\Oelib\Configuration\ConfigurationRegistry;
 use OliverKlee\Oelib\Configuration\DummyConfiguration;
+use OliverKlee\Oelib\Model\FrontEndUser;
 use OliverKlee\Seminars\Domain\Model\Registration\Registration;
-use OliverKlee\Seminars\Model\FrontEndUser;
 use OliverKlee\Seminars\OldModel\LegacyEvent;
 use OliverKlee\Seminars\OldModel\LegacyRegistration;
 use TYPO3\CMS\Core\Information\Typo3Version;
