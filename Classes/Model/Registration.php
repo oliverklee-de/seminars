@@ -6,6 +6,7 @@ namespace OliverKlee\Seminars\Model;
 
 use OliverKlee\Oelib\DataStructures\Collection;
 use OliverKlee\Oelib\Model\AbstractModel;
+use OliverKlee\Oelib\Model\FrontEndUser;
 use OliverKlee\Seminars\Domain\Model\Registration\Registration as ExtbaseRegistration;
 
 /**

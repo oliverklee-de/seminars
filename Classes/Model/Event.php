@@ -362,14 +362,12 @@ class Event extends AbstractModel
     {
         $names = [];
 
-        /** @var Registration $registration */
         foreach ($registrations as $registration) {
             if ($registration->hasRegisteredThemselves()) {
                 $names[] = $registration->getFrontEndUser()->getName();
             }
 
             $hasAdditionalPersons = false;
-            /** @var FrontEndUser $person */
             foreach ($registration->getAdditionalPersons() as $person) {
                 $names[] = $person->getName();
                 $hasAdditionalPersons = true;
