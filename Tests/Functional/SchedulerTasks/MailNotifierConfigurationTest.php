@@ -153,7 +153,7 @@ final class MailNotifierConfigurationTest extends FunctionalTestCase
         if ((new Typo3Version())->getMajorVersion() >= 12) {
             $severity = ContextualFeedbackSeverity::ERROR;
         } else {
-            $severity = AbstractMessage::ERROR;
+            $severity = ContextualFeedbackSeverity::ERROR;
         }
         self::assertCount(1, $this->getFlashMessageQueue()->getAllMessages($severity));
     }
@@ -182,7 +182,7 @@ final class MailNotifierConfigurationTest extends FunctionalTestCase
         if ((new Typo3Version())->getMajorVersion() >= 12) {
             $severity = ContextualFeedbackSeverity::ERROR;
         } else {
-            $severity = AbstractMessage::ERROR;
+            $severity = ContextualFeedbackSeverity::ERROR;
         }
         self::assertCount(1, $this->getFlashMessageQueue()->getAllMessages($severity));
     }

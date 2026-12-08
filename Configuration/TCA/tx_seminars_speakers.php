@@ -183,21 +183,20 @@ if ((new Typo3Version())->getMajorVersion() < 12) {
                 ],
             ],
             'image' => [
-                'config' => ExtensionManagementUtility::getFileFieldTCAConfig(
-                    'image',
-                    [
-                        'maxitems' => 1,
-                        'appearance' => [
-                            'collapseAll' => true,
-                            'expandSingle' => true,
-                            'useSortable' => false,
-                            'enabledControls' => [
-                                'hide' => false,
-                            ],
-                            'fileUploadAllowed' => true,
+                'config' => [
+                    ### !!! Watch out for fieldName different from columnName
+                    'type' => 'file',
+                    'maxitems' => 1,
+                    'appearance' => [
+                        'collapseAll' => true,
+                        'expandSingle' => true,
+                        'useSortable' => false,
+                        'enabledControls' => [
+                            'hide' => false,
                         ],
+                        'fileUploadAllowed' => true,
                     ],
-                ),
+                ],
             ],
             'email' => [
                 'config' => [

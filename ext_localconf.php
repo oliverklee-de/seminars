@@ -89,10 +89,6 @@ defined('TYPO3') or die('Access denied.');
         );
     }
 
-    ExtensionManagementUtility::addPageTSConfig(
-        '@import "EXT:seminars/Configuration/TsConfig/ContentElementWizard.tsconfig"',
-    );
-
     if ((new Typo3Version())->getMajorVersion() <= 11) {
         $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['ext/install']['update']['seminars_generateEventSlugs']
             = GenerateEventSlugsUpgradeWizard::class;
@@ -103,13 +99,13 @@ defined('TYPO3') or die('Access denied.');
     }
 
     $archiveActions = [EventController::class => 'archive'];
-    ExtensionUtility::configurePlugin('Seminars', 'EventArchive', $archiveActions);
+    ExtensionUtility::configurePlugin('Seminars', 'EventArchive', $archiveActions, [], ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT);
 
     $outlookActions = [EventController::class => 'outlook'];
-    ExtensionUtility::configurePlugin('Seminars', 'EventOutlook', $outlookActions);
+    ExtensionUtility::configurePlugin('Seminars', 'EventOutlook', $outlookActions, [], ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT);
 
     $singleViewActions = [EventController::class => 'show'];
-    ExtensionUtility::configurePlugin('Seminars', 'EventSingleView', $singleViewActions);
+    ExtensionUtility::configurePlugin('Seminars', 'EventSingleView', $singleViewActions, [], ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT);
 
     $registrationActions = [
         EventRegistrationController::class => 'checkPrerequisites, deny, new, confirm, create, thankYou',
@@ -124,6 +120,7 @@ defined('TYPO3') or die('Access denied.');
         'EventRegistration',
         $registrationActions,
         $nonCacheableRegistrationActions,
+        ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT,
     );
 
     $frontEndEditorActionMethods = [
@@ -139,13 +136,13 @@ defined('TYPO3') or die('Access denied.');
         'listRegistrations',
     ];
     $frontEndEditorActions = [FrontEndEditorController::class => \implode(', ', $frontEndEditorActionMethods)];
-    ExtensionUtility::configurePlugin('Seminars', 'FrontEndEditor', $frontEndEditorActions, $frontEndEditorActions);
+    ExtensionUtility::configurePlugin('Seminars', 'FrontEndEditor', $frontEndEditorActions, $frontEndEditorActions, ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT);
 
     $myRegistrationsActions = [
         MyRegistrationsController::class => 'index, show, notLoggedIn, notFound, downloadAttendeeAttachment',
         EventUnregistrationController::class => 'checkPrerequisites, deny, confirm, unregister, thankYou',
     ];
-    ExtensionUtility::configurePlugin('Seminars', 'MyRegistrations', $myRegistrationsActions, $myRegistrationsActions);
+    ExtensionUtility::configurePlugin('Seminars', 'MyRegistrations', $myRegistrationsActions, $myRegistrationsActions, ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT);
 
     // Register the custom render types.
     $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['nodeRegistry'][1749486974] = [

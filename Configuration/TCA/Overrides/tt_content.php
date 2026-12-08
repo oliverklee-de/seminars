@@ -12,22 +12,22 @@ use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
             'seminars_pi1',
             'EXT:seminars/Resources/Public/Icons/Extension.svg',
         ],
-        'list_type',
+        ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT,
         'seminars',
     );
-
-    $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_excludelist']['seminars_pi1'] = 'recursive,pages';
-    $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist']['seminars_pi1'] = 'pi_flexform';
+    ExtensionManagementUtility::addToAllTCAtypes('tt_content', '--div--;Configuration,pi_flexform,', 'seminars_pi1', 'after:subheader');
 
     if ((new Typo3Version())->getMajorVersion() >= 12) {
         ExtensionManagementUtility::addPiFlexFormValue(
-            'seminars_pi1',
+            '*',
             'FILE:EXT:seminars/Configuration/FlexForms/flexforms_pi1.xml',
+            'seminars_pi1',
         );
     } else {
         ExtensionManagementUtility::addPiFlexFormValue(
-            'seminars_pi1',
+            '*',
             'FILE:EXT:seminars/Configuration/FlexForms/flexforms_pi1-legacy.xml',
+            'seminars_pi1',
         );
     }
 
@@ -43,22 +43,20 @@ use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
         'EXT:seminars/Resources/Public/Icons/Extension.svg', // the icon visible in the drop-down in the BE
     );
 
-    // This removes the default controls from the plugin.
-    // @phpstan-ignore-next-line We know that this array key exists and is an array.
-    $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_excludelist']['seminars_eventarchive'] = 'recursive,pages';
-
     // These two commands add the flexform configuration for the plugin.
     // @phpstan-ignore-next-line We know that this array key exists and is an array.
-    $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist']['seminars_eventarchive'] = 'pi_flexform';
+    ExtensionManagementUtility::addToAllTCAtypes('tt_content', '--div--;Configuration,pi_flexform,', 'seminars_eventarchive', 'after:subheader');
     if ((new Typo3Version())->getMajorVersion() >= 12) {
         ExtensionManagementUtility::addPiFlexFormValue(
-            'seminars_eventarchive',
+            '*',
             'FILE:EXT:seminars/Configuration/FlexForms/EventArchive.xml',
+            'seminars_eventarchive',
         );
     } else {
         ExtensionManagementUtility::addPiFlexFormValue(
-            'seminars_eventarchive',
+            '*',
             'FILE:EXT:seminars/Configuration/FlexForms/EventArchive-legacy.xml',
+            'seminars_eventarchive',
         );
     }
 
@@ -74,22 +72,20 @@ use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
         'EXT:seminars/Resources/Public/Icons/Extension.svg', // the icon visible in the drop-down in the BE
     );
 
-    // This removes the default controls from the plugin.
-    // @phpstan-ignore-next-line We know that this array key exists and is an array.
-    $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_excludelist']['seminars_eventoutlook'] = 'recursive,pages';
-
     // These two commands add the flexform configuration for the plugin.
     // @phpstan-ignore-next-line We know that this array key exists and is an array.
-    $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist']['seminars_eventoutlook'] = 'pi_flexform';
+    ExtensionManagementUtility::addToAllTCAtypes('tt_content', '--div--;Configuration,pi_flexform,', 'seminars_eventoutlook', 'after:subheader');
     if ((new Typo3Version())->getMajorVersion() >= 12) {
         ExtensionManagementUtility::addPiFlexFormValue(
-            'seminars_eventoutlook',
+            '*',
             'FILE:EXT:seminars/Configuration/FlexForms/EventOutlook.xml',
+            'seminars_eventoutlook',
         );
     } else {
         ExtensionManagementUtility::addPiFlexFormValue(
-            'seminars_eventoutlook',
+            '*',
             'FILE:EXT:seminars/Configuration/FlexForms/EventOutlook-legacy.xml',
+            'seminars_eventoutlook',
         );
     }
 
@@ -105,23 +101,20 @@ use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
         'EXT:seminars/Resources/Public/Icons/Extension.svg', // the icon visible in the drop-down in the BE
     );
 
-    // This removes the default controls from the plugin.
-    // @phpstan-ignore-next-line We know that this array key exists and is an array.
-    $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_excludelist']['seminars_eventsingleview']
-        = 'recursive,pages';
-
     // These two commands add the flexform configuration for the plugin.
     // @phpstan-ignore-next-line We know that this array key exists and is an array.
-    $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist']['seminars_eventsingleview'] = 'pi_flexform';
+    ExtensionManagementUtility::addToAllTCAtypes('tt_content', '--div--;Configuration,pi_flexform,', 'seminars_eventsingleview', 'after:subheader');
     if ((new Typo3Version())->getMajorVersion() >= 12) {
         ExtensionManagementUtility::addPiFlexFormValue(
-            'seminars_eventsingleview',
+            '*',
             'FILE:EXT:seminars/Configuration/FlexForms/EventSingleView.xml',
+            'seminars_eventsingleview',
         );
     } else {
         ExtensionManagementUtility::addPiFlexFormValue(
-            'seminars_eventsingleview',
+            '*',
             'FILE:EXT:seminars/Configuration/FlexForms/EventSingleView-legacy.xml',
+            'seminars_eventsingleview',
         );
     }
 
@@ -137,23 +130,20 @@ use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
         'EXT:seminars/Resources/Public/Icons/Extension.svg', // the icon visible in the drop-down in the BE
     );
 
-    // This removes the default controls from the plugin.
-    // @phpstan-ignore-next-line We know that this array key exists and is an array.
-    $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_excludelist']['seminars_eventregistration']
-        = 'recursive,pages';
-
     // These two commands add the flexform configuration for the plugin.
     // @phpstan-ignore-next-line We know that this array key exists and is an array.
-    $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist']['seminars_eventregistration'] = 'pi_flexform';
+    ExtensionManagementUtility::addToAllTCAtypes('tt_content', '--div--;Configuration,pi_flexform,', 'seminars_eventregistration', 'after:subheader');
     if ((new Typo3Version())->getMajorVersion() >= 12) {
         ExtensionManagementUtility::addPiFlexFormValue(
-            'seminars_eventregistration',
+            '*',
             'FILE:EXT:seminars/Configuration/FlexForms/EventRegistration.xml',
+            'seminars_eventregistration',
         );
     } else {
         ExtensionManagementUtility::addPiFlexFormValue(
-            'seminars_eventregistration',
+            '*',
             'FILE:EXT:seminars/Configuration/FlexForms/EventRegistration-legacy.xml',
+            'seminars_eventregistration',
         );
     }
 
@@ -169,23 +159,20 @@ use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
         'EXT:seminars/Resources/Public/Icons/Extension.svg', // the icon visible in the drop-down in the BE
     );
 
-    // This removes the default controls from the plugin.
-    // @phpstan-ignore-next-line We know that this array key exists and is an array.
-    $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_excludelist']['seminars_frontendeditor']
-        = 'recursive,pages';
-
     // These two commands add the flexform configuration for the plugin.
     // @phpstan-ignore-next-line We know that this array key exists and is an array.
-    $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist']['seminars_frontendeditor'] = 'pi_flexform';
+    ExtensionManagementUtility::addToAllTCAtypes('tt_content', '--div--;Configuration,pi_flexform,', 'seminars_frontendeditor', 'after:subheader');
     if ((new Typo3Version())->getMajorVersion() >= 12) {
         ExtensionManagementUtility::addPiFlexFormValue(
-            'seminars_frontendeditor',
+            '*',
             'FILE:EXT:seminars/Configuration/FlexForms/FrontEndEditor.xml',
+            'seminars_frontendeditor',
         );
     } else {
         ExtensionManagementUtility::addPiFlexFormValue(
-            'seminars_frontendeditor',
+            '*',
             'FILE:EXT:seminars/Configuration/FlexForms/FrontEndEditor-legacy.xml',
+            'seminars_frontendeditor',
         );
     }
 
@@ -201,23 +188,20 @@ use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
         'EXT:seminars/Resources/Public/Icons/Extension.svg', // the icon visible in the drop-down in the BE
     );
 
-    // This removes the default controls from the plugin.
-    // @phpstan-ignore-next-line We know that this array key exists and is an array.
-    $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_excludelist']['seminars_myregistrations'] =
-        'recursive,pages';
-
     // These two commands add the flexform configuration for the plugin.
     // @phpstan-ignore-next-line We know that this array key exists and is an array.
-    $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist']['seminars_myregistrations'] = 'pi_flexform';
+    ExtensionManagementUtility::addToAllTCAtypes('tt_content', '--div--;Configuration,pi_flexform,', 'seminars_myregistrations', 'after:subheader');
     if ((new Typo3Version())->getMajorVersion() >= 12) {
         ExtensionManagementUtility::addPiFlexFormValue(
-            'seminars_myregistrations',
+            '*',
             'FILE:EXT:seminars/Configuration/FlexForms/MyRegistrations.xml',
+            'seminars_myregistrations',
         );
     } else {
         ExtensionManagementUtility::addPiFlexFormValue(
-            'seminars_myregistrations',
+            '*',
             'FILE:EXT:seminars/Configuration/FlexForms/MyRegistrations-legacy.xml',
+            'seminars_myregistrations',
         );
     }
 })();
