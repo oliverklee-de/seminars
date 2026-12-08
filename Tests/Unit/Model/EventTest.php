@@ -363,36 +363,6 @@ final class EventTest extends UnitTestCase
         );
     }
 
-    ///////////////////////////////////////////
-    // Tests regarding the maximum attendees.
-    ///////////////////////////////////////////
-
-    /**
-     * @test
-     */
-    public function getMaximumAttendeesWithoutMaximumAttendeesReturnsZero(): void
-    {
-        $this->subject->setData([]);
-
-        self::assertSame(
-            0,
-            $this->subject->getMaximumAttendees(),
-        );
-    }
-
-    /**
-     * @test
-     */
-    public function getMaximumAttendeesWithMaximumAttendeesReturnsMaximumAttendees(): void
-    {
-        $this->subject->setData(['attendees_max' => 42]);
-
-        self::assertSame(
-            42,
-            $this->subject->getMaximumAttendees(),
-        );
-    }
-
     // Tests regarding the status.
 
     /**
@@ -555,36 +525,6 @@ final class EventTest extends UnitTestCase
     /**
      * @test
      */
-    public function isConfirmedForPlannedStatusReturnsFalse(): void
-    {
-        $this->subject->setStatus(EventInterface::STATUS_PLANNED);
-
-        self::assertFalse($this->subject->isConfirmed());
-    }
-
-    /**
-     * @test
-     */
-    public function isConfirmedForCanceledStatusReturnsFalse(): void
-    {
-        $this->subject->setStatus(EventInterface::STATUS_CANCELED);
-
-        self::assertFalse($this->subject->isConfirmed());
-    }
-
-    /**
-     * @test
-     */
-    public function isConfirmedForConfirmedStatusReturnsTrue(): void
-    {
-        $this->subject->setStatus(EventInterface::STATUS_CONFIRMED);
-
-        self::assertTrue($this->subject->isConfirmed());
-    }
-
-    /**
-     * @test
-     */
     public function cancelCanMakePlannedEventCanceled(): void
     {
         $this->subject->setStatus(EventInterface::STATUS_PLANNED);
@@ -625,7 +565,7 @@ final class EventTest extends UnitTestCase
 
         $this->subject->confirm();
 
-        self::assertTrue($this->subject->isConfirmed());
+        self::assertSame(EventInterface::STATUS_CONFIRMED, $this->subject->getData()['cancelled']);
     }
 
     /**
@@ -637,7 +577,7 @@ final class EventTest extends UnitTestCase
 
         $this->subject->confirm();
 
-        self::assertTrue($this->subject->isConfirmed());
+        self::assertSame(EventInterface::STATUS_CONFIRMED, $this->subject->getData()['cancelled']);
     }
 
     /**
