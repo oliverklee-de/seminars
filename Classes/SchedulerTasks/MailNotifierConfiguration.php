@@ -77,7 +77,7 @@ class MailNotifierConfiguration extends AbstractAdditionalFieldProvider
         if ((new Typo3Version())->getMajorVersion() >= 12) {
             $severity = ContextualFeedbackSeverity::ERROR;
         } else {
-            $severity = AbstractMessage::ERROR;
+            $severity = ContextualFeedbackSeverity::ERROR;
         }
         $message = $this->getLanguageService()->sL(self::LABEL_PREFIX . 'schedulerTasks.errors.page-uid');
         $this->addMessage($message, $severity);
