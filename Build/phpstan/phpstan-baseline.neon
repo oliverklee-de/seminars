@@ -706,11 +706,6 @@ parameters:
 			path: ../../Classes/Mapper/EventMapper.php
 
 		-
-			message: "#^Property OliverKlee\\\\Seminars\\\\Mapper\\\\FrontEndUserMapper\\:\\:\\$relations with generic class OliverKlee\\\\Oelib\\\\Mapper\\\\AbstractDataMapper does not specify its types\\: M$#"
-			count: 1
-			path: ../../Classes/Mapper/FrontEndUserMapper.php
-
-		-
 			message: "#^Property OliverKlee\\\\Seminars\\\\Mapper\\\\RegistrationMapper\\:\\:\\$relations with generic class OliverKlee\\\\Oelib\\\\Mapper\\\\AbstractDataMapper does not specify its types\\: M$#"
 			count: 1
 			path: ../../Classes/Mapper/RegistrationMapper.php

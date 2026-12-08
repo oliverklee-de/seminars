@@ -17,8 +17,4 @@ class FrontEndUserMapper extends AbstractDataMapper
     protected $tableName = 'fe_users';
 
     protected $modelClassName = FrontEndUser::class;
-
-    protected $relations = [
-        'tx_seminars_registration' => RegistrationMapper::class,
-    ];
 }

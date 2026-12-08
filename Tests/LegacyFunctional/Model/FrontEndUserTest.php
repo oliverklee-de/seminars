@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace OliverKlee\Seminars\Tests\LegacyFunctional\Model;
 
-use OliverKlee\Oelib\Testing\TestingFramework;
+use OliverKlee\Oelib\Model\FrontEndUser as OelibFrontEndUser;
 use OliverKlee\Seminars\Model\FrontEndUser;
-use OliverKlee\Seminars\Model\Registration;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 /**
@@ -30,64 +29,18 @@ final class FrontEndUserTest extends FunctionalTestCase
 
     private FrontEndUser $subject;
 
-    private TestingFramework $testingFramework;
-
     protected function setUp(): void
     {
         parent::setUp();
 
         $this->subject = new FrontEndUser();
-        $this->testingFramework = $this->get(TestingFramework::class);
-    }
-
-    protected function tearDown(): void
-    {
-        $this->testingFramework->cleanUpWithoutDatabase();
-
-        parent::tearDown();
-    }
-
-    // Tests concerning getRegistration and setRegistration
-
-    /**
-     * @test
-     */
-    public function getRegistrationReturnsRegistration(): void
-    {
-        $registration = new Registration();
-        $this->subject->setData(
-            ['tx_seminars_registration' => $registration],
-        );
-
-        self::assertSame(
-            $registration,
-            $this->subject->getRegistration(),
-        );
     }
 
     /**
      * @test
      */
-    public function setRegistrationSetsRegistration(): void
+    public function extendsOelibFrontendUser(): void
     {
-        $registration = new Registration();
-        $this->subject->setRegistration($registration);
-
-        self::assertSame(
-            $registration,
-            $this->subject->getRegistration(),
-        );
-    }
-
-    /**
-     * @test
-     */
-    public function setRegistrationWithNullIsAllowed(): void
-    {
-        $this->subject->setRegistration();
-
-        self::assertNull(
-            $this->subject->getRegistration(),
-        );
+        self::assertInstanceOf(OelibFrontEndUser::class, $this->subject);
     }
 }
