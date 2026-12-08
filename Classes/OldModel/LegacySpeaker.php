@@ -80,52 +80,6 @@ class LegacySpeaker extends AbstractModel
     }
 
     /**
-     * Checks whether we have any skills set.
-     *
-     * @return bool TRUE if we have any skills related to this speaker,
-     *                 FALSE otherwise
-     */
-    public function hasSkills(): bool
-    {
-        return $this->hasRecordPropertyInteger('skills');
-    }
-
-    /**
-     * Gets our skills as a plain text list (just the skill names).
-     *
-     * @return string our skills list (or an empty string if there are no skills for this speaker)
-     */
-    public function getSkillsShort(): string
-    {
-        if (!$this->hasSkills()) {
-            return '';
-        }
-
-        return \implode(', ', $this->getMmRecordTitles('tx_seminars_skills', 'tx_seminars_speakers_skills_mm'));
-    }
-
-    /**
-     * @return int<0, max>
-     */
-    public function getNumberOfSkills(): int
-    {
-        $number = $this->getRecordPropertyInteger('skills');
-        \assert($number >= 0);
-
-        return $number;
-    }
-
-    /**
-     * Gets our internal notes.
-     *
-     * @return string our internal notes (or '' if there is an error)
-     */
-    public function getNotes(): string
-    {
-        return $this->getRecordPropertyString('notes');
-    }
-
-    /**
      * Gets our address.
      *
      * @return string our address (or '' if there is an error)
@@ -133,36 +87,6 @@ class LegacySpeaker extends AbstractModel
     public function getAddress(): string
     {
         return $this->getRecordPropertyString('address');
-    }
-
-    /**
-     * Gets our work phone number.
-     *
-     * @return string our work phone number (or '' if there is an error)
-     */
-    public function getPhoneWork(): string
-    {
-        return $this->getRecordPropertyString('phone_work');
-    }
-
-    /**
-     * Gets our home phone number.
-     *
-     * @return string our home phone number (or '' if there is an error)
-     */
-    public function getPhoneHome(): string
-    {
-        return $this->getRecordPropertyString('phone_home');
-    }
-
-    /**
-     * Gets our mobile phone number.
-     *
-     * @return string our mobile phone number (or '' if there is an error)
-     */
-    public function getPhoneMobile(): string
-    {
-        return $this->getRecordPropertyString('phone_mobile');
     }
 
     /**
@@ -176,17 +100,6 @@ class LegacySpeaker extends AbstractModel
     }
 
     /**
-     * Returns TRUE if this speaker has a cancelation period.
-     *
-     * @return bool TRUE if the speaker has a cancelation period, FALSE
-     *                 otherwise
-     */
-    public function hasCancelationPeriod(): bool
-    {
-        return $this->hasRecordPropertyInteger('cancelation_period');
-    }
-
-    /**
      * Returns the cancelation period of this speaker in days.
      *
      * @return int<0, max>
@@ -197,15 +110,5 @@ class LegacySpeaker extends AbstractModel
         \assert($period >= 0);
 
         return $period;
-    }
-
-    /**
-     * Sets the cancelation period of this speaker
-     *
-     * @param positive-int $cancelationPeriod the cancelation period of this speaker in days
-     */
-    public function setCancelationPeriod(int $cancelationPeriod): void
-    {
-        $this->setRecordPropertyInteger('cancelation_period', $cancelationPeriod);
     }
 }
