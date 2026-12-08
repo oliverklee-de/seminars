@@ -313,7 +313,7 @@ abstract class AbstractModel
         if (!$this->isPersisted || !$this->hasUid()) {
             $this->setRecordPropertyInteger('crdate', $now);
             $connection->insert(static::$tableName, $this->recordData);
-            $lastInsertId = (int)$connection->lastInsertId(static::$tableName);
+            $lastInsertId = (int)$connection->lastInsertId();
             if ($lastInsertId > 0) {
                 $this->setUid($lastInsertId);
             }

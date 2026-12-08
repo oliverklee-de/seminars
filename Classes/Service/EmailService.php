@@ -202,7 +202,7 @@ class EmailService implements SingletonInterface
         if ((new Typo3Version())->getMajorVersion() >= 12) {
             $severity = ContextualFeedbackSeverity::OK;
         } else {
-            $severity = AbstractMessage::OK;
+            $severity = ContextualFeedbackSeverity::OK;
         }
 
         $message = LocalizationUtility::translate('message_emailToAttendeesSent', 'seminars');
