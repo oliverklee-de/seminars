@@ -1491,43 +1491,13 @@ parameters:
 			path: ../../Tests/Functional/OldModel/LegacySpeakerTest.php
 
 		-
-			message: "#^Cannot call method getNotes\\(\\) on OliverKlee\\\\Seminars\\\\OldModel\\\\LegacySpeaker\\|null\\.$#"
-			count: 1
-			path: ../../Tests/Functional/OldModel/LegacySpeakerTest.php
-
-		-
 			message: "#^Cannot call method getOrganization\\(\\) on OliverKlee\\\\Seminars\\\\OldModel\\\\LegacySpeaker\\|null\\.$#"
 			count: 1
 			path: ../../Tests/Functional/OldModel/LegacySpeakerTest.php
 
 		-
-			message: "#^Cannot call method getPhoneHome\\(\\) on OliverKlee\\\\Seminars\\\\OldModel\\\\LegacySpeaker\\|null\\.$#"
-			count: 1
-			path: ../../Tests/Functional/OldModel/LegacySpeakerTest.php
-
-		-
-			message: "#^Cannot call method getPhoneMobile\\(\\) on OliverKlee\\\\Seminars\\\\OldModel\\\\LegacySpeaker\\|null\\.$#"
-			count: 1
-			path: ../../Tests/Functional/OldModel/LegacySpeakerTest.php
-
-		-
-			message: "#^Cannot call method getPhoneWork\\(\\) on OliverKlee\\\\Seminars\\\\OldModel\\\\LegacySpeaker\\|null\\.$#"
-			count: 1
-			path: ../../Tests/Functional/OldModel/LegacySpeakerTest.php
-
-		-
-			message: "#^Cannot call method getSkillsShort\\(\\) on OliverKlee\\\\Seminars\\\\OldModel\\\\LegacySpeaker\\|null\\.$#"
-			count: 2
-			path: ../../Tests/Functional/OldModel/LegacySpeakerTest.php
-
-		-
 			message: "#^Cannot call method getTitle\\(\\) on OliverKlee\\\\Seminars\\\\OldModel\\\\LegacySpeaker\\|null\\.$#"
 			count: 1
-			path: ../../Tests/Functional/OldModel/LegacySpeakerTest.php
-
-		-
-			message: "#^Cannot call method hasSkills\\(\\) on OliverKlee\\\\Seminars\\\\OldModel\\\\LegacySpeaker\\|null\\.$#"
-			count: 2
 			path: ../../Tests/Functional/OldModel/LegacySpeakerTest.php
 
 		-
