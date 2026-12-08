@@ -747,7 +747,7 @@ parameters:
 
 		-
 			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
-			count: 2
+			count: 1
 			path: ../../Classes/OldModel/LegacyEvent.php
 
 		-
@@ -767,11 +767,6 @@ parameters:
 
 		-
 			message: "#^Method OliverKlee\\\\Seminars\\\\OldModel\\\\LegacyEvent\\:\\:getCitiesFromPlaces\\(\\) should return list\\<string\\> but returns list\\<int\\|string\\>\\.$#"
-			count: 1
-			path: ../../Classes/OldModel/LegacyEvent.php
-
-		-
-			message: "#^Method OliverKlee\\\\Seminars\\\\OldModel\\\\LegacyEvent\\:\\:getEventData\\(\\) should return string but returns string\\|null\\.$#"
 			count: 1
 			path: ../../Classes/OldModel/LegacyEvent.php
 
@@ -803,11 +798,6 @@ parameters:
 		-
 			message: "#^Parameter \\#2 \\$mmTable of method OliverKlee\\\\Seminars\\\\OldModel\\\\AbstractModel\\:\\:getMmRecordTitlesByUid\\(\\) expects non\\-empty\\-string, string given\\.$#"
 			count: 1
-			path: ../../Classes/OldModel/LegacyEvent.php
-
-		-
-			message: "#^Parameter \\#3 \\$subject of function str_replace expects array\\|string, int\\|string given\\.$#"
-			count: 2
 			path: ../../Classes/OldModel/LegacyEvent.php
 
 		-
@@ -1296,11 +1286,6 @@ parameters:
 			path: ../../Tests/Functional/OldModel/LegacyEventTest.php
 
 		-
-			message: "#^Cannot call method getPlaceWithDetailsRaw\\(\\) on OliverKlee\\\\Seminars\\\\Tests\\\\Unit\\\\OldModel\\\\Fixtures\\\\TestingLegacyEvent\\|null\\.$#"
-			count: 7
-			path: ../../Tests/Functional/OldModel/LegacyEventTest.php
-
-		-
 			message: "#^Cannot call method getPlaces\\(\\) on OliverKlee\\\\Seminars\\\\Tests\\\\Unit\\\\OldModel\\\\Fixtures\\\\TestingLegacyEvent\\|null\\.$#"
 			count: 2
 			path: ../../Tests/Functional/OldModel/LegacyEventTest.php
@@ -1367,11 +1352,6 @@ parameters:
 
 		-
 			message: "#^Cannot call method hasRegistrationQueue\\(\\) on OliverKlee\\\\Seminars\\\\Tests\\\\Unit\\\\OldModel\\\\Fixtures\\\\TestingLegacyEvent\\|null\\.$#"
-			count: 1
-			path: ../../Tests/Functional/OldModel/LegacyEventTest.php
-
-		-
-			message: "#^Cannot call method hasTerms2\\(\\) on OliverKlee\\\\Seminars\\\\Tests\\\\Unit\\\\OldModel\\\\Fixtures\\\\TestingLegacyEvent\\|null\\.$#"
 			count: 1
 			path: ../../Tests/Functional/OldModel/LegacyEventTest.php
 

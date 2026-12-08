@@ -149,17 +149,6 @@ class LegacyEvent extends AbstractTimeSpan
         return $this->getTopicString('additional_information');
     }
 
-    /**
-     * @param string $additionalInformation our additional information, may be empty
-     */
-    public function setAdditionalInformation(string $additionalInformation): void
-    {
-        $this->setRecordPropertyString(
-            'additional_information',
-            $additionalInformation,
-        );
-    }
-
     public function hasAdditionalInformation(): bool
     {
         return $this->hasTopicString('additional_information');
@@ -312,44 +301,6 @@ class LegacyEvent extends AbstractTimeSpan
     }
 
     /**
-     * Gets our venue(s) with address and links as HTML, not RTE'ed yet,
-     * separated by LF.
-     *
-     * @return string our places description (or '' if there is an error)
-     */
-    protected function getPlaceWithDetailsRaw(): string
-    {
-        if (!$this->hasPlace()) {
-            return '';
-        }
-
-        $placeTexts = [];
-
-        foreach ($this->getPlacesAsArray() as $place) {
-            $placeText = (string)($place['title'] ?? '');
-            if ((string)($place['homepage'] ?? '') !== '') {
-                $placeText .= "\n" . $place['homepage'];
-            }
-
-            $descriptionParts = [];
-            if ((string)($place['address'] ?? '') !== '') {
-                $descriptionParts[] = str_replace("\r", ',', $place['address']);
-            }
-
-            if (!empty($descriptionParts)) {
-                $placeText .= ', ' . implode(', ', $descriptionParts);
-            }
-            if ((string)($place['directions'] ?? '') !== '') {
-                $placeText .= "\n" . str_replace("\r", ', ', $place['directions']);
-            }
-
-            $placeTexts[] = $placeText;
-        }
-
-        return implode("\n", $placeTexts);
-    }
-
-    /**
      * Gets all places that are related to this event as an array.
      *
      * The array will be two-dimensional: The first dimensional is just numeric.
@@ -431,45 +382,6 @@ class LegacyEvent extends AbstractTimeSpan
             '',
             'sorting',
         );
-    }
-
-    /**
-     * Gets our speaker (or speakers), as HTML with details and URLs, but not
-     * RTE'ed yet.
-     * Returns an empty string if this event doesn't have any speakers.
-     *
-     * As speakers can be related to this event as speakers, partners, tutors or
-     * leaders, the type relation can be specified. The default is "speakers".
-     *
-     * @param 'speakers'|'tutors'|'leaders'|'partners' $speakerType
-     *
-     * @return string our speakers (or '' if there is an error)
-     */
-    protected function getSpeakersWithDescriptionRaw(string $speakerType = 'speakers'): string
-    {
-        if (!$this->hasSpeakersOfType($speakerType)) {
-            return '';
-        }
-
-        $result = '';
-
-        /** @var LegacySpeaker $speaker */
-        foreach ($this->getSpeakerBag($speakerType) as $speaker) {
-            $result .= $speaker->getTitle();
-            if ($speaker->hasOrganization()) {
-                $result .= ', ' . $speaker->getOrganization();
-            }
-            if ($speaker->hasHomepage()) {
-                $result .= ', ' . $speaker->getHomepage();
-            }
-            $result .= "\n";
-
-            if ($speaker->hasDescription()) {
-                $result .= $speaker->getDescriptionRaw() . "\n";
-            }
-        }
-
-        return $result;
     }
 
     /**
@@ -800,11 +712,6 @@ class LegacyEvent extends AbstractTimeSpan
         return $this->getTopicBoolean('price_on_request');
     }
 
-    public function setPriceOnRequest(bool $priceOnRequest): void
-    {
-        $this->setRecordPropertyBoolean('price_on_request', $priceOnRequest);
-    }
-
     /**
      * Gets the titles of allowed payment methods for this event.
      *
@@ -817,44 +724,6 @@ class LegacyEvent extends AbstractTimeSpan
         }
 
         return array_column($this->getPaymentMethodsAsArray(), 'title');
-    }
-
-    /**
-     * Gets our allowed payment methods, just as plain text, including the detailed description.
-     * Returns an empty string if this seminar does not have any payment methods.
-     *
-     * @return string our payment methods as plain text (or '' if there is an error)
-     */
-    public function getPaymentMethodsPlain(): string
-    {
-        if (!$this->hasPaymentMethods()) {
-            return '';
-        }
-
-        $result = '';
-
-        foreach ($this->getPaymentMethodsAsArray() as $paymentMethod) {
-            $result .= $paymentMethod['title'] . ': ';
-            $result .= $paymentMethod['description'] . "\n\n";
-        }
-
-        return $result;
-    }
-
-    /**
-     * Gets our allowed payment methods, just as plain text separated by LF, without the detailed description.
-     *
-     * Returns an empty string if this seminar does not have any payment methods.
-     *
-     * @return string our payment methods as plain text (or '' if there is an error)
-     */
-    protected function getPaymentMethodsPlainShort(): string
-    {
-        if (!$this->hasPaymentMethods()) {
-            return '';
-        }
-
-        return implode("\n", $this->getPaymentMethods());
     }
 
     /**
@@ -959,16 +828,6 @@ class LegacyEvent extends AbstractTimeSpan
             ->select(['title'], $table, ['uid' => $this->getTopicInteger('event_type')])->fetchAssociative();
 
         return \is_array($data) ? (string)$data['title'] : '';
-    }
-
-    /**
-     * Sets the event type for this event.
-     *
-     * @param int<0, max> $eventType the UID of the event type to set
-     */
-    public function setEventType(int $eventType): void
-    {
-        $this->setRecordPropertyInteger('event_type', $eventType);
     }
 
     /**
@@ -1175,29 +1034,6 @@ class LegacyEvent extends AbstractTimeSpan
     }
 
     /**
-     * Returns the seminar unregistration deadline: the date and also the time.
-     * The returned string is formatted using the format configured in
-     * dateFormatYMD and timeFormat.
-     *
-     * This function will return an empty string if this event does not have a
-     * unregistration deadline.
-     *
-     * @return string the date + time of the deadline or an empty string
-     *                if this event has no unregistration deadline
-     */
-    public function getUnregistrationDeadline(): string
-    {
-        $result = '';
-
-        if ($this->hasUnregistrationDeadline()) {
-            $result = \date($this->getDateFormat(), $this->getRecordPropertyInteger('deadline_unregistration'));
-            $result .= \date(' ' . $this->getTimeFormat(), $this->getRecordPropertyInteger('deadline_unregistration'));
-        }
-
-        return $result;
-    }
-
-    /**
      * Checks whether this seminar has a deadline for unregistration set.
      *
      * @return bool whether the seminar has an unregistration deadline set
@@ -1293,27 +1129,6 @@ class LegacyEvent extends AbstractTimeSpan
     }
 
     /**
-     * Gets our organizer's names (and URLs), separated by LF.
-     *
-     * @return string names and homepages of our organizers or an empty string if there are no organizers
-     */
-    protected function getOrganizersRaw(): string
-    {
-        if (!$this->hasOrganizers()) {
-            return '';
-        }
-
-        $result = [];
-
-        /** @var LegacyOrganizer $organizer */
-        foreach ($this->getOrganizerBag() as $organizer) {
-            $result[] = $organizer->getName() . ($organizer->hasHomepage() ? ', ' . $organizer->getHomepage() : '');
-        }
-
-        return implode("\n", $result);
-    }
-
-    /**
      * Gets our organizers' email footers.
      *
      * @return string[] the organizers' email footers, will be empty if no
@@ -1388,16 +1203,6 @@ class LegacyEvent extends AbstractTimeSpan
     public function hasOrganizingPartners(): bool
     {
         return $this->hasRecordPropertyInteger('organizing_partners');
-    }
-
-    /**
-     * Checks whether this event has a separate details page set (which may be an internal or external URL).
-     *
-     * @return bool TRUE if this event has a separate details page, FALSE otherwise
-     */
-    public function hasSeparateDetailsPage(): bool
-    {
-        return $this->hasRecordPropertyString('details_page');
     }
 
     /**
@@ -1743,36 +1548,6 @@ class LegacyEvent extends AbstractTimeSpan
         return $topic !== null ? $topic->getRecordPropertyBoolean($key) : $this->getRecordPropertyBoolean($key);
     }
 
-    public function hasLodgings(): bool
-    {
-        return $this->hasRecordPropertyInteger('lodgings');
-    }
-
-    /**
-     * Gets the lodging options associated with this event.
-     */
-    protected function getLodgingTitles(): string
-    {
-        return $this->hasLodgings()
-            ? \implode("\n", $this->getMmRecordTitles('tx_seminars_lodgings', 'tx_seminars_seminars_lodgings_mm'))
-            : '';
-    }
-
-    /**
-     * Checks whether we have any food options.
-     */
-    public function hasFoods(): bool
-    {
-        return $this->hasRecordPropertyInteger('foods');
-    }
-
-    protected function getFoodTitles(): string
-    {
-        return $this->hasFoods()
-            ? \implode("\n", $this->getMmRecordTitles('tx_seminars_foods', 'tx_seminars_seminars_foods_mm'))
-            : '';
-    }
-
     /**
      * Checks whether this event has any option checkboxes.
      *
@@ -1825,18 +1600,6 @@ class LegacyEvent extends AbstractTimeSpan
     }
 
     /**
-     * Checkes whether the "additional terms" checkbox should be displayed in the registration form for this event.
-     *
-     * If we are a date record, this is checked for the corresponding topic record.
-     *
-     * @return bool whether if the "additional terms" checkbox should be displayed
-     */
-    public function hasTerms2(): bool
-    {
-        return $this->getTopicBoolean('uses_terms_2');
-    }
-
-    /**
      * Gets the teaser text (not RTE'ed). If this is a date record, the
      * corresponding topic's teaser text is retrieved.
      *
@@ -1845,146 +1608,6 @@ class LegacyEvent extends AbstractTimeSpan
     public function getTeaser(): string
     {
         return $this->getTopicString('teaser');
-    }
-
-    /**
-     * Retrieves a value from this record. The return value will be an empty
-     * string if the key is not defined in $this->recordData or if it has not
-     * been filled in.
-     *
-     * If the data needs to be decoded to be readable (e.g., the speaker's payment),
-     * this function will already return the clear text
-     * version.
-     *
-     * @param string $key the key of the data to retrieve (the key doesn't need to be trimmed)
-     *
-     * @return string the data retrieved from $this->recordData, may be empty
-     */
-    public function getEventData(string $key): string
-    {
-        /** @var non-empty-string $trimmedKey */
-        $trimmedKey = trim($key);
-
-        switch ($trimmedKey) {
-            case 'uid':
-                $result = (string)$this->getUid();
-                break;
-            case 'tstamp':
-                // The fallthrough is intended.
-            case 'crdate':
-                $result = \date(
-                    $this->getDateFormat() . ' ' . $this->getTimeFormat(),
-                    $this->getRecordPropertyInteger($trimmedKey),
-                );
-                break;
-            case 'title':
-                $result = $this->getTitle();
-                break;
-            case 'subtitle':
-                $result = $this->getSubtitle();
-                break;
-            case 'teaser':
-                $result = $this->getTeaser();
-                break;
-            case 'description':
-                $result = $this->getDescription();
-                break;
-            case 'event_type':
-                $result = $this->getEventType();
-                break;
-            case 'accreditation_number':
-                $result = $this->getAccreditationNumber();
-                break;
-            case 'credit_points':
-                $result = $this->getCreditPoints();
-                break;
-            case 'date':
-                $result = $this->getDate();
-                break;
-            case 'time':
-                $result = $this->getTime();
-                break;
-            case 'deadline_registration':
-                $result = $this->getRegistrationDeadline();
-                break;
-            case 'deadline_early_bird':
-                $result = $this->getEarlyBirdDeadline();
-                break;
-            case 'deadline_unregistration':
-                $result = $this->getUnregistrationDeadline();
-                break;
-            case 'place':
-                $result = $this->getPlaceWithDetailsRaw();
-                break;
-            case 'room':
-                $result = $this->getRoom();
-                break;
-            case 'lodgings':
-                $result = $this->getLodgingTitles();
-                break;
-            case 'foods':
-                $result = $this->getFoodTitles();
-                break;
-            case 'speakers':
-                // The fallthrough is intended.
-            case 'partners':
-                // The fallthrough is intended.
-            case 'tutors':
-                // The fallthrough is intended.
-            case 'leaders':
-                $result = $this->getSpeakersWithDescriptionRaw($trimmedKey);
-                break;
-            case 'price_regular':
-                $result = $this->getPriceRegular();
-                break;
-            case 'price_regular_early':
-                $result = $this->getEarlyBirdPriceRegular();
-                break;
-            case 'price_special':
-                $result = $this->getPriceSpecial();
-                break;
-            case 'price_special_early':
-                $result = $this->getEarlyBirdPriceSpecial();
-                break;
-            case 'additional_information':
-                $result = $this->getAdditionalInformation();
-                break;
-            case 'payment_methods':
-                $result = $this->getPaymentMethodsPlainShort();
-                break;
-            case 'organizers':
-                $result = $this->getOrganizersRaw();
-                break;
-            case 'attendees_min':
-                $result = (string)$this->getAttendancesMin();
-                break;
-            case 'attendees_max':
-                $result = (string)$this->getAttendancesMax();
-                break;
-            case 'attendees':
-                $result = (string)$this->getAttendances();
-                break;
-            case 'vacancies':
-                $result = (string)$this->getVacancies();
-                break;
-            case 'enough_attendees':
-                $result = $this->hasEnoughAttendances() ? $this->translate('label_yes') : $this->translate('label_no');
-                break;
-            case 'is_full':
-                $result = $this->isFull() ? $this->translate('label_yes') : $this->translate('label_no');
-                break;
-            case 'cancelled':
-                $result = $this->isCanceled() ? $this->translate('label_yes') : $this->translate('label_no');
-                break;
-            default:
-                $result = '';
-        }
-
-        $carriageReturnRemoved = !str_contains($result, "\r")
-            ? $result
-            : str_replace("\r", "\n", $result);
-
-        return preg_replace('/\\x0a{2,}/', "\n", $carriageReturnRemoved);
     }
 
     /**
@@ -2239,16 +1862,6 @@ class LegacyEvent extends AbstractTimeSpan
     }
 
     /**
-     * Checks whether this event has been confirmed.
-     *
-     * @return bool TRUE if the event has been confirmed, FALSE otherwise
-     */
-    public function isConfirmed(): bool
-    {
-        return $this->getStatus() === EventInterface::STATUS_CONFIRMED;
-    }
-
-    /**
      * Checks whether this event has been planned.
      *
      * @return bool TRUE if the event has been planned, FALSE otherwise
@@ -2425,17 +2038,6 @@ class LegacyEvent extends AbstractTimeSpan
     }
 
     /**
-     * Checks whether this event has any offline registrations.
-     *
-     * @return bool TRUE if this event has at least one offline registration,
-     *                 FALSE otherwise
-     */
-    public function hasOfflineRegistrations(): bool
-    {
-        return $this->hasRecordPropertyInteger('offline_attendees');
-    }
-
-    /**
      * Returns the number of offline registrations for this event.
      *
      * @return int<0, max> the number of offline registrations for this event, will
@@ -2471,14 +2073,6 @@ class LegacyEvent extends AbstractTimeSpan
     public function shouldMuteNotificationEmails(): bool
     {
         return $this->getRecordPropertyBoolean('mute_notification_emails');
-    }
-
-    /**
-     * Makes sure that notification email to the organizers are muted.
-     */
-    public function muteNotificationEmails(): void
-    {
-        $this->setRecordPropertyBoolean('mute_notification_emails', true);
     }
 
     /**

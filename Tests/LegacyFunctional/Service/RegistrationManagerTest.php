@@ -388,7 +388,7 @@ final class RegistrationManagerTest extends FunctionalTestCase
      */
     public function canRegisterIfLoggedInForPriceOnRequestReturnsFalse(): void
     {
-        $this->seminar->setPriceOnRequest(true);
+        $this->seminar->setRecordPropertyInteger('price_on_request', 1);
 
         self::assertFalse($this->subject->canRegisterIfLoggedIn($this->seminar));
     }
@@ -990,20 +990,6 @@ final class RegistrationManagerTest extends FunctionalTestCase
         $this->subject->sendAdditionalNotification($registration);
 
         self::assertArrayHasKey('mail@example.com', $this->getToOfEmail($this->email));
-    }
-
-    /**
-     * @test
-     */
-    public function sendAdditionalNotificationForEmailMutedNotSendsEmail(): void
-    {
-        $registration = $this->createRegistration();
-        $event = $registration->getSeminarObject();
-        $event->muteNotificationEmails();
-
-        $this->email->expects(self::never())->method('send');
-
-        $this->subject->sendAdditionalNotification($registration);
     }
 
     /**

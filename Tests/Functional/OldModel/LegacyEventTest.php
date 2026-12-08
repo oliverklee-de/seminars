@@ -125,7 +125,6 @@ final class LegacyEventTest extends FunctionalTestCase
         self::assertTrue($subject->hasRegistrationQueue());
         self::assertSame(3, $subject->getOfflineRegistrations());
         self::assertTrue($subject->isCanceled());
-        self::assertTrue($subject->hasTerms2());
         self::assertTrue($subject->haveOrganizersBeenNotifiedAboutEnoughAttendees());
         self::assertTrue($subject->shouldMuteNotificationEmails());
         self::assertTrue($subject->shouldAutomaticallyConfirmOrCancel());
@@ -611,98 +610,6 @@ final class LegacyEventTest extends FunctionalTestCase
         $subject = TestingLegacyEvent::fromUid(2);
 
         $result = $subject->getPlaceWithDetails($plugin);
-
-        self::assertStringContainsString('3 turns left, then always right', $result);
-    }
-
-    /**
-     * @test
-     */
-    public function getPlaceWithDetailsRawForEventWithoutVenuesReturnsEmptyString(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventsWithPlaces.csv');
-        $subject = TestingLegacyEvent::fromUid(1);
-
-        $result = $subject->getPlaceWithDetailsRaw();
-
-        self::assertSame('', $result);
-    }
-
-    /**
-     * @test
-     */
-    public function getPlaceWithDetailsRawContainsTitleOfPlace(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventsWithPlaces.csv');
-        $subject = TestingLegacyEvent::fromUid(2);
-
-        $result = $subject->getPlaceWithDetailsRaw();
-
-        self::assertStringContainsString('The Castle', $result);
-    }
-
-    /**
-     * @test
-     */
-    public function getPlaceWithDetailsRawSeparatesPlacesByNewline(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventsWithPlaces.csv');
-        $subject = TestingLegacyEvent::fromUid(8);
-
-        $result = $subject->getPlaceWithDetailsRaw();
-
-        self::assertStringContainsString("3 turns left, then always right\nThe garden", $result);
-    }
-
-    /**
-     * @test
-     */
-    public function getPlaceWithDetailsRawContainsAddressOfOnePlace(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventsWithPlaces.csv');
-        $subject = TestingLegacyEvent::fromUid(2);
-
-        $result = $subject->getPlaceWithDetailsRaw();
-
-        self::assertStringContainsString('On top of the mountain', $result);
-    }
-
-    /**
-     * @test
-     */
-    public function getPlaceWithDetailsRawForNonEmptyZipAndCityContainsZipAndCity(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventsWithPlaces.csv');
-        $subject = TestingLegacyEvent::fromUid(2);
-
-        $result = $subject->getPlaceWithDetailsRaw();
-
-        self::assertStringContainsString('12345', $result);
-        self::assertStringContainsString('Hamm', $result);
-    }
-
-    /**
-     * @test
-     */
-    public function getPlaceWithDetailsRawContainsHomepageLinkOfOnePlace(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventsWithPlaces.csv');
-        $subject = TestingLegacyEvent::fromUid(2);
-
-        $result = $subject->getPlaceWithDetailsRaw();
-
-        self::assertStringContainsString('www.example.com', $result);
-    }
-
-    /**
-     * @test
-     */
-    public function getPlaceWithDetailsRawContainsDirectionsOfOnePlace(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/EventsWithPlaces.csv');
-        $subject = TestingLegacyEvent::fromUid(2);
-
-        $result = $subject->getPlaceWithDetailsRaw();
 
         self::assertStringContainsString('3 turns left, then always right', $result);
     }

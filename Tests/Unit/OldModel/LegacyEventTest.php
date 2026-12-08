@@ -150,24 +150,6 @@ final class LegacyEventTest extends UnitTestCase
     /**
      * @test
      */
-    public function hasOfflineRegistrationsInitiallyReturnsFalse(): void
-    {
-        self::assertFalse($this->subject->hasOfflineRegistrations());
-    }
-
-    /**
-     * @test
-     */
-    public function hasOfflineRegistrationsForOfflineRegistrationsReturnsTrue(): void
-    {
-        $subject = LegacyEvent::fromData(['offline_attendees' => 4]);
-
-        self::assertTrue($subject->hasOfflineRegistrations());
-    }
-
-    /**
-     * @test
-     */
     public function hasCheckboxesForSingleEventWithNoCheckboxesReturnsFalse(): void
     {
         $subject = LegacyEvent::fromData(['checkboxes' => 0]);
@@ -364,42 +346,6 @@ final class LegacyEventTest extends UnitTestCase
         $this->subject->setStatus($status);
 
         self::assertSame($status, $this->subject->getStatus());
-    }
-
-    /**
-     * @test
-     */
-    public function isConfirmedForStatusPlannedReturnsFalse(): void
-    {
-        $this->subject->setStatus(EventInterface::STATUS_PLANNED);
-
-        self::assertFalse(
-            $this->subject->isConfirmed(),
-        );
-    }
-
-    /**
-     * @test
-     */
-    public function isConfirmedForStatusConfirmedReturnsTrue(): void
-    {
-        $this->subject->setStatus(EventInterface::STATUS_CONFIRMED);
-
-        self::assertTrue(
-            $this->subject->isConfirmed(),
-        );
-    }
-
-    /**
-     * @test
-     */
-    public function isConfirmedForStatusCanceledReturnsFalse(): void
-    {
-        $this->subject->setStatus(EventInterface::STATUS_CANCELED);
-
-        self::assertFalse(
-            $this->subject->isConfirmed(),
-        );
     }
 
     /**

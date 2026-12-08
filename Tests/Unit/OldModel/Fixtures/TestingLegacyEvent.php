@@ -242,70 +242,6 @@ final class TestingLegacyEvent extends LegacyEvent
     }
 
     /**
-     * Gets our place (or places) with address and links as HTML, not RTE'ed yet,
-     * separated by LF.
-     *
-     * Returns a localized string "will be announced" if the seminar has no
-     * places set.
-     *
-     * @return string our places description (or '' if there is an error)
-     */
-    public function getPlaceWithDetailsRaw(): string
-    {
-        return parent::getPlaceWithDetailsRaw();
-    }
-
-    /**
-     * Sets the number of lodgings for this record.
-     *
-     * @param int<0, max> $lodgings the number of lodgings that are associated with this event
-     */
-    public function setNumberOfLodgings(int $lodgings): void
-    {
-        $this->setRecordPropertyInteger('lodgings', $lodgings);
-    }
-
-    /**
-     * Gets our speaker (or speakers), as HTML with details and URLs, but not
-     * RTE'ed yet.
-     * Returns an empty string if this event doesn't have any speakers.
-     *
-     * As speakers can be related to this event as speakers, partners, tutors or
-     * leaders, the type relation can be specified. The default is "speakers".
-     *
-     * @param 'speakers'|'tutors'|'leaders'|'partners' $speakerType
-     *
-     * @return string our speakers (or '' if there is an error)
-     */
-    public function getSpeakersWithDescriptionRaw(string $speakerType = 'speakers'): string
-    {
-        return parent::getSpeakersWithDescriptionRaw($speakerType);
-    }
-
-    /**
-     * Gets our allowed payment methods, just as plain text separated by LF,
-     * without the detailed description.
-     * Returns an empty string if this seminar doesn't have any payment methods.
-     *
-     * @return string our payment methods as plain text (or '' if there is an error)
-     */
-    public function getPaymentMethodsPlainShort(): string
-    {
-        return parent::getPaymentMethodsPlainShort();
-    }
-
-    /**
-     * Gets our organizer's names (and URLs), separated by LF.
-     *
-     * @return string names and homepages of our organizers or an
-     *                empty string if there are no organizers
-     */
-    public function getOrganizersRaw(): string
-    {
-        return parent::getOrganizersRaw();
-    }
-
-    /**
      * Sets whether registration is needed.
      *
      * @param bool $needsRegistration whether registration is needed
@@ -412,5 +348,15 @@ final class TestingLegacyEvent extends LegacyEvent
     public function setRecordPropertyString(string $key, string $value): void
     {
         parent::setRecordPropertyString($key, $value);
+    }
+
+    /**
+     * Sets the event type for this event.
+     *
+     * @param int<0, max> $eventType the UID of the event type to set
+     */
+    public function setEventType(int $eventType): void
+    {
+        $this->setRecordPropertyInteger('event_type', $eventType);
     }
 }
