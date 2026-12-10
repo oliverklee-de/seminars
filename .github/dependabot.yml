@@ -1,4 +1,4 @@
-# https://docs.github.com/github/administering-a-repository/configuration-options-for-dependency-updates
+# https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
 
 version: 2
 updates:
@@ -14,19 +14,66 @@ updates:
       interval: "daily"
     allow:
       - dependency-type: "development"
+    groups:
+      php-cs-fixer/typo3-coding-standards:
+        applies-to: version-updates
+        patterns:
+          - "friendsofphp/php-cs-fixer"
+          - "typo3/coding-standards"
+        update-types:
+          - "minor"
+          - "patch"
+      phpunit/typo3-testing-framework:
+        applies-to: version-updates
+        patterns:
+          - "phpunit/*"
+          - "typo3/testing-framework"
+        update-types:
+          - "minor"
+          - "patch"
+      phpstan/rector:
+        applies-to: version-updates
+        patterns:
+          - "phpstan/*"
+          - "rector/rector"
+          - "ssch/typo3-rector*"
+        update-types:
+          - "minor"
+          - "patch"
+      typo3/cms:
+        applies-to: version-updates
+        patterns:
+          - "typo3/cms-*"
+        update-types:
+          - "patch"
+      security-updates:
+        applies-to: security-updates
+        patterns:
+          - "phpunit/phpunit"
+          - "typo3/testing-framework"
+          - "symfony/*"
+      symfony:
+        applies-to: version-updates
+        patterns:
+          - "symfony/*"
+        update-types:
+          - "minor"
+          - "patch"
     ignore:
       - dependency-name: "doctrine/dbal"
       - dependency-name: "egulias/email-validator"
       - dependency-name: "helmich/typo3-typoscript-lint"
       - dependency-name: "pelago/emogrifier"
       - dependency-name: "phpunit/phpunit"
-        versions: [ ">= 10" ]
+        update-types: [ "version-update:semver-major" ]
+      - dependency-name: "typo3/cms-*"
+        update-types: [ "version-update:semver-major" ]
+      - dependency-name: "typo3/coding-standards"
+        update-types: [ "version-update:semver-major" ]
+      - dependency-name: "typo3/testing-framework"
+        update-types: [ "version-update:semver-major" ]
       - dependency-name: "sjbr/static-info-tables"
       - dependency-name: "symfony/*"
-      - dependency-name: "typo3/cms-*"
-      - dependency-name: "typo3/coding-standards"
-        versions: [ ">= 0.7.0" ]
-      - dependency-name: "typo3/testing-framework"
-        versions: [ ">= 0.8.0" ]
+        update-types: [ "version-update:semver-major" ]
     versioning-strategy: "increase"
     milestone: 29
