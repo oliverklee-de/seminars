@@ -40,40 +40,20 @@ updates:
         update-types:
           - "minor"
           - "patch"
-      typo3/cms:
-        applies-to: version-updates
-        patterns:
-          - "typo3/cms-*"
-        update-types:
-          - "patch"
-      security-updates:
-        applies-to: security-updates
-        patterns:
-          - "phpunit/phpunit"
-          - "typo3/testing-framework"
-          - "symfony/*"
-      symfony:
-        applies-to: version-updates
-        patterns:
-          - "symfony/*"
-        update-types:
-          - "minor"
-          - "patch"
     ignore:
       - dependency-name: "doctrine/dbal"
       - dependency-name: "egulias/email-validator"
       - dependency-name: "helmich/typo3-typoscript-lint"
       - dependency-name: "pelago/emogrifier"
       - dependency-name: "phpunit/phpunit"
-        update-types: [ "version-update:semver-major" ]
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "psr/*"
       - dependency-name: "typo3/cms-*"
-        update-types: [ "version-update:semver-major" ]
       - dependency-name: "typo3/coding-standards"
-        update-types: [ "version-update:semver-major" ]
+        update-types: ["version-update:semver-major"]
       - dependency-name: "typo3/testing-framework"
-        update-types: [ "version-update:semver-major" ]
+        update-types: ["version-update:semver-major"]
       - dependency-name: "sjbr/static-info-tables"
       - dependency-name: "symfony/*"
-        update-types: [ "version-update:semver-major" ]
     versioning-strategy: "increase"
     milestone: 29
