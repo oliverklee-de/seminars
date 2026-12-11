@@ -328,6 +328,7 @@ $tca = [
                 'type' => 'input',
                 'max' => 65535,
                 'default' => '',
+                'readOnly' => true,
             ],
         ],
         'interests' => [
