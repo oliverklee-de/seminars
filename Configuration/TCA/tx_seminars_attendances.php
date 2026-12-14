@@ -16,7 +16,7 @@ $tca = [
             'disabled' => 'hidden',
         ],
         'iconfile' => 'EXT:seminars/Resources/Public/Icons/Registration.svg',
-        'searchFields' => 'title, order_reference, invoice_number, customer_number',
+        'searchFields' => 'uuid, title, order_reference, invoice_number, customer_number',
     ],
     'columns' => [
         'title' => [
@@ -43,6 +43,18 @@ $tca = [
             'config' => [
                 'type' => 'none',
                 'readOnly' => 1,
+            ],
+        ],
+        'uuid' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:seminars/Resources/Private/Language/locallang_db.xlf:tx_seminars_attendances.uuid',
+            'config' => [
+                'type' => 'input',
+                'size' => 36,
+                'max' => 36,
+                'eval' => 'trim',
+                'readOnly' => true,
+                'default' => '',
             ],
         ],
         'seminar' => [
@@ -538,7 +550,7 @@ $tca = [
     'types' => [
         [
             'showitem' => ''
-                . '--div--;LLL:EXT:seminars/Resources/Private/Language/locallang_db.xlf:tx_seminars_attendances.divLabelOverview, title, crdate, uid, seminar, user, hidden, '
+                . '--div--;LLL:EXT:seminars/Resources/Private/Language/locallang_db.xlf:tx_seminars_attendances.divLabelOverview, title, crdate, uid, uuid, seminar, user, hidden, '
                 . '--div--;LLL:EXT:seminars/Resources/Private/Language/locallang_db.xlf:tx_seminars_attendances.divLabelBookingInformation, registration_queue, attendance_mode, registered_themselves, seats, price, price_code, total_price, attendees_names, additional_persons, kids, foods, food, lodgings, accommodation, checkboxes, order_reference, '
                 . '--div--;LLL:EXT:seminars/Resources/Private/Language/locallang_db.xlf:tx_seminars_attendances.divLabelRegistrationComments, interests, expectations, background_knowledge, known_from, notes, '
                 . '--div--;LLL:EXT:seminars/Resources/Private/Language/locallang_db.xlf:tx_seminars_attendances.divLabelCertificateOfAttendance, been_there, '

@@ -67,6 +67,7 @@ final class RegistrationTest extends FunctionalTestCase
         $model = $this->persistenceManager->getObjectByIdentifier(1, Registration::class);
         self::assertInstanceOf(Registration::class, $model);
 
+        self::assertSame('550e8400-e29b-41d4-a716-446655440000', $model->getUuid());
         self::assertSame('some new registration', $model->getTitle());
         self::assertNull($model->getEvent());
         self::assertSame(Registration::STATUS_WAITING_LIST, $model->getStatus());

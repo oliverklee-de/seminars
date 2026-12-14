@@ -51,6 +51,25 @@ final class RegistrationTest extends UnitTestCase
     /**
      * @test
      */
+    public function getUuidInitiallyReturnsEmptyString(): void
+    {
+        self::assertSame('', $this->subject->getUuid());
+    }
+
+    /**
+     * @test
+     */
+    public function setUuidSetsUuid(): void
+    {
+        $value = '550e8400-e29b-41d4-a716-446655440000';
+        $this->subject->setUuid($value);
+
+        self::assertSame($value, $this->subject->getUuid());
+    }
+
+    /**
+     * @test
+     */
     public function getTitleInitiallyReturnsEmptyString(): void
     {
         self::assertSame('', $this->subject->getTitle());
