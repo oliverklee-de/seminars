@@ -467,6 +467,10 @@
         <source>Ticket ID</source>
         <target>crwdns303068:0crwdne303068:0</target>
       </trans-unit>
+      <trans-unit id="tx_seminars_attendances.uuid">
+        <source>UUID</source>
+        <target>crwdns422881:0crwdne422881:0</target>
+      </trans-unit>
       <trans-unit id="tx_seminars_attendances.crdate">
         <source>Registration date</source>
         <target>crwdns303070:0crwdne303070:0</target>
