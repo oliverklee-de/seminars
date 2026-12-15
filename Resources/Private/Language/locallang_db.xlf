@@ -351,6 +351,9 @@
       <trans-unit id="tx_seminars_attendances.uid">
         <source>Ticket ID</source>
       </trans-unit>
+      <trans-unit id="tx_seminars_attendances.uuid">
+        <source>UUID</source>
+      </trans-unit>
       <trans-unit id="tx_seminars_attendances.crdate">
         <source>Registration date</source>
       </trans-unit>

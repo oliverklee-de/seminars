@@ -51,6 +51,11 @@ class Registration extends AbstractEntity implements RawDataInterface
     ];
 
     /**
+     * @Validate("StringLength", options={"maximum": 36})
+     */
+    protected string $uuid = '';
+
+    /**
      * @var array<string, string|int|float|null>|null
      * @Transient
      * @internal
@@ -262,6 +267,22 @@ class Registration extends AbstractEntity implements RawDataInterface
         $this->accommodationOptions = new ObjectStorage();
         $this->foodOptions = new ObjectStorage();
         $this->registrationCheckboxes = new ObjectStorage();
+    }
+
+    /**
+     * @return string
+     */
+    public function getUuid(): string
+    {
+        return $this->uuid;
+    }
+
+    /**
+     * @param string $uuid
+     */
+    public function setUuid(string $uuid): void
+    {
+        $this->uuid = $uuid;
     }
 
     /**
