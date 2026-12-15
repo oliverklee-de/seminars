@@ -467,6 +467,10 @@
         <source>Ticket ID</source>
         <target state="translated">Destek ID</target>
       </trans-unit>
+      <trans-unit id="tx_seminars_attendances.uuid">
+        <source>UUID</source>
+        <target state="needs-translation">UUID</target>
+      </trans-unit>
       <trans-unit id="tx_seminars_attendances.crdate">
         <source>Registration date</source>
         <target state="needs-translation">Registration date</target>
