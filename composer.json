@@ -38,6 +38,7 @@
 		"symfony/mailer": "^5.4 || ^6.4 || ^7.0",
 		"symfony/mime": "^5.4 || ^6.4 || ^7.0",
 		"symfony/polyfill-php80": "^1.32.0",
+		"symfony/uid": "^5.4 || ^6.4 || ^7.4",
 		"typo3/cms-backend": "^11.5.41 || ^12.4.41",
 		"typo3/cms-core": "^11.5.41 || ^12.4.41",
 		"typo3/cms-extbase": "^11.5.41 || ^12.4.41",
