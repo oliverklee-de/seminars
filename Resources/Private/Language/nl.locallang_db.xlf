@@ -467,9 +467,9 @@
         <source>Ticket ID</source>
         <target state="final">Kaart nummer</target>
       </trans-unit>
-      <trans-unit id="tx_seminars_attendances.uuid">
+      <trans-unit id="tx_seminars_attendances.uuid" approved="yes">
         <source>UUID</source>
-        <target state="needs-translation">UUID</target>
+        <target state="final">UUID</target>
       </trans-unit>
       <trans-unit id="tx_seminars_attendances.crdate">
         <source>Registration date</source>
@@ -519,9 +519,9 @@
         <source>Early-bird price</source>
         <target state="needs-translation">Early-bird price</target>
       </trans-unit>
-      <trans-unit id="tx_seminars_attendances.price_code.special">
+      <trans-unit id="tx_seminars_attendances.price_code.special" approved="yes">
         <source>Special price</source>
-        <target state="needs-translation">Special price</target>
+        <target state="final">Speciale prijs</target>
       </trans-unit>
       <trans-unit id="tx_seminars_attendances.price_code.specialEarlyBird">
         <source>Early-bird special price</source>
@@ -599,9 +599,9 @@
         <source>Telephone</source>
         <target state="final">Telefoon</target>
       </trans-unit>
-      <trans-unit id="tx_seminars_attendances.email">
+      <trans-unit id="tx_seminars_attendances.email" approved="yes">
         <source>Email</source>
-        <target state="needs-translation">Email</target>
+        <target state="final">E-mail</target>
       </trans-unit>
       <trans-unit id="tx_seminars_attendances.been_there" approved="yes">
         <source>Has attended</source>
@@ -711,9 +711,9 @@
         <source>City</source>
         <target state="final">Woonplaats</target>
       </trans-unit>
-      <trans-unit id="tx_seminars_sites.homepage">
+      <trans-unit id="tx_seminars_sites.homepage" approved="yes">
         <source>Homepage</source>
-        <target state="needs-translation">Homepage</target>
+        <target state="final">Homepage</target>
       </trans-unit>
       <trans-unit id="tx_seminars_sites.directions" approved="yes">
         <source>Directions</source>
@@ -727,9 +727,9 @@
         <source>Contact person</source>
         <target state="needs-translation">Contact person</target>
       </trans-unit>
-      <trans-unit id="tx_seminars_sites.email_address">
+      <trans-unit id="tx_seminars_sites.email_address" approved="yes">
         <source>Email address</source>
-        <target state="needs-translation">Email address</target>
+        <target state="final">E-mailadres</target>
       </trans-unit>
       <trans-unit id="tx_seminars_sites.phone_number">
         <source>Phone number</source>
@@ -747,9 +747,9 @@
         <source>Description</source>
         <target state="needs-translation">Description</target>
       </trans-unit>
-      <trans-unit id="tx_seminars_organizers.homepage">
+      <trans-unit id="tx_seminars_organizers.homepage" approved="yes">
         <source>Homepage</source>
-        <target state="needs-translation">Homepage</target>
+        <target state="final">Homepage</target>
       </trans-unit>
       <trans-unit id="tx_seminars_organizers.email" approved="yes">
         <source>Email address</source>
