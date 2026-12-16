@@ -467,9 +467,9 @@
         <source>Ticket ID</source>
         <target state="final">Ticket-ID</target>
       </trans-unit>
-      <trans-unit id="tx_seminars_attendances.uuid">
+      <trans-unit id="tx_seminars_attendances.uuid" approved="yes">
         <source>UUID</source>
-        <target state="needs-translation">UUID</target>
+        <target state="final">UUID</target>
       </trans-unit>
       <trans-unit id="tx_seminars_attendances.crdate" approved="yes">
         <source>Registration date</source>
