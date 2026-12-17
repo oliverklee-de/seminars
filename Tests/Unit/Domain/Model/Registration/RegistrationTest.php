@@ -14,6 +14,7 @@ use OliverKlee\Seminars\Domain\Model\Price;
 use OliverKlee\Seminars\Domain\Model\RawDataInterface;
 use OliverKlee\Seminars\Domain\Model\Registration\Registration;
 use OliverKlee\Seminars\Domain\Model\RegistrationCheckbox;
+use Symfony\Component\Uid\Uuid;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
@@ -65,6 +66,43 @@ final class RegistrationTest extends UnitTestCase
         $this->subject->setUuid($value);
 
         self::assertSame($value, $this->subject->getUuid());
+    }
+
+    /**
+     * @test
+     */
+    public function createUuidCreatesUuid(): void
+    {
+        $this->subject->createUuid();
+        $uuid = $this->subject->getUuid();
+
+        self::assertTrue(Uuid::isValid($uuid));
+        self::assertSame($uuid, $this->subject->getUuid());
+    }
+
+    /**
+     * @test
+     */
+    public function createUuidThrowsExceptionWhenUuidAlreadySet(): void
+    {
+        $this->subject->setUuid('3f2b8c1e-7a4d-4e9b-8c2f-1d6a9b0e5c37');
+
+        $this->expectException(\LogicException::class);
+        $this->expectExceptionCode(1608000777);
+        $this->expectExceptionMessage('Registration already has a UUID.');
+
+        $this->subject->createUuid();
+    }
+
+    public function createUuidThrowsExceptionWhenUuidAlreadyCreated(): void
+    {
+        $this->subject->createUuid();
+
+        $this->expectException(\LogicException::class);
+        $this->expectExceptionCode(1608000777);
+        $this->expectExceptionMessage('Registration already has a UUID.');
+
+        $this->subject->createUuid();
     }
 
     /**

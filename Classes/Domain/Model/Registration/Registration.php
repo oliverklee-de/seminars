@@ -13,6 +13,7 @@ use OliverKlee\Seminars\Domain\Model\PaymentMethod;
 use OliverKlee\Seminars\Domain\Model\Price;
 use OliverKlee\Seminars\Domain\Model\RawDataInterface;
 use OliverKlee\Seminars\Domain\Model\RegistrationCheckbox;
+use Symfony\Component\Uid\Uuid;
 use TYPO3\CMS\Extbase\Annotation\ORM\Lazy;
 use TYPO3\CMS\Extbase\Annotation\ORM\Transient;
 use TYPO3\CMS\Extbase\Annotation\Validate;
@@ -283,6 +284,15 @@ class Registration extends AbstractEntity implements RawDataInterface
     public function setUuid(string $uuid): void
     {
         $this->uuid = $uuid;
+    }
+
+    public function createUuid(): void
+    {
+        if ($this->uuid !== '') {
+            throw new \LogicException('Registration already has a UUID.', 1608000777);
+        }
+
+        $this->uuid = Uuid::v4()->toRfc4122();
     }
 
     /**
