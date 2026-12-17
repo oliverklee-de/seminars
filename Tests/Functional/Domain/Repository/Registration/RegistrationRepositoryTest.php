@@ -168,6 +168,104 @@ final class RegistrationRepositoryTest extends FunctionalTestCase
     /**
      * @test
      */
+    public function existsRegistrationWithUuidForUuidWithEmptyStringReturnsFalse(): void
+    {
+        $this->importCSVDataSet(
+            self::FIXTURES_PATH . '/existsRegistrationWithUuid/RegistrationWithUuidWithEmptyString.csv',
+        );
+        $result = $this->subject->existsRegistrationWithUuid('');
+
+        self::assertFalse($result);
+    }
+
+    /*
+     * You cant edit or create a UUID yet, there must be a PR before
+     *
+    public function existsRegistrationWithUuidForExistingRegistrationReturnsTrue(): void
+    {
+        $this->importCSVDataSet(
+            self::FIXTURES_PATH . '/existsRegistrationWithUuid/RegistrationsWithExistingUuid.csv',
+        );
+
+        $result = $this->subject->existsRegistrationWithUuid('11111111-1111-1111-1111-111111111111');
+
+        self::assertTrue($result);
+    }
+    */
+
+    /**
+     * @test
+     */
+    public function existsRegistrationWithUuidForTwoExistingRegistrationWithTheSameUuidReturnsTrue(): void
+    {
+        $this->importCSVDataSet(
+            self::FIXTURES_PATH . '/existsRegistrationWithUuid/TwoRegistrationsWithTheSameUuid.csv',
+        );
+
+        $result = $this->subject->existsRegistrationWithUuid('11111111-1111-1111-1111-111111111111');
+
+        self::assertTrue($result);
+    }
+
+    /**
+     * @test
+     */
+    public function existsRegistrationWithUuidIgnoresStoragePid(): void
+    {
+        $this->importCSVDataSet(
+            self::FIXTURES_PATH . '/existsRegistrationWithUuid/RegistrationWithPid.csv',
+        );
+
+        $result = $this->subject->existsRegistrationWithUuid('11111111-1111-1111-1111-111111111111');
+
+        self::assertTrue($result);
+    }
+
+    /**
+     * @test
+     */
+    public function existsRegistrationWithUuidIgnoresHiddenRegistrations(): void
+    {
+        $this->importCSVDataSet(
+            self::FIXTURES_PATH . '/existsRegistrationWithUuid/HiddenRegistrationWithUuid.csv',
+        );
+
+        $result = $this->subject->existsRegistrationWithUuid('11111111-1111-1111-1111-111111111111');
+
+        self::assertTrue($result);
+    }
+
+    /**
+     * @test
+     */
+    public function existsRegistrationWithUuidIgnoresDeletedRegistrations(): void
+    {
+        $this->importCSVDataSet(
+            self::FIXTURES_PATH . '/existsRegistrationWithUuid/DeletedRegistrationWithUuid.csv',
+        );
+
+        $result = $this->subject->existsRegistrationWithUuid('11111111-1111-1111-1111-111111111111');
+
+        self::assertFalse($result);
+    }
+
+    /*
+     * You cant edit or create a UUID yet, there must be a PR before
+     *
+    public function existsRegistrationWithUuidForUuidWithInexistentUuidReturnsFalse(): void
+    {
+        $this->importCSVDataSet(
+            self::FIXTURES_PATH . '/existsRegistrationWithUuid/RegistrationWithInexistentUuid.csv',
+        );
+        $result = $this->subject->existsRegistrationWithUuid('inexistent-uuid');
+
+        self::assertFalse($result);
+    }
+    */
+
+    /**
+     * @test
+     */
     public function existsRegistrationForOtherEventAndThisUserUidReturnsFalse(): void
     {
         $this->importCSVDataSet(self::FIXTURES_PATH . '/RegistrationWithEventAndUserAndAdditionalEvent.csv');

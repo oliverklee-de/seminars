@@ -59,6 +59,26 @@ class RegistrationRepository extends AbstractRawDataCapableRepository
         return $query->execute()->getFirst();
     }
 
+    public function existsRegistrationWithUuid(string $uuid): bool
+    {
+        if ($uuid === '') {
+            return false;
+        }
+
+        $query = $this->createQuery();
+        $querySettings = GeneralUtility::makeInstance(Typo3QuerySettings::class);
+        $querySettings->setRespectStoragePage(false);
+        $querySettings->setIgnoreEnableFields(true);
+        $querySettings->setIncludeDeleted(false);
+        $query->setQuerySettings($querySettings);
+
+        $query->matching(
+            $query->equals('uuid', $uuid),
+        );
+
+        return $query->count() > 0;
+    }
+
     public function existsRegistrationForEventAndUser(EventInterface $event, int $userUid): bool
     {
         $query = $this->createQuery();
