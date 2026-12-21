@@ -1,0 +1,55 @@
+"tt_content"
+,"uid","pid","CType","list_type","pi_flexform"
+,1,6,"list","seminars_eventregistration","<?xml version=""1.0"" encoding=""utf-8"" standalone=""yes"" ?>
+                                                               <T3FlexForms>
+                                                                   <data>
+                                                                       <sheet index=""pagesAndFolders"">
+                                                                           <language index=""lDEF"">
+                                                                               <field index=""settings.pageForMissingEvent"">
+                                                                                   <value index=""vDEF"">16</value>
+                                                                               </field>
+                                                                               <field index=""settings.loginPage"">
+                                                                                   <value index=""vDEF"">7</value>
+                                                                               </field>
+                                                                               <field index=""settings.termsAndConditionsPage"">
+                                                                                   <value index=""vDEF"">33</value>
+                                                                               </field>
+                                                                               <field index=""settings.termsAndConditionsLinkTitle"">
+                                                                                   <value index=""vDEF"">AGB</value>
+                                                                               </field>
+                                                                               <field index=""settings.additionalTermsPage"">
+                                                                                   <value index=""vDEF"">34</value>
+                          </field>
+                                                                               <field index=""settings.additionalTermsLinkTitle"">
+                                                                                   <value index=""vDEF"">Reisebedingungen</value>
+                                                                               </field>
+                                                                               <field index=""settings.registrationRecordsStorageFolder"">
+                                                                                   <value index=""vDEF"">12</value>
+                                                                               </field>
+                                                                               <field index=""settings.additionalPersonsStorageFolder"">
+                                                                                   <value index=""vDEF"">12</value>
+                                                                               </field>
+                                                                           </language>
+                                                                       </sheet>
+                                                                       <sheet index=""personsToRegister"">
+                                                                           <language index=""lDEF"">
+                                                                               <field index=""settings.maximumBookableSeats"">
+                                                                                   <value index=""vDEF"">10</value>
+                                                                               </field>
+                                                                               <field index=""settings.registerThemselvesDefault"">
+                                                                                   <value index=""vDEF"">1</value>
+                                                                               </field>
+                                                                               <field index=""settings.showEmailFieldForAdditionalAttendees"">
+                                                                                   <value index=""vDEF"">1</value>
+                                                                               </field>
+                                                                           </language>
+                                                                       </sheet>
+                                                                       <sheet index=""formFields"">
+                                                                           <language index=""lDEF"">
+                                                                               <field index=""settings.fieldsToShow"">
+                                                                                   <value index=""vDEF"">attendanceMode,seats,registeredThemselves,attendeesNames,interests,expectations,backgroundKnowledge,knownFrom,comments,priceCode,orderReference,billingCompany,billingFullName,billingStreetAddress,billingZipCode,billingCity,billingCountry,billingPhoneNumber,billingEmailAddress,personalData,consentedToTermsAndConditions</value>
+                                                                               </field>
+                                                                           </language>
+                                                                       </sheet>
+                                                                   </data>
+                                                               </T3FlexForms>"
