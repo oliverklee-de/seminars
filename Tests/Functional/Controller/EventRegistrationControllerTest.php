@@ -22,6 +22,8 @@ final class EventRegistrationControllerTest extends FunctionalTestCase
     private const SHARED_FIXTURES_PATH = __DIR__ . '/Fixtures';
     private const PAGE_UID = 6;
 
+
+
     protected array $testExtensionsToLoad = [
         'sjbr/static-info-tables',
         'oliverklee/feuserextrafields',
@@ -167,12 +169,69 @@ final class EventRegistrationControllerTest extends FunctionalTestCase
 
     /**
      * @test
+     */
+    public function newActionHasAllFormFields(): void
+    {
+        $request = (new InternalRequest())
+            ->withPageId(self::PAGE_UID)
+            ->$propertyMappingConfiguration->allowProperties
+            ->withQueryParameters([
+                'tx_seminars_eventregistration[action]' => 'new',
+                'tx_seminars_eventregistration[event]' => 1,
+                'tx_seminars_eventregistration[registration][attendanceMode]' => 1,
+                'tx_seminars_eventregistration[registration][seats]' => 3,
+                'tx_seminars_eventregistration[registration][registeredThemselves]' => 1,
+                'tx_seminars_eventregistration[registration][attendeesNames]' => 'Max und Moritz',
+                'tx_seminars_eventregistration[registration][interests]' => 'escapism',
+                'tx_seminars_eventregistration[registration][expectations]' => 'fast escapes.',
+                'tx_seminars_eventregistration[registration][backgroundKnowledge]' => 'crash course.',
+                'tx_seminars_eventregistration[registration][knownFrom]' => 'the internet',
+                'tx_seminars_eventregistration[registration][comments]' => 'a lot',
+                'tx_seminars_eventregistration[registration][priceCode]' => 'price_regular_early',
+                'tx_seminars_eventregistration[registration][orderReference]' => '4452',
+                'tx_seminars_eventregistration[registration][billingCompany]' => 'Motortown',
+                'tx_seminars_eventregistration[registration][billingFullName]' => 'Max Moritz',
+                'tx_seminars_eventregistration[registration][billingStreetAddress]' => 'town 5',
+                'tx_seminars_eventregistration[registration][billingZipCode]' => '65333',
+                'tx_seminars_eventregistration[registration][billingCity]' => 'Motortown',
+                'tx_seminars_eventregistration[registration][billingCountry]' => 'England',
+                'tx_seminars_eventregistration[registration][billingPhoneNumber]' => '1731973864',
+                'tx_seminars_eventregistration[registration][billingEmailAddress]' => 'hunger@escape.de',
+                'tx_seminars_eventregistration[registration][consentedToTermsAndConditions]' => 1,
+            ]);
+        $context = (new InternalRequestContext())->withFrontendUserId(1);
+
+        $html = (string)$this->executeFrontendSubRequest($request, $context)->getBody();
+
+        self::assertStringContainsString('Max und Moritz', $html);
+        self::assertStringContainsString('escapism', $html);
+        self::assertStringContainsString('fast escapes.', $html);
+        self::assertStringContainsString('crash course.', $html);
+        self::assertStringContainsString('the internet', $html);
+        self::assertStringContainsString('a lot', $html);
+        self::assertStringContainsString('4452', $html);
+        self::assertStringContainsString('Motortown', $html);
+        self::assertStringContainsString('Max Moritz', $html);
+        self::assertStringContainsString('town 5', $html);
+        self::assertStringContainsString('65333', $html);
+        self::assertStringContainsString('England', $html);
+        self::assertStringContainsString('1731973864', $html);
+        self::assertStringContainsString('hunger@escape.de', $html);
+
+        self::assertStringContainsString('name="tx_seminars_eventregistration[registration][seats]" value="3"', $html);
+        self::assertStringContainsString('name="tx_seminars_eventregistration[registration][registeredThemselves]" value="1"', $html);
+        self::assertStringContainsString('name="tx_seminars_eventregistration[registration][attendanceMode]" value="1"', $html);
+        self::assertStringContainsString('name="tx_seminars_eventregistration[registration][consentedToTermsAndConditions]" value="1"', $html);
+    }
+
+    /**
+     * @test
      *
      * @param non-empty-string $key
      *
      * @dataProvider formFieldsDataProvider
      */
-    public function newActionHasAllFormFields(string $key): void
+    public function newActionHasTheRegistrationDataOfAllFormFields(string $key): void
     {
         $request = (new InternalRequest())
             ->withPageId(self::PAGE_UID)
