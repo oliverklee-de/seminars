@@ -186,4 +186,84 @@ final class EventRegistrationControllerTest extends FunctionalTestCase
 
         self::assertStringContainsString('name="tx_seminars_eventregistration[registration][' . $key . ']', $html);
     }
+
+    private function getTrustedPropertiesFromHtml(string $html): string
+    {
+        $matches = [];
+        \preg_match('/__trustedProperties]" value="([a-zA-Z0-9&{};:,_\\[\\]]+)"/', $html, $matches);
+        if (!isset($matches[1])) {
+            throw new \RuntimeException('Could not fetch trustedProperties from returned HTML.', 1744911802);
+        }
+
+        return \html_entity_decode($matches[1]);
+    }
+
+    private function getTrustedPropertiesFromRegistrationForm(int $userUid): string
+    {
+        $request = (new InternalRequest())->withPageId(self::PAGE_UID)->withQueryParameters([
+            'tx_seminars_eventregistration[action]' => 'new',
+            'tx_seminars_eventregistration[event]' => 1,
+        ]);
+        $context = (new InternalRequestContext())->withFrontendUserId($userUid);
+
+        $html = (string)$this->executeFrontendSubRequest($request, $context)->getBody();
+
+        return $this->getTrustedPropertiesFromHtml($html);
+    }
+
+    /**
+     * @test
+     */
+    public function newActionHasAllRegistrationData(): void
+    {
+        $request = (new InternalRequest())
+            ->withPageId(self::PAGE_UID)
+            ->withQueryParameters([
+                'tx_seminars_eventregistration[__trustedProperties]'
+                => $this->getTrustedPropertiesFromRegistrationForm(1),
+                'tx_seminars_eventregistration[action]' => 'new',
+                'tx_seminars_eventregistration[event]' => 1,
+                'tx_seminars_eventregistration[registration][seats]' => 3,
+                'tx_seminars_eventregistration[registration][registeredThemselves]' => 1,
+                'tx_seminars_eventregistration[registration][attendeesNames]' => 'Max und Moritz',
+                'tx_seminars_eventregistration[registration][interests]' => 'escapism',
+                'tx_seminars_eventregistration[registration][expectations]' => 'fast escapes.',
+                'tx_seminars_eventregistration[registration][backgroundKnowledge]' => 'crash course.',
+                'tx_seminars_eventregistration[registration][knownFrom]' => 'the internet',
+                'tx_seminars_eventregistration[registration][comments]' => 'a lot',
+                'tx_seminars_eventregistration[registration][priceCode]' => 'price_regular_early',
+                'tx_seminars_eventregistration[registration][orderReference]' => '4452',
+                'tx_seminars_eventregistration[registration][billingCompany]' => 'Motortown',
+                'tx_seminars_eventregistration[registration][billingFullName]' => 'Max Moritz',
+                'tx_seminars_eventregistration[registration][billingStreetAddress]' => 'town 5',
+                'tx_seminars_eventregistration[registration][billingZipCode]' => '65333',
+                'tx_seminars_eventregistration[registration][billingCity]' => 'Motortown',
+                'tx_seminars_eventregistration[registration][billingCountry]' => 'England',
+                'tx_seminars_eventregistration[registration][billingPhoneNumber]' => '1731973864',
+                'tx_seminars_eventregistration[registration][billingEmailAddress]' => 'hunger@escape.de',
+                'tx_seminars_eventregistration[registration][consentedToTermsAndConditions]' => 1,
+            ]);
+        $context = (new InternalRequestContext())->withFrontendUserId(1);
+
+        $html = (string)$this->executeFrontendSubRequest($request, $context)->getBody();
+
+        self::assertStringContainsString('Max und Moritz', $html);
+        self::assertStringContainsString('escapism', $html);
+        self::assertStringContainsString('fast escapes.', $html);
+        self::assertStringContainsString('crash course.', $html);
+        self::assertStringContainsString('the internet', $html);
+        self::assertStringContainsString('a lot', $html);
+        self::assertStringContainsString('4452', $html);
+        self::assertStringContainsString('Motortown', $html);
+        self::assertStringContainsString('Max Moritz', $html);
+        self::assertStringContainsString('town 5', $html);
+        self::assertStringContainsString('65333', $html);
+        self::assertStringContainsString('England', $html);
+        self::assertStringContainsString('1731973864', $html);
+        self::assertStringContainsString('hunger@escape.de', $html);
+
+        self::assertStringContainsString('name="tx_seminars_eventregistration[registration][seats]" value="3"', $html);
+        self::assertStringContainsString('name="tx_seminars_eventregistration[registration][registeredThemselves]" value="1"', $html);
+        self::assertStringContainsString('name="tx_seminars_eventregistration[registration][consentedToTermsAndConditions]" value="1"', $html);
+    }
 }
