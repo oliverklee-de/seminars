@@ -19,6 +19,9 @@ class RegistrationMapper extends AbstractDataMapper
 
     protected $modelClassName = Registration::class;
 
+    /**
+     * @var array<non-empty-string, class-string<AbstractDataMapper<*>>>
+     */
     protected $relations = [
         'seminar' => EventMapper::class,
         'user' => FrontEndUserMapper::class,
