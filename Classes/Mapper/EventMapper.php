@@ -21,6 +21,9 @@ class EventMapper extends AbstractDataMapper
 
     protected $modelClassName = Event::class;
 
+    /**
+     * @var array<non-empty-string, class-string<AbstractDataMapper<*>>>
+     */
     protected $relations = [
         'topic' => EventMapper::class,
         'organizers' => OrganizerMapper::class,
